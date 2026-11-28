@@ -1,0 +1,33 @@
+name: Verify published arcade
+on:
+  push:
+    branches: [digital-platform]
+    paths:
+      - 'public/arcade/**'
+      - 'src/arcade.js'
+      - 'tests/arcade-pages.spec.mjs'
+      - '.github/workflows/arcade-live-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Wait for the tested source to reach Pages
+        run: |
+          for attempt in {1..60}; do
+            published=$(curl -fsSL --max-time 10 "https://islamicvisionjo.github.io/islam/release.json?rev=$GITHUB_SHA&try=$attempt" | jq -r '.sourceCommit' || true)
+            if [ "$published" = "$GITHUB_SHA" ]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - run: node tests/arcade-pages.spec.mjs

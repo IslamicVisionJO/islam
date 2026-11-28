@@ -28,7 +28,7 @@ test('responsive practice: moving wall, pause on hiding, four Arabic options and
    await page.waitForFunction(()=>typeof S!=='undefined'&&authState().mode==='guest');
    await page.evaluate(()=>go('educational'));
    const card=page.locator('.edu-catalog > .wall-catalog');
-   assert.equal(await page.locator('.edu-catalog > article').count(),14);
+   assert.equal(await page.locator('.edu-catalog > article').count(),18);
    assert.equal(await card.locator('h2').textContent(),'سباق الجدار');
    await card.locator('[data-page=wall]').click();
    await page.getByRole('heading',{name:'سباق الجدار',exact:true}).waitFor();
