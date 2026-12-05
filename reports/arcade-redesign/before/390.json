@@ -1,0 +1,184 @@
+{
+  "phase": "before",
+  "width": 390,
+  "height": 844,
+  "games": [
+    {
+      "id": "edu-00",
+      "title": "تحدي المليون",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-01",
+      "title": "صِل المصطلح بمعناه",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-02",
+      "title": "اهرب من الغرفة",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-03",
+      "title": "عجلة الحظ",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-04",
+      "title": "صح أم خطأ",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-05",
+      "title": "لوحة بنك الأسئلة",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-06",
+      "title": "البحث عن الأدلة المخفية",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-07",
+      "title": "رتّب الحروف",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-08",
+      "title": "رتّب البلاطات",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-09",
+      "title": "شبكة المصطلحات",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-10",
+      "title": "ابنِ منارة العلم",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-11",
+      "title": "أوصل الدليل بالحكم",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-12",
+      "title": "اختبر ذاكرتك الإسلامية",
+      "cover": null,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "practice-blocks",
+      "title": "تحدي المكعبات",
+      "cover": null,
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "practice-space",
+      "title": "غزاة الفضاء",
+      "cover": null,
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "practice-bubbles",
+      "title": "تحدي الفقاعات",
+      "cover": null,
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "practice-tiles",
+      "title": "تحدي البلاطات",
+      "cover": null,
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "ranked-blocks",
+      "title": "أبراج النور",
+      "cover": {
+        "file": "/islam/arcade/covers/blocks.png",
+        "width": 720,
+        "height": 360
+      },
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "ranked-space",
+      "title": "حُرّاس المدار",
+      "cover": {
+        "file": "/islam/arcade/covers/space.png",
+        "width": 900,
+        "height": 450
+      },
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "ranked-bubbles",
+      "title": "مدار اللآلئ",
+      "cover": {
+        "file": "/islam/arcade/covers/bubbles.png",
+        "width": 800,
+        "height": 400
+      },
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "ranked-tiles",
+      "title": "نبض المسارات",
+      "cover": {
+        "file": "/islam/arcade/covers/tiles.png",
+        "width": 800,
+        "height": 400
+      },
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "wall",
+      "title": "سباق الجدار",
+      "cover": null,
+      "action": true,
+      "pause": true,
+      "result": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

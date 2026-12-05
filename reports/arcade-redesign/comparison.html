@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صالة الألعاب · مقارنة شاشات اللعب</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1600px;padding:1rem;color:#edf6fb;background:#101b27;font-family:system-ui,sans-serif}
+h1{font-size:1.5rem}header,section{display:flex;flex-wrap:wrap;gap:1rem}label{display:grid;gap:.35rem}
+select{font:inherit;color:inherit;background:#1e3245;padding:.55rem;border:1px solid #7994aa;border-radius:.4rem}
+figure{flex:1 1 280px;min-width:0;margin:1rem 0}figcaption{margin-bottom:.5rem}img{display:block;max-width:100%;max-height:80vh;margin:auto}
+a{display:block;background:#0c141e;border:1px solid #415369}a:focus,select:focus{outline:3px solid #ffcb65}
+</style>
+<h1>صالة الألعاب · مقارنة شاشات اللعب</h1>
+<header><label>اللعبة<select id="game"><option value="edu-00">تحدي المليون</option><option value="edu-01">صِل المصطلح بمعناه</option><option value="edu-02">اهرب من الغرفة</option><option value="edu-03">عجلة الحظ</option><option value="edu-04">صح أم خطأ</option><option value="edu-05">لوحة بنك الأسئلة</option><option value="edu-06">البحث عن الأدلة المخفية</option><option value="edu-07">رتّب الحروف</option><option value="edu-08">رتّب البلاطات</option><option value="edu-09">شبكة المصطلحات</option><option value="edu-10">ابنِ منارة العلم</option><option value="edu-11">أوصل الدليل بالحكم</option><option value="edu-12">اختبر ذاكرتك الإسلامية</option><option value="practice-blocks">تحدي المكعبات</option><option value="practice-space">غزاة الفضاء</option><option value="practice-bubbles">تحدي الفقاعات</option><option value="practice-tiles">تحدي البلاطات</option><option value="ranked-blocks">أبراج النور</option><option value="ranked-space">حُرّاس المدار</option><option value="ranked-bubbles">مدار اللآلئ</option><option value="ranked-tiles">نبض المسارات</option><option value="wall">سباق الجدار</option><option value="challenges">صفحة التحديات</option><option value="mode-training">التدريب الحر</option><option value="mode-speed">تحدي ست ثوانٍ</option><option value="mode-survival">البقاء للأقوى</option><option value="mode-hearts">القلوب الثلاثة</option><option value="mode-random">التحدي العشوائي</option><option value="mode-boss">زعيم الوحدة</option><option value="mode-daily">التحدي اليومي</option><option value="mode-weekly">التحدي الأسبوعي</option><option value="mode-mistakes">مراجعة الأخطاء</option><option value="mode-duel">تحدي لاعبين</option><option value="mode-exam">الامتحان النهائي</option></select></label>
+<label>حجم الشاشة<select id="device"><option value="390">الهاتف · 390 × 844</option><option value="1280">الكمبيوتر · 1280 × 900</option></select></label></header>
+<section><figure><figcaption>قبل التطوير</figcaption><a id="before"><img alt="لقطة اللعبة قبل التطوير"></a></figure><figure><figcaption>بعد التطوير</figcaption><a id="after"><img alt="لقطة اللعبة بعد التطوير"></a></figure></section>
+<script>
+function display(){for(const phase of ['before','after']){const link=document.getElementById(phase),src=phase+'/'+device.value+'-'+game.value+'.jpg';link.href=src;link.querySelector('img').src=src;}}
+const game=document.getElementById('game'),device=document.getElementById('device');game.onchange=device.onchange=display;display();
+</script></html>

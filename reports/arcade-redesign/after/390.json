@@ -1,0 +1,294 @@
+{
+  "phase": "after",
+  "width": 390,
+  "height": 844,
+  "games": [
+    {
+      "id": "edu-00",
+      "title": "تحدي المليون",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-0.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-01",
+      "title": "صِل المصطلح بمعناه",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-1.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-02",
+      "title": "اهرب من الغرفة",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-2.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-03",
+      "title": "عجلة الحظ",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-3.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-04",
+      "title": "صح أم خطأ",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-4.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-05",
+      "title": "لوحة بنك الأسئلة",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-5.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-06",
+      "title": "البحث عن الأدلة المخفية",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-6.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-07",
+      "title": "رتّب الحروف",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-7.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-08",
+      "title": "رتّب البلاطات",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-8.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-09",
+      "title": "شبكة المصطلحات",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-9.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-10",
+      "title": "ابنِ منارة العلم",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-10.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-11",
+      "title": "أوصل الدليل بالحكم",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-11.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "edu-12",
+      "title": "اختبر ذاكرتك الإسلامية",
+      "cover": {
+        "file": "/islam/arcade/covers/edu-12.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "pause": true,
+      "replay": true,
+      "action": true,
+      "result": true
+    },
+    {
+      "id": "practice-blocks",
+      "title": "تحدي المكعبات",
+      "cover": {
+        "file": "/islam/arcade/covers/practice-0.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "practice-space",
+      "title": "غزاة الفضاء",
+      "cover": {
+        "file": "/islam/arcade/covers/practice-1.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "practice-bubbles",
+      "title": "تحدي الفقاعات",
+      "cover": {
+        "file": "/islam/arcade/covers/practice-2.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "practice-tiles",
+      "title": "تحدي البلاطات",
+      "cover": {
+        "file": "/islam/arcade/covers/practice-3.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "action": true,
+      "pause": true
+    },
+    {
+      "id": "ranked-blocks",
+      "title": "أبراج النور",
+      "cover": {
+        "file": "/islam/arcade/covers/blocks.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "replay": true,
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "ranked-space",
+      "title": "حُرّاس المدار",
+      "cover": {
+        "file": "/islam/arcade/covers/space.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "replay": true,
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "ranked-bubbles",
+      "title": "مدار اللآلئ",
+      "cover": {
+        "file": "/islam/arcade/covers/bubbles.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "replay": true,
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "ranked-tiles",
+      "title": "نبض المسارات",
+      "cover": {
+        "file": "/islam/arcade/covers/tiles.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "answer": "correct",
+      "replay": true,
+      "action": true,
+      "pause": true,
+      "result": true
+    },
+    {
+      "id": "wall",
+      "title": "سباق الجدار",
+      "cover": {
+        "file": "/islam/arcade/covers/wall.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "action": true,
+      "pause": true,
+      "result": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}
