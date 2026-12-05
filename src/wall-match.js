@@ -21,13 +21,13 @@ const WallMatch=(()=>{
    <button type="submit" class="btn btn-gold" ${pending?'disabled':''}>انضمام</button></form>`;
  }
  function matchup(){
-  if(room.status==='waiting')return `<section class="surface panel"><h2>بانتظار صديقك</h2>
+  if(room.status==='waiting')return `<section class="surface panel wall-room-wait"><h2>بانتظار صديقك</h2>
    <p>أرسل رمز الدعوة لصديقك ليدخله من صفحة الأونلاين في سباق الجدار. يبقى الرمز صالحًا 10 دقائق.</p>
    <strong class="online-invite-code" dir="ltr" data-wall-code>${e(room.code)}</strong>
    <div class="wall-controls">${button('copy','نسخ الرمز')}${button('leave','إلغاء المواجهة')}</div></section>`;
   if(room.status==='cancelled')return `<section class="surface panel"><h2>${room.reason==='expired'?'انتهت صلاحية الدعوة':'أُلغيت المواجهة'}</h2>${button('new','مواجهة جديدة')}</section>`;
   const r=room.round;
-  const summary=`<div class="wall-hud wall-match-score"><span>أنت <b>${nf(r.score)}</b></span><span>${e(room.opponent||'المنافس')} <b>${nf(room.opponentScore)}</b></span>
+  const summary=`<div class="wall-hud wall-match-score"><span>أنت <b>${nf(r.score)}</b></span><span>${e(room.opponent||'المنافس')} <b>${nf(room.opponentScore)}</b><small>${room.opponentFinished?'أنهى الجولة':'داخل الحلبة'}</small></span>
    <span>الوقت المشترك <b id="wall-match-time">${fmt(secondsLeft())}</b></span></div>`;
   if(room.status==='active'&&r.phase!=='finished')return summary+Wall.play(r,r.question,elapsed,pending,true);
   if(room.status==='active')return summary+'<p role="status">انتهت جولتك. بانتظار صديقك أو انتهاء الوقت المشترك.</p>';
@@ -56,28 +56,35 @@ const WallMatch=(()=>{
    timer=setTimeout(async()=>{
     const time=document.querySelector('#wall-match-time');
     if(time)time.textContent=fmt(secondsLeft());
-    await send('state');schedule();
+    await send('state');
    },2200);
   }
  }
  async function send(action,extra={}){
   if(!active()||!player()||pending)return;
   const request=generation,token=db.scopeToken();
-  const previous=room?.round?.phase;
+  const previous=room?.round?.phase,previousStatus=room?.status,previousQuestion=room?.round?.question?.id;
   pending=true;
   try{
    const next=await Auth.wallRpc('wall_match',{p_action:action,p_id:room?.id??null,...extra});
    if(request!==generation||token!==db.scopeToken())return;
    room=next;mark=performance.now();blocked=false;message='';
    if(action==='play'&&previous!=='feedback'&&room?.round?.phase==='feedback'){
-    playSound(room.round.feedback.correct?'correct':'wrong');
+    playSound(room.round.feedback.correct?'wallPush':'wallImpact');
    }
+   if(previousStatus==='waiting'&&room?.status==='active')playSound('wallStart');
+   if(previousStatus==='active'&&room?.status==='completed')playSound(room.winner==='you'?'win':room.winner==='tie'?'finish':'defeat');
   }catch(error){
    if(request!==generation||token!==db.scopeToken())return;
    if(checking)blocked=true;
    message=error.message;
   }finally{
-   if(request===generation){checking=false;pending=false;ui();schedule();}
+   if(request===generation){
+    const focused=action==='state'&&previousQuestion===room?.round?.question?.id?document.activeElement?.closest('[data-wall=answer]')?.dataset.value:null;
+    checking=false;pending=false;ui();
+    if(focused)Array.from(document.querySelectorAll('[data-wall=answer]')).find(b=>b.dataset.value===focused)?.focus({preventScroll:true});
+    schedule();
+   }
   }
  }
  async function enter(){
@@ -85,6 +92,7 @@ const WallMatch=(()=>{
   if(player())await send('state');
  }
  function leave(){generation++;clearTimeout(timer);pending=false;}
+ window.addEventListener('online',()=>{if(active()&&player()&&!pending)void send('state');});
  document.addEventListener('change',event=>{
   if(!active())return;
   const value=event.target.value;

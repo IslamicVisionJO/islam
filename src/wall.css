@@ -24,3 +24,27 @@
 .effects-low .wall-arena[data-danger=red] .wall-danger-line,.effects-low .wall-feedback{animation:none}
 .wall-join{margin-block:16px}.wall-join label{display:block;max-width:280px;margin-block:12px}
 .wall-match-score{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* The moving gate, its guide rails and the marked floor share the same projection. */
+.wall-arena {
+ height:clamp(150px,24vh,235px); isolation:isolate; border:2px solid #927c50;
+ background:radial-gradient(ellipse at 50% 88%,#6da798 0%,#285b61 29%,#193043 57%,#0b1724 85%);
+ box-shadow:inset 0 0 34px #020e1f,0 8px 20px #07172333;
+}
+.wall-vault,.wall-line-guide{position:absolute;inset:0;pointer-events:none}
+.wall-vault {display:flex;align-items:flex-end;justify-content:center;gap:6%;background:repeating-linear-gradient(90deg,#0000 0 15%,#dec68d15 15.2% 15.6%,#0000 15.8% 18%)}
+.wall-vault i {width:17%;height:72%;border:clamp(4px,1vw,12px) double #b0ac88;border-bottom:0;border-radius:100% 100% 0 0 / 55% 55% 0 0;box-shadow:0 0 0 5px #142c39,0 0 18px #113142,inset 0 0 25px #020d18;background:linear-gradient(120deg,#23464a,#0a1c2c 75%)}
+.wall-vault i:nth-child(2){height:85%;width:21%;background:radial-gradient(ellipse at 50% 85%,#ecdc9b,#72a097 22%,#233551 63%);box-shadow:0 0 0 5px #223c42,0 0 25px #92b3a488}
+.wall-line-guide{border-inline:7px double #958565;background:repeating-linear-gradient(0deg,transparent 0 12%,#e6f6ec55 12% 13%,transparent 13% 16%) left / 12px 100% no-repeat;box-shadow:inset 12px 0 12px -14px white,inset -12px 0 12px -14px white}
+.wall-stones{inset:-100% 0 auto;height:100%;border-bottom:5px ridge #cfb16c;display:flex;justify-content:space-around;align-items:flex-end;background:repeating-linear-gradient(0deg,#030e1d7d 0 2px,transparent 3px 19px,#fff4 20px 21px,transparent 21px 37px),repeating-linear-gradient(110deg,#60574a 0,#a09278 35px,#766c5f 75px,#514c42 76px 78px);box-shadow:0 8px 12px #04101ac9,inset 0 -12px 12px #352c2780}
+.wall-stones i{width:9%;height:100%;background:repeating-linear-gradient(0deg,transparent 0 23px,#f9d69381 24px 25px,transparent 26px 53px),linear-gradient(90deg,#483e32,#c4a66d 12%,#786744 23% 78%,#cdb582 88%,#655848);border-inline:2px solid #473f37}
+.wall-danger-line{height:4px;z-index:2}
+.wall-arena[data-response=hit]{animation:wall-impact .32s ease-out}
+.wall-arena[data-response=push] .wall-danger-line{animation:wall-repel .55s ease-out}
+.wall-danger-status{align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.wall-danger-status b{font-variant-numeric:tabular-nums}.wall-match-score small{display:block}
+.wall-room-wait{border-block-start:4px solid var(--gold);text-align:center;background:radial-gradient(ellipse at top,var(--panel2),var(--panel) 75%)}.wall-room-wait .wall-controls{justify-content:center}
+@keyframes wall-impact{25%{transform:translateX(4px)}65%{transform:translateX(-3px)}}
+@keyframes wall-repel{0%{box-shadow:0 -55px 45px 25px #82fdd0c9}100%{box-shadow:0 0 18px 5px var(--danger)}}
+
+@media(prefers-reduced-motion:reduce){.wall-arena[data-response],.wall-arena[data-response] .wall-danger-line{animation:none}}

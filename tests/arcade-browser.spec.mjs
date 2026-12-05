@@ -1,19 +1,22 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { readFile } from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {createServer} from 'node:http';
 const src=await readFile(new URL('../src/arcade-games.js',import.meta.url),'utf8');
+const catalog=await readFile(new URL('../src/arcade.js',import.meta.url),'utf8');
 const server=createServer((req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end('<!doctype html><html dir="rtl"><body><main id="catalog"></main></body></html>');});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 let browser;
 const results=[];
 try {
- browser=await chromium.launch({headless:true});
+ browser=await chromium.launch({headless:true,executablePath:existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined});
  for (const size of [{width:390,height:844},{width:1440,height:900}]){
   const page=await browser.newPage({viewport:size,hasTouch:size.width<500});
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
   await page.goto('http://127.0.0.1:'+server.address().port);
   await page.addScriptTag({content:"const e=s=>String(s);const S={valid:Array.from({length:8},(_,i)=>({id:'q'+i,unit_id:'u',lesson_id:'l',difficulty:'easy',type:'multiple_choice',prompt:'سؤال اختبار '+i,payload:{options:['a','b','c','d'].map(id=>({id,text:id}))},answer:{option_id:'a'},explanation:'تفسير اختباري',source:{printed_pages:[7]},review:{answer_checked:true,source_checked:true}}))};const EducationalContent={pool:b=>b};const firstScope=()=>false,isStandaloneGameQuestion=()=>true,storageScope=()=> 'guest',notify=()=>{};"});
+  await page.addScriptTag({content:catalog});
   await page.addScriptTag({content:src});
   await page.evaluate(()=>document.querySelector('#catalog').innerHTML=ArcadeGames.cards(S.valid,'u','l'));
   for(let kind=0;kind<4;kind++){

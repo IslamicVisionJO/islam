@@ -148,7 +148,13 @@ if (reviewPreview) {
 } else {
   await mkdir(path.join(root, 'dist'), { recursive: true });
   await writeFile(path.join(root, 'dist/index.html'), html);
-  const standalone=html.replace('const OFFLINE_REVISION=null;',()=> 'const OFFLINE_REVISION='+JSON.stringify(revision.chapters).replace(/</g,'\\u003c')+';')
+  const coversDir=path.join(root,'public/arcade/covers');
+  const standaloneCovers={};
+  for(const file of (await readdir(coversDir)).filter(file=>file.endsWith('.webp')).sort()){
+    standaloneCovers[path.basename(file,'.webp')]='data:image/webp;base64,'+(await readFile(path.join(coversDir,file))).toString('base64');
+  }
+  const standalone=html.replace('const OFFLINE_GAME_COVERS=null;',()=> 'const OFFLINE_GAME_COVERS='+JSON.stringify(standaloneCovers)+';')
+   .replace('const OFFLINE_REVISION=null;',()=> 'const OFFLINE_REVISION='+JSON.stringify(revision.chapters).replace(/</g,'\\u003c')+';')
    .replace('const MINISTERIAL_REVIEW={};',()=> 'const MINISTERIAL_REVIEW='+JSON.stringify(ministerialQuestions).replace(/</g,'\\u003c')+';');
   await writeFile(path.join(root,'standalone.html'), standalone);
   await writeFile(path.join(root,'index.html'), standalone);

@@ -40,6 +40,8 @@ test('responsive practice: moving wall, pause on hiding, four Arabic options and
    const choices=page.locator('.wall-choice');
    await choices.first().waitFor();
    assert.deepEqual(await choices.locator('b').allTextContents(),['أ','ب','ج','د']);
+   assert.ok((await page.locator('#wall-clearance').textContent()).includes('٪'));
+   assert.equal(await page.locator('.wall-vault i').count(),3);
    const stone=page.locator('.wall-stones'),before=await stone.evaluate(el=>el.style.transform);
    await page.waitForFunction(before=>document.querySelector('.wall-stones').style.transform!==before,before);
    await page.evaluate(()=>{
@@ -193,6 +195,12 @@ test('two browsers use the online card, invite code, live scores and shared winn
   await guest.getByRole('button',{name:'انضمام',exact:true}).click();
   await host.locator('.wall-choice').first().waitFor();
   await guest.locator('.wall-choice').first().waitFor();
+  const firstChoice=guest.locator('.wall-choice').first();
+  await firstChoice.focus();
+  // A full server poll replaces the DOM while the same question remains active.
+  const oldChoice=await firstChoice.elementHandle();
+  await guest.waitForFunction(button=>!button.isConnected,oldChoice);
+  assert.ok(await firstChoice.evaluate(button=>button===document.activeElement));
   assert.equal(await host.locator('.wall-question h3').textContent(),await guest.locator('.wall-question h3').textContent());
   assert.equal(await host.locator('[data-wall=pause]').count(),0);
   const {rows:[room]}=await backend.serialize(()=>backend.db.query("select id,questions->0 as q from school_private.wall_matches"));

@@ -14,7 +14,7 @@ try{for(let game=0;game<13;game++){
  if(game===5&&!g.open){const i=g.ids.findIndex((_,i)=>!g.used.includes(i));await click('board',i);q=await question();}
  if(game===6&&!g.open){for(let i=0;i<Math.min(3,g.ids.length);i++)await click('clue',i);await click('open');}
  if(game===7){const target=g.terms[g.index].normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640\s]/g,'');const used=new Set();for(const ch of target){const l=g.letters.find(x=>x.text===ch&&!used.has(x.id));used.add(l.id);await click('letter',l.id);}await click('spell');}
- else if(game===9){for(let r=0;r<g.words.length;r++){await click('cell',`${r},0`);await click('cell',`${r},${g.words[r].length-1}`);}continue;}
+ else if(game===9){for(let r=0;r<g.words.length;r++){const start=g.offsets?.[r]||0;await click('cell',`${r},${start}`);await click('cell',`${r},${start+g.words[r].length-1}`);}continue;}
  else if(game===12){await page.waitForTimeout(2700);for(const id of g.sequence)await click('recall',id);await solve(q);}
  else{if(game===2)await click('hint');if(game===0&&rounds===1)await click('half');await solve(q);if(game===11){g=await state();for(let i=0;i<g.rotations.length;i++)if(g.rotations[i]%2)await click('rotate',i);await click('connect');}}
  await page.waitForFunction(()=>S.profile.educationalActive.feedback||S.profile.educationalActive.done);g=await state();assert.ok(g.feedback,'feedback '+game);assert.equal(g.feedback.correct,true,'correct answer '+game);await click('next');

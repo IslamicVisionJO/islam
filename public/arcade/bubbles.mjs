@@ -61,7 +61,7 @@ export function resolveShot(board,row,col,color,phase,bomb=false){
   return {popped,dropped};
 }
 
-export function createGame({rng=Math.random,level='easy',sound=()=>{},reducedMotion=false,lowQuality=false}={}){
+export function createGame({rng=Math.random,level='easy',sound=()=>{},reducedMotion=false,lowQuality=false,soloTools=false}={}){
   const cfg=settings[level]||settings.easy,quiet=reducedMotion||lowQuality;
   let board=[],phase=0,stage=1,score=0,over=false,checkpoint=0;
   let missesLeft=cfg.misses,combo=0,hitsToQuiz=0,angle=-Math.PI/2,left=false,right=false;
@@ -72,6 +72,8 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{},reducedMot
     {action:'right',label:'تصويب يمينًا',key:'ArrowRight'},
     {action:'shoot',label:'إطلاق',key:'Space'}
   ];
+  if(soloTools)controls.push({action:'swap',label:'تبديل اللؤلؤة',key:'KeyC'});
+  let canSwap=true,cleared=0;
   function pick(list){return list[Math.min(list.length-1,Math.floor(rng()*list.length))];}
   function newRow(row){
     const palette=Array.from({length:Math.min(colors.length,cfg.colors+Math.floor((stage-1)/2))},(_,i)=>i);
@@ -108,6 +110,9 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{},reducedMot
     if(action==='left')left=Boolean(value);
     if(action==='right')right=Boolean(value);
     if(over)return;
+    if(action==='swap'&&value&&soloTools&&canSwap&&!shot){
+      [current,next]=[next,current];canSwap=false;notify('تبديل اللؤلؤة');sound('hold');
+    }
     if(action==='aim'&&value)aim(value);
     if(action==='shoot'&&value)fire();
   }
@@ -165,13 +170,13 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{},reducedMot
     notify('تحدّي المنافس');
   }
   function settle(contact){
-    const p=shot;shot=null;
+    const p=shot;shot=null;canSwap=true;
     const slot=snap(p,contact);
     if(!slot){over=true;return;}
     const result=resolveShot(board,...slot,p.color,phase,p.bomb);
     let ask=false;
     if(result.popped.length){
-      combo++;hitsToQuiz++;
+      combo++;hitsToQuiz++;cleared+=result.popped.length+result.dropped.length;
       if(combo%2===0||result.dropped.length>=4)attacks++;
       score+=(result.popped.length*10+result.dropped.length*20)*Math.min(5,combo);
       burst(result.popped,false);burst(result.dropped,true);sound('pop');
@@ -239,6 +244,12 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{},reducedMot
       const x=(i*107+13)%W,y=(i*83+17-(quiet?0:time*(2+i%3))%H+H)%H;
       ctx.fillStyle=i%4?'#386171':'#638b91';ctx.fillRect(x,y,1.3,1.3);
     }
+    // Light shafts refract above the submerged launcher.
+    for(let i=0;i<4;i++){
+      const x=i*92-36+(quiet?0:Math.sin(time*.24+i)*7);
+      ctx.fillStyle='#81e8d508';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+16,0);
+      ctx.lineTo(x-38,H);ctx.lineTo(x-80,H);ctx.closePath();ctx.fill();
+    }
     ctx.strokeStyle='#735c62';ctx.setLineDash([4,7]);ctx.beginPath();ctx.moveTo(3,DANGER);ctx.lineTo(W-3,DANGER);ctx.stroke();ctx.setLineDash([]);
     if(!shot&&!over){
       let x=GUN.x,y=GUN.y,dx=Math.cos(angle)*8,dy=Math.sin(angle)*8;
@@ -270,5 +281,5 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{},reducedMot
     if(glow>0){ctx.globalAlpha=Math.min(1,glow*3);ctx.fillStyle='#082532';ctx.fillRect(80,391,160,24);ctx.fillStyle='#d6ffeb';ctx.font='bold 13px sans-serif';ctx.fillText(flash,160,408);}
     ctx.restore();
   }
-  return {step,input,draw,reward:freezeBonus,garbage,controls,get attacks(){return attacks;},get score(){return score;},get over(){return over;},get checkpoint(){return checkpoint;}};
+  return {step,input,draw,reward:freezeBonus,garbage,controls,get missionProgress(){return cleared;},get attacks(){return attacks;},get score(){return score;},get over(){return over;},get checkpoint(){return checkpoint;}};
 }

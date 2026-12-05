@@ -192,7 +192,7 @@ async function finishSession(){
   const existing=S.results.find(r=>r.id===s.id);
   if(existing){S.finished=existing;S.session=null;await db.remove('active');go('result');return;}
   const t=sessionStats(s);if(s.mode==='exam')t.duration=Math.min(2700,Math.max(0,(Date.now()-s.startedAt)/1000));
-  const items=s.questions.map((q,i)=>({id:q.id,lesson_id:q.lesson_id,difficulty:q.difficulty,correct:!!s.answers[i]?.correct,response:s.answers[i]?.response??null,points:s.answers[i]?.points||0,elapsed:s.answers[i]?.elapsed||0,timedOut:!!s.answers[i]?.timedOut,player:s.mode==='duel'?i%2:null}));
+  const items=s.questions.map((q,i)=>({id:q.id,lesson_id:q.lesson_id,difficulty:q.difficulty,correct:!!s.answers[i]?.correct,response:s.answers[i]?.response??null,points:s.answers[i]?.points||0,elapsed:s.answers[i]?.elapsed||0,timedOut:!!s.answers[i]?.timedOut,...(s.reviewFlags?.includes(q.id)?{flagged:true}:{}),player:s.mode==='duel'?i%2:null}));
   const duelStats=[0,1].map(p=>sessionStats({questions:s.questions.filter((_,i)=>i%2===p),answers:s.answers.filter((_,i)=>i%2===p)})),duelScores=duelStats.map(p=>p.totalScore),winner=duelScores[0]===duelScores[1]?null:duelScores[0]>duelScores[1]?0:1;
   const periodKey=s.mode==='daily'?s.day:s.mode==='weekly'?s.week:null,previouslyRewarded=periodKey&&S.results.some(r=>r.mode===s.mode&&r.periodKey===periodKey);
   // Shared-device duel scores belong to named competitors, not the signed-in student's XP.
@@ -320,6 +320,24 @@ async function onAction(btn){const action=btn.dataset.action;if(action==='writer
  case 'select-level':S.level=btn.dataset.level;document.querySelectorAll('.segmented [data-action="select-level"]').forEach(el=>{el.classList.toggle('selected',el.dataset.level===S.level);el.setAttribute('aria-pressed',String(el.dataset.level===S.level));});break;
  case 'level':S.level=btn.dataset.level;document.querySelectorAll('[data-action="level"]').forEach(el=>el.classList.toggle('on',el.dataset.level===S.level));break;
  case 'start':S.level=btn.dataset.level||S.level;await createSession(btn.dataset.mode||'training',btn.dataset.lesson||S.lessonId,S.level,S.scope);break;
+ case 'review-flag':{
+  const s=S.session;
+  if(S.busy||s?.phase!=='question'||!['exam','training','mistakes'].includes(s.mode))break;
+  const id=s.questions[s.current].id,flags=new Set(s.reviewFlags);
+  if(flags.has(id))flags.delete(id);else flags.add(id);
+  s.reviewFlags=[...flags];await saveSession();render();
+  document.querySelector('[data-action="review-flag"]')?.focus({preventScroll:true});
+  break;
+ }
+ case 'next-lesson-route':{
+  const s=S.session;
+  if(S.busy||s?.phase!=='question'||!['random','boss'].includes(s.mode))break;
+  const next=s.current+1,index=s.questions.findIndex((q,i)=>i>=next&&q.lesson_id===btn.dataset.lesson);
+  if(index<next)break;
+  [s.questions[next],s.questions[index]]=[s.questions[index],s.questions[next]];
+  await saveSession();render();document.querySelector('[data-action="next-lesson-route"][aria-pressed="true"]')?.focus({preventScroll:true});
+  break;
+ }
  case 'choose':await autoAnswer(btn.dataset.bool!==undefined?btn.dataset.bool==='true':btn.dataset.option);break;
  case 'toggle-option':{let arr=Array.isArray(responseFor(S.session))?[...responseFor(S.session)]:[];if(arr.includes(btn.dataset.option))arr=arr.filter(x=>x!==btn.dataset.option);else arr.push(btn.dataset.option);S.selected=arr;captureDraft().catch(console.warn);render();break;}
  case 'order-add':{const arr=[...(Array.isArray(responseFor(S.session))?responseFor(S.session):[]),btn.dataset.option];if(isAnswered(S.session.questions[S.session.current],arr))await autoAnswer(arr);else {S.selected=arr;captureDraft().catch(console.warn);render();}break;}
@@ -369,6 +387,7 @@ async function clockTick(){
  if(s.mode!=='exam'&&(S.page!=='game'||s.pausedAt||s.phase!=='question'))return;
  const remaining=timeRemaining(s);
  if(S.page==='game'&&remaining>0&&remaining<=3&&s.phase==='question'){const key=s.id+':'+s.current+':'+Math.ceil(remaining);if(key!==lastCountdownKey){lastCountdownKey=key;playSound('tick');}}
+ const meter=document.getElementById('speed-meter');if(meter)meter.value=remaining;
  const timer=document.getElementById('timer-text');
  if(timer){timer.textContent=remaining===Infinity?'∞':fmt(remaining);timer.closest('.timer-box')?.classList.toggle('urgent',remaining<=5);}
  if(remaining<=0&&!S.busy){tickBusy=true;try{if(s.mode==='exam')await submitExam(true);else await autoAnswer(null,true);}finally{tickBusy=false;}}

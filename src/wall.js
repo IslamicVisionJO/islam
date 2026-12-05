@@ -68,8 +68,11 @@ const Wall=(()=>{
   else body=q?`<div class="wall-question"><p>ضع دائرة حول رمز الإجابة الصحيحة${context?' · '+e(context):''}</p><h3>${e(q.prompt)}</h3><div class="wall-answers">${q.options.map((o,i)=>`<button type="button" class="wall-choice" data-wall="answer" data-value="${e(o.id)}" ${busy?'disabled':''}><b>${letters[i]}</b><span>${e(o.text)}</span></button>`).join('')}</div></div>`:'';
   return `<section class="wall-play">
    <div class="wall-hud"><span>النقاط <b>${nf(r.score)}</b></span><span>السلسلة <b>${nf(r.streak)}</b></span><span>السرعة <b>${nf(Math.round(r.speed*100))}٪/ث</b></span><span>السؤال <b>${nf(r.index+1)} من ${nf(r.total)}</b></span></div>
-   <div class="wall-arena" data-danger="green" aria-hidden="true"><div class="wall-stones"></div><div class="wall-danger-line"></div></div>
-   <div class="wall-danger-status"><span id="wall-danger-label" role="status">الخطورة منخفضة</span><span id="wall-time">${fmt(r.elapsed)}</span></div>
+   <div class="wall-arena" data-danger="green" data-response="${r.phase==='feedback'?(r.feedback.correct?'push':'hit'):''}" aria-hidden="true">
+    <div class="wall-vault"><i></i><i></i><i></i></div>
+    <div class="wall-stones"><i></i><i></i><i></i></div><div class="wall-line-guide"></div><div class="wall-danger-line"></div>
+   </div>
+   <div class="wall-danger-status"><span id="wall-danger-label" role="status">الخطورة منخفضة</span><span>المسافة إلى الخطر <b id="wall-clearance">${nf(Math.round(100*(1-r.height)))}٪</b></span><span>زمن الصمود <b id="wall-time">${fmt(r.elapsed)}</b></span></div>
    <div class="wall-controls">${btn('sound',S.settings.sounds?'كتم الصوت':'تشغيل الصوت')}${!isMatch&&r.phase==='playing'?btn('pause','إيقاف مؤقت',busy):''}${btn('exit',isMatch?'انسحاب':'إنهاء الجولة',busy)}</div>${body}</section>`;
  }
  function view(){
@@ -83,7 +86,8 @@ const Wall=(()=>{
   const arena=document.querySelector('.wall-arena');
   if(!arena||!r)return;
   const stone=arena.querySelector('.wall-stones'),label=document.getElementById('wall-danger-label'),time=document.getElementById('wall-time');
-  const counter=document.getElementById('wall-countdown');
+  const counter=document.getElementById('wall-countdown'),clearance=document.getElementById('wall-clearance');
+  let lastPercent=-1,lastSecond=-1;
   function tick(){
    if(!isCurrent()||!arena.isConnected)return;
    const seconds=clock(),p=WallRules.project(r,seconds);
@@ -92,7 +96,10 @@ const Wall=(()=>{
    if(arena.dataset.danger!==band)arena.dataset.danger=band;
    const text=r.phase==='playing'&&r.freeze>seconds&&r.delay<=seconds?'الجدار مجمّد':p.height<.42?'الخطورة منخفضة':p.height<.65?'الخطورة متوسطة':p.height<.84?'اقترب الجدار':'خطر وشيك';
    if(label.textContent!==text)label.textContent=text;
-   if(time.textContent!==fmt(p.elapsed))time.textContent=fmt(p.elapsed);
+   const remaining=Math.max(0,Math.round(100*(1-p.height)));
+   if(remaining!==lastPercent){clearance.textContent=nf(remaining)+'٪';lastPercent=remaining;}
+   const second=Math.floor(p.elapsed);
+   if(second!==lastSecond){time.textContent=fmt(second);lastSecond=second;}
    if(counter){const n=Math.ceil(r.delay-seconds);if(n<=0){redraw();return;}if(counter.textContent!==nf(n))counter.textContent=nf(n);}
    if(p.height>=1&&r.phase==='playing'){onDanger();return;}
    if(r.phase==='playing'&&!document.hidden)raf=requestAnimationFrame(tick);
@@ -115,7 +122,7 @@ const Wall=(()=>{
   round=result;mark=performance.now();stateRequested=false;
   if(round?.phase==='finished'){
    if(!ranked&&round.reason!=='abandoned')localBest=Math.max(localBest,round.score);
-   playSound(round.reason==='complete'?'win':'finish');if(ranked)void refreshBoard();
+   playSound(round.reason==='complete'?'win':round.reason==='danger'?'defeat':'finish');if(ranked)void refreshBoard();
   }
   ui();
  }
@@ -136,13 +143,13 @@ const Wall=(()=>{
    if(server){
     const next=await Auth.wallRpc('wall_start',{p_level:level,p_unit:unit,p_lesson:lesson});
     if(token!==db.scopeToken())return;
-    ranked=true;install(next);
+    ranked=true;install(next);playSound('wallStart');
    }else{
     const pool=EducationalContent.pool(S.valid.filter(q=>firstScope(q.lesson_id)?q.delivery_allocation==='games_challenges'&&q.type==='multiple_choice'&&isStandaloneGameQuestion(q):ids.has(q.id)),unit,lesson);
     const priority=q=>q.difficulty===level?0:q.difficulty==='medium'?1:2;
     const questions=shuffle(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,40).map(q=>presentQuestion(q));
     if(!questions.length)throw Error('لا توجد أسئلة في هذا النطاق.');
-    ranked=false;install(WallRules.start(questions,level,unit,lesson));
+    ranked=false;install(WallRules.start(questions,level,unit,lesson));playSound('wallStart');
    }
   }catch(error){message=error.message;}
   finally{pending=false;ui();}
@@ -158,7 +165,7 @@ const Wall=(()=>{
     :WallRules.act(round,elapsed(),action,q?.id,option);
    if(token!==db.scopeToken())return;
    install(result);
-   if(prior!=='feedback'&&round.phase==='feedback')playSound(round.feedback.correct?'correct':'wrong');
+   if(prior!=='feedback'&&round.phase==='feedback')playSound(round.feedback.correct?'wallPush':'wallImpact');
   }catch(error){message=error.message;if(action==='state')stateRequested=true;}
   finally{pending=false;ui();}
   const shouldPause=suspend||!active()||document.hidden;
@@ -190,5 +197,5 @@ const Wall=(()=>{
   if(action==='exit'&&!confirm('إنهاء المحاولة الآن؟ المحاولة المنسحَب منها لا تدخل الترتيب.'))return;
   void act(action,b.dataset.value);
  });
- return {view,bind,enter,leave,play,bindScene,card:()=>`<article class="surface panel wall-catalog"><span class="edu-game-icon">${ico('eduBoard',38)}</span><h2>${name}</h2><p>ادفع الجدار بإجاباتك الصحيحة وابقَ في التحدي لأطول وقت.</p><button type="button" class="btn btn-gold" data-action="navigate" data-page="wall">ابدأ اللعبة</button>${onlineMatchButton}</article>`};
+ return {view,bind,enter,leave,play,bindScene,card:()=>`<article class="surface panel wall-catalog">${Arcade.cover('wall')}<h2>${name}</h2><p>ادفع الجدار بإجاباتك الصحيحة وابقَ في التحدي لأطول وقت.</p><button type="button" class="btn btn-gold" data-action="navigate" data-page="wall">ابدأ اللعبة</button>${onlineMatchButton}</article>`};
 })();

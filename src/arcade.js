@@ -1,3 +1,4 @@
+const OFFLINE_GAME_COVERS=null;
 const Arcade = (() => {
  const games = [
   ['blocks','أبراج النور','رتّب القطع وأكمل الصفوف.','فردي ومواجهة'],
@@ -6,9 +7,13 @@ const Arcade = (() => {
   ['tiles','نبض المسارات','اعزف المقطع بدقة وحافظ على الإيقاع.','فردي ومواجهة']
  ];
  let dialog;
+ function cover(id){
+  const src=OFFLINE_GAME_COVERS?.[id]||`arcade/covers/${id}.webp`;
+  return `<span class="game-cover"><img loading="lazy" decoding="async" src="${src}" width="1920" height="1080" alt=""></span>`;
+ }
  function cards(){
   return '<section class="arcade-shelf"><h2>صالة الألعاب التفاعلية</h2><div>'+games.map(([id,name,desc,modes])=>
-   `<article><img loading="lazy" src="arcade/covers/${id}.png" alt="" width="480" height="240"><div><small>${modes}</small><h3>${name}</h3><p>${desc}</p><button class="btn btn-gold" data-arcade-game="${id}">العب ${name}</button></div></article>`).join('')+'</div></section>';
+   `<article>${cover(id)}<div><small>${modes}</small><h3>${name}</h3><p>${desc}</p><button class="btn btn-gold" data-arcade-game="${id}">العب ${name}</button></div></article>`).join('')+'</div></section>';
  }
  async function open(id){
   if(dialog||!games.some(g=>g[0]===id))return;
@@ -31,7 +36,7 @@ const Arcade = (() => {
    cleanup=await app.mount(panel,{
     id, close, userId:identity.user?.id, isAdmin:identity.isAdmin===true,
     rpc:(name,args)=>Auth.arcadeRpc(name,args),verify:room=>Auth.arcadeVerify(room),
-    history:()=>S.profile.arcade?.history||[], lowQuality:S.settings.lowEffects, muted:S.settings.sound===false,
+    history:()=>S.profile.arcade?.history||[], lowQuality:S.settings.lowEffects, muted:!S.settings.sounds, volume:S.settings.volume??.5,
     record:async result=>{
      if(scope!==db.scopeToken()||S.writerBlocked||S.writerSuspended)throw Error('تعذر حفظ الجولة في هذا الحساب.');
      if(S.profile.arcade?.history?.some(r=>r.id===result.id))return;
@@ -46,5 +51,5 @@ const Arcade = (() => {
   }catch{panel.replaceChildren(document.createTextNode('تعذر تحميل ملفات اللعبة. تحقق من الاتصال وأعد المحاولة. '));const back=document.createElement('button');back.textContent='إغلاق';back.onclick=close;panel.append(back);}
  }
  document.addEventListener('click',ev=>{const button=ev.target.closest?.('[data-arcade-game]');if(button)void open(button.dataset.arcadeGame);});
- return {cards,open};
+ return {cards,open,cover};
 })();

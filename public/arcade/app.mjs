@@ -13,13 +13,13 @@ export async function mount(panel,host){
  const lessonIds=()=>filtered().filter(l=>scope!=='lessons'||selected.has(l.id)).map(l=>l.id);
  const count=()=>mode==='online'?Math.max(1,Math.floor(duration/30)):Math.ceil(duration/45)+1;
  const available=()=>bank.questions.filter(q=>q.level===level&&lessonIds().includes(q.lesson)).length;
- panel.dir='rtl';
+ panel.dir='rtl';panel.dataset.arena=id;
  const controls=()=>`<div class="toolbar"><button data-do="back">العودة إلى الألعاب</button><span>${game.title}</span></div>`;
  function reset(){
   cleanRound?.();cleanRoom?.();cleanRound=null;cleanRoom=null;screen='setup';busy=false;
   const units=new Map(bank.lessons.filter(l=>Number(l.semester)===semester).map(l=>[l.unit,l.unitTitle]));
   if(!units.has(unit))unit=units.keys().next().value;
-  panel.innerHTML=controls()+`<div class="intro"><img alt="" src="${host.cover||new URL('covers/'+id+'.png',import.meta.url)}"><div><h1>${game.title}</h1><p>${game.tip}</p></div></div>
+  panel.innerHTML=controls()+`<div class="intro"><img alt="" src="${host.cover||new URL('covers/'+id+'.webp',import.meta.url)}"><div><h1>${game.title}</h1><p>${game.tip}</p></div></div>
   <form><div class="fields">
   <label>الفصل الدراسي<select name="semester">${option(1,'الأول · السنة الأولى BTEC')+option(2,'الثاني · السنة الثانية BTEC')}</select></label>
   <label>نطاق الأسئلة<select name="scope">${option('term','جميع دروس الفصل')+option('unit','جميع دروس الوحدة')+option('lessons','اختيار درس أو أكثر')}</select></label>

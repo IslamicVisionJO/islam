@@ -96,10 +96,11 @@ function makePilot(x, health) {
     weapon: 1, score: 0, kills: 0, shots: 0, hits: 0, input: {left:false, right:false, fire:false}};
 }
 
-export function createGame({rng = Math.random, level = 'easy', sound = () => {}, players = 1, reducedMotion = false} = {}) {
+export function createGame({rng = Math.random, level = 'easy', sound = () => {}, players = 1, reducedMotion = false, soloTools = false} = {}) {
   const config = difficulties[level] || difficulties.easy;
   const pilots = players === 2 ? [makePilot(129, config.health), makePilot(231, config.health)] : [makePilot(180, config.health)];
   let wave = 0, checkpoint = 0, waveTotal = 0, over = false, direction = 1, shotClock = 0;
+  let pulses=1, pulseAt=-2;
   let elapsed = 0, elapsedWave = 0, remainder = 0, event = 0, bossPattern = 0, slow = 0;
   let enemies = [], bolts = [], barriers = [], particles = [];
 
@@ -185,6 +186,7 @@ export function createGame({rng = Math.random, level = 'easy', sound = () => {},
         bolt.gone=true;pilot.hits++;enemy.hp--;
         if (enemy.hp === 0) {
           pilot.kills++;
+          if(soloTools&&pilot.kills%4===0)pulses=Math.min(2,pulses+1);
           pilot.score += enemy.kind==='boss' ? 600 : 30+10*enemy.type;
           burst(enemy.x,enemy.y,enemy.kind==='boss'?'#ffafd7':palette[enemy.type],enemy.kind==='boss'?23:8);
           sound('explode');
@@ -245,6 +247,17 @@ export function createGame({rng = Math.random, level = 'easy', sound = () => {},
       nebula.addColorStop(0,'rgba(108,66,165,.23)');nebula.addColorStop(1,'rgba(63,41,96,0)');
       ctx.fillStyle=nebula;ctx.fillRect(125,0,235,320);
     }
+    ctx.save();ctx.translate(259,173);ctx.rotate(-.36);
+    ctx.strokeStyle='#635b792e';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(0,0,65,13,0,0,Math.PI*2);ctx.stroke();
+    const planet=ctx.createLinearGradient(-24,-24,22,24);
+    planet.addColorStop(0,'#51425f');planet.addColorStop(.42,'#282c42');planet.addColorStop(1,'#191a31');
+    ctx.fillStyle=planet;ctx.beginPath();ctx.arc(0,0,31,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#68617a66';ctx.beginPath();ctx.ellipse(0,0,65,13,0,0,Math.PI);ctx.stroke();ctx.restore();
+    if(!reducedMotion&&elapsed-pulseAt<.55){
+      ctx.strokeStyle='rgba(113,241,255,'+(1-(elapsed-pulseAt)/.55)+')';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(pilots[0].x,SHIP_Y,8+(elapsed-pulseAt)*900,0,Math.PI*2);ctx.stroke();
+    }
     for(let i=0;i<(reducedMotion?32:76);i++){
       const x=(i*97)%WIDTH,y=(i*137+(reducedMotion?0:elapsed*(3+i%6)))%HEIGHT;
       ctx.fillStyle=i%5?'#526782':'#bddbfa';ctx.fillRect(x,y,i%9===0?2:1,1);
@@ -269,7 +282,9 @@ export function createGame({rng = Math.random, level = 'easy', sound = () => {},
   }
 
   return {
-    controls, draw,
+    controls:soloTools?[...controls,{action:'pulse',label:'نبضة دفاع',key:'KeyE'}]:controls,draw,
+    get missionProgress(){return pilots[0].kills;},
+    get pulses(){return pulses;},
     step(dt) {
       if(over||!Number.isFinite(dt)||dt<=0)return;
       remainder+=Math.min(dt,.25);
@@ -279,7 +294,11 @@ export function createGame({rng = Math.random, level = 'easy', sound = () => {},
     },
     input(action, pressed, pilot=0) {
       const ship=pilots[pilot];
-      if(over||!ship?.lives||!Object.hasOwn(ship.input,action))return;
+      if(over||!ship?.lives)return;
+      if(soloTools&&action==='pulse'&&pressed&&pulses>0){
+        pulses--;pulseAt=elapsed;bolts=bolts.filter(b=>b.owner>=0);ship.guard=Math.max(ship.guard,1);sound('pulse');return;
+      }
+      if(!Object.hasOwn(ship.input,action))return;
       // A short touch may begin and end between two animation frames.
       if(action==='fire'&&pressed&&!ship.input.fire&&ship.cooldown===0)shoot(ship,pilot);
       ship.input[action]=Boolean(pressed);

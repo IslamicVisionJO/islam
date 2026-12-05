@@ -13,14 +13,14 @@ const speeds = {
 const perfectWindow = .065;
 const controls = lanes.map((lane, i) => ({ action: 'lane' + i, label: lane.label, key: lane.key }));
 
-export function createGame({ rng = Math.random, level = 'medium', sound = () => {} } = {}) {
+export function createGame({ rng = Math.random, level = 'medium', sound = () => {}, soloTools = false } = {}) {
   const rules = speeds[level] || speeds.medium;
   const pressed = [false, false, false, false];
   const flashes = [0, 0, 0, 0];
   const counts = { perfect: 0, good: 0, miss: 0 };
   let notes = [], time = 0, segment = 0, points = 0, lives = rules.lives;
   let combo = 0, bestCombo = 0, shield = false, checkpoint = 0, waiting = false;
-  let strayBeat = -1;
+  let strayBeat = -1, perfectRun = 0;
   let feedback = '', feedbackTime = 0, rewarded = 0;
 
   function prepare() {
@@ -50,7 +50,7 @@ export function createGame({ rng = Math.random, level = 'medium', sound = () => 
   }
 
   function mistake(message) {
-    counts.miss++;
+    counts.miss++;perfectRun=0;
     combo = 0;
     feedback = shield ? 'حماية' : message;
     feedbackTime = .5;
@@ -68,6 +68,12 @@ export function createGame({ rng = Math.random, level = 'medium', sound = () => 
     bestCombo = Math.max(bestCombo, combo);
     points += (grade === 'perfect' ? 100 : 65) * (1 + Math.min(3, Math.floor((combo - 1) / 8))) + (note.hold ? 35 : 0);
     feedback = grade === 'perfect' ? 'ممتاز' : 'جيّد';
+    if(soloTools){
+      perfectRun=grade==='perfect'?perfectRun+1:0;
+      if(perfectRun===4){
+        perfectRun=0;shield=true;feedback='درع الدقة';sound('reward');
+      }
+    }
     flashes[note.lane] = .23;
   }
 
@@ -205,6 +211,7 @@ export function createGame({ rng = Math.random, level = 'medium', sound = () => 
   prepare();
   return {
     controls, step, input, draw, reward,
+    get missionProgress(){return bestCombo;},
     get score() { return points; },
     get over() { return lives <= 0; },
     get checkpoint() { return checkpoint; },

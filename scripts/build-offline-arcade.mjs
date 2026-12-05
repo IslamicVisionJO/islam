@@ -2,7 +2,7 @@ import {build} from 'esbuild';
 import {readFile,writeFile} from 'node:fs/promises';
 export async function offlineArcade(root,output){
  const ids=['blocks','space','bubbles','tiles'],covers={};
- for(const id of ids)covers[id]='data:image/png;base64,'+(await readFile(root+'/public/arcade/covers/'+id+'.png')).toString('base64');
+ for(const id of ids)covers[id]='data:image/webp;base64,'+(await readFile(root+'/public/arcade/covers/'+id+'.webp')).toString('base64');
  const source=`
  import {mount} from './public/arcade/app.mjs';
  import {games} from './public/arcade/core.mjs';

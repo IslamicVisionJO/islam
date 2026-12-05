@@ -42,7 +42,7 @@ const I_KICKS = [
   [[0,0],[1,0],[-2,0],[1,2],[-2,-1]]
 ];
 
-export function createGame({rng=Math.random,level='easy',sound=()=>{}}={}) {
+export function createGame({rng=Math.random,level='easy',sound=()=>{},soloTools=false,reducedMotion=false,lowQuality=false}={}) {
   let board=Array.from({length:ROWS},emptyRow);
   const upcoming=[], pressed=new Set(), particles=[];
   let active, stored=null, canHold=true, over=false, score=0, lines=0, locks=0, combo=-1, bestCombo=0, checkpoint=0;
@@ -79,10 +79,12 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{}}={}) {
     active.x+=dx;active.y+=dy;
     return true;
   }
-  function rotate(){
+  function rotate(direction=1){
     if(active.type==='O')return;
-    const r=(active.rotation+1)%4;
-    for(const [dx,dy] of (active.type==='I'?I_KICKS:KICKS)[active.rotation]){
+    const r=(active.rotation+direction+4)%4;
+    const kicks=(active.type==='I'?I_KICKS:KICKS)[direction===1?active.rotation:r];
+    for(const offset of kicks){
+      const [dx,dy]=offset.map(n=>direction*n);
       if(!fits(active.x+dx,active.y+dy,r))continue;
       if(grounded()&&lockResets<12){lockClock=0;lockResets++;}
       Object.assign(active,{x:active.x+dx,y:active.y+dy,rotation:r});
@@ -90,6 +92,7 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{}}={}) {
     }
   }
   function burst(row,color){
+    if(reducedMotion||lowQuality)return;
     for(let n=0;n<COLUMNS*2;n++){
       const phase=(n*47+row*19+locks*23)%101/100;
       particles.push({x:(n%10)+.5,y:row-HIDDEN+.5,vx:(phase-.5)*5,vy:-2-phase*3,age:0,color});
@@ -140,6 +143,7 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{}}={}) {
       lastDirection=action==='left'?-1:1;
       move(lastDirection,0);repeatClock=0;repeats=false;
     } else if(action==='rotate')rotate();
+    else if(action==='reverse'&&soloTools)rotate(-1);
     else if(action==='down'){if(move(0,1))score++;}
     else if(action==='drop'){
       while(move(0,1))score+=2;
@@ -209,6 +213,12 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{}}={}) {
     const cell=Math.min((w-sidebar-3*pad)/COLUMNS,(h-header-2*pad)/20);
     const bw=COLUMNS*cell,bh=20*cell;
     const left=(w-sidebar-bw)/2,top=header+(h-header-bh)/2;
+    // Layered silhouettes frame the construction shaft.
+    for(let i=0;i<16;i++){
+      const span=w/15,roof=h*(.44+((i*37)%47)/100);
+      c.fillStyle=i%2?'#192e47':'#19273d';c.fillRect(i*span,roof,span-2,h-roof);
+      c.fillStyle='#51758b';for(let j=0;j<3;j++)c.fillRect(i*span+4,roof+7+j*10,2,3);
+    }
     c.fillStyle='#081222';c.fillRect(left,top,bw,bh);
     c.strokeStyle='#273951';c.lineWidth=.6;c.beginPath();
     for(let col=1;col<COLUMNS;col++){c.moveTo(left+col*cell,top);c.lineTo(left+col*cell,top+bh);}
@@ -260,7 +270,8 @@ export function createGame({rng=Math.random,level='easy',sound=()=>{}}={}) {
   }
   refill();spawn();
   return {
-    controls:ACTIONS,step,input,draw,reward,
+    controls:soloTools?[...ACTIONS,{action:'reverse',label:'تدوير عكسي',key:'KeyZ'}]:ACTIONS,step,input,draw,reward,
+    get missionProgress(){return lines;},
     get score(){return score;},get over(){return over;},get checkpoint(){return checkpoint;},
     get lines(){return lines;},
     get stats(){return {lines,locks,bestCombo};},
