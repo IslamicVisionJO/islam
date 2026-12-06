@@ -21,3 +21,28 @@ test('005: rejection, retry, early submission, timeout, migration repeatability 
  const timed=await rpc(host,'educational_duel_create',{p_game:0,p_unit:'all',p_lesson:'all',p_seconds:15});await rpc(guest,'duel_join',{p_code:timed.code});await s.db.query("update school_private.duel_rooms set deadline=clock_timestamp()-interval '1 second' where id=$1",[timed.id]);const expired=await rpc(host,'duel_answer',{p_room_id:timed.id,p_question_id:timed.activity.ids[0],p_answer:{answer:'o1'}});assert.equal(expired.status,'completed');assert.equal(expired.me.receipts.length,0);assert.equal(expired.result.reason,'timeout');
  const legacy=await rpc(host,'duel_create');assert.equal(legacy.activity,null);assert.equal(legacy.question_count,5);await rpc(guest,'duel_join',{p_code:legacy.code});const state=await rpc(host,'duel_state',{p_room_id:legacy.id});assert.ok(state.question.options.length===4);assert.equal(Date.parse(state.deadline)-Date.parse(state.started_at),90000);
  }finally{await s.db.close();}});
+
+test('017 shares educational score totals with participants and keeps answers private',async()=>{
+ const server=await createDuelServer({educationalFiles:['migrations/005_educational_online.sql','migrations/017_educational_live_scores.sql']});
+ const call=async(id,name,args={})=>server.call({user:server.users.find(person=>person.id===id),name,args});
+ try{
+  const {data:room}=await call(ids.host,'educational_duel_create',{p_game:4,p_unit:'all',p_lesson:'all',p_seconds:90});
+  const joined=(await call(ids.guest,'duel_join',{p_code:room.code})).data;
+  assert.equal(joined.question,null);
+  assert.ok(Date.parse(joined.started_at)>Date.parse(joined.server_now));
+  assert.equal(Date.parse(joined.deadline)-Date.parse(joined.started_at),90000);
+  const [q]=(await server.db.query('select questions from school_private.duel_rooms where id=$1',[room.id])).rows[0].questions;
+  const premature=await call(ids.host,'duel_answer',{p_room_id:room.id,p_question_id:q.id,p_answer:{answer:q.answer.value}});
+  assert.equal(premature.error.message,'round_not_started');
+  await server.db.query("update school_private.duel_rooms set started_at=clock_timestamp()-interval '1 second' where id=$1",[room.id]);
+  const answer=await call(ids.host,'duel_answer',{p_room_id:room.id,p_question_id:q.id,p_answer:{answer:q.answer.value}});
+  assert.equal(answer.error,null);
+  const state=(await call(ids.guest,'duel_state',{p_room_id:room.id})).data;
+  assert.equal(state.status,'active');
+  assert.equal(state.players.find(p=>p.id===ids.host).score,100);
+  assert.equal(state.players.find(p=>p.id===ids.guest).score,0);
+  assert.deepEqual(state.me.receipts,[]);
+  assert.equal(Object.hasOwn(state.question,'answer'),false);
+  assert.ok((await call(ids.outsider,'duel_state',{p_room_id:room.id})).error);
+ }finally{await server.db.close();}
+});

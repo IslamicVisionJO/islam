@@ -79,8 +79,11 @@ async function legacy(browser) {
       p_lesson: 'all',
       p_seconds: 120,
     }));
-    const j = await rpc(b, 'duel_join', { p_code: w.code }),
+    const joined = await rpc(b, 'duel_join', { p_code: w.code }),
       get = (p) => rpc(p, 'duel_state', { p_room_id: w.id });
+    const remaining = Date.parse(joined.started_at) - Date.parse(joined.server_now);
+    if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining + 50));
+    const j = await get(b);
     let h = await get(a);
     assert.equal(h.status, 'active');
     assert.equal(j.question.id, h.question.id);

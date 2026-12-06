@@ -174,3 +174,5 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
 .challenge-stops i{width:14px;height:14px;border:1px solid var(--muted);transform:rotate(45deg);margin:3px}
 .challenge-stops .current{border:2px solid var(--gold)}
 .challenge-stops .complete{background:var(--gold);border-color:var(--gold)}
+
+.online-countdown{text-align:center}.online-countdown .game-cover{width:min(100%,360px);margin:0 auto 1rem}.online-countdown strong{font-size:2rem;color:var(--gold)}

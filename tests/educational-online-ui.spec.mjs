@@ -9,7 +9,11 @@ const root=new URL('../',import.meta.url),base=process.env.TEST_BASE_URL||'http:
 const html=await readFile(new URL('dist/index.html',root),'utf8');
 assert.ok(html.includes('educational_duel_create'),'Build the online release before running this test');
 const testedBuildSha256=createHash('sha256').update(html).digest('hex');
-const backend=await createDuelServer(),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+const backend=await createDuelServer({educationalFiles:[
+ 'migrations/005_educational_online.sql','migrations/006_million_rewards.sql',
+ 'migrations/009_exclude_unverified_million_seed.sql','migrations/010_standalone_game_questions.sql',
+ 'migrations/017_educational_live_scores.sql'
+]}),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
 const contexts=[],results=[],browserErrors=[],externalRequests=[];
 let host,guest,admin,roomID,invite,progressBefore;
 async function newClient(viewport){
@@ -51,26 +55,28 @@ async function solve(page,q){if(q.type==='matching'){for(const p of q.answer.pai
 try{
  host=await newClient({width:390,height:844});guest=await newClient({width:1280,height:900});await login(host,'host@example.test');await login(guest,'guest@example.test');
  for(let game=0;game<13;game++)await step(`Game ${game+1}: two clients complete the actual activity with server-scored results`,async()=>{
-  await host.evaluate(()=>go('educational'));assert.equal(await host.locator('.edu-game-icon svg').count(),14);assert.equal(await host.locator('.edu-number').count(),0);
-  await host.selectOption('#edu-unit','u01');await host.selectOption('#edu-lesson','u01_l01');await host.selectOption('#edu-duration','custom');await host.locator('#edu-custom-duration').fill('137');await click(host,'online',game);await host.waitForSelector('[data-testid="online-room-code"]');invite=(await host.locator('[data-testid="online-room-code"]').textContent()).trim();
+  await host.evaluate(()=>go('educational'));assert.equal(await host.locator('.edu-catalog .game-cover img').count(),18);assert.equal(await host.locator('.edu-number').count(),0);
+  await host.selectOption('#edu-unit','all');await host.selectOption('#edu-lesson','all');await host.selectOption('#edu-duration','custom');await host.locator('#edu-custom-duration').fill('137');await click(host,'online',game);await host.waitForSelector('[data-testid="online-room-code"]');invite=(await host.locator('[data-testid="online-room-code"]').textContent()).trim();
   const recent=await backend.call({name:'duel_recent',user:user(ids.host)});roomID=recent.data.find(r=>r.status==='waiting').id;
-  await guest.evaluate(()=>go('online'));await guest.waitForTimeout(300);if(await guest.locator('[data-action="online-new"]').count())await guest.locator('[data-action="online-new"]').click();await guest.waitForSelector('#online-code');await guest.locator('#online-code').fill(invite);await guest.locator('#online-join-form button[type=submit]').click();await guest.waitForSelector('.edu-play');await host.waitForSelector('.edu-play');
+  await guest.evaluate(()=>go('online'));await guest.waitForTimeout(300);if(await guest.locator('[data-action="online-new"]').count())await guest.locator('[data-action="online-new"]').click();await guest.waitForSelector('#online-code');await guest.locator('#online-code').fill(invite);await guest.locator('#online-join-form button[type=submit]').click();await guest.waitForSelector('[data-testid=duel-countdown]');assert.equal(await guest.locator('.edu-play').count(),0);await guest.waitForSelector('.edu-play');await host.waitForSelector('.edu-play');
   const initial=await snapshot(ids.host);assert.equal(initial.activity.seconds,137);assert.equal(Date.parse(initial.deadline)-Date.parse(initial.started_at),137000);
+  assert.equal(await host.locator('.online-player b').count(),2,'both active score totals are visible');
+  assert.ok(initial.players.every(p=>p.score===0),'new room score totals');
   const questions=(await backend.serialize(()=>backend.db.query('select questions from school_private.duel_rooms where id=$1',[roomID]))).rows[0].questions;
   // Reconnection must preserve this room's configured deadline and exact activity content.
   if(game===1){await host.reload();await host.waitForFunction(()=>typeof S!=='undefined'&&S.ready&&Auth.current().mode==='account');await host.evaluate(()=>go('online'));await host.waitForSelector('.edu-play');assert.equal((await snapshot(ids.host)).deadline,initial.deadline);}
-  for(const [page,id] of [[host,ids.host],[guest,ids.guest]]){
+  await Promise.all([[host,ids.host],[guest,ids.guest]].map(async ([page,id])=>{
    for(let pos=0;pos<questions.length;pos++){
     const q=questions[pos];if(game===3){await click(page,'spin');assert.equal(await page.locator('.edu-wheel').count(),1);await page.waitForTimeout(400);assert.equal(await page.locator('.edu-wheel').count(),1);await page.waitForTimeout(900);}if(game===5)await click(page,'board',pos);if(game===6&&pos===0){for(let i=0;i<Math.min(3,questions.length);i++)await click(page,'clue',i);await click(page,'open');}else if(game===6){await click(page,'open');}
     if(game===7){const target=q.term.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640\s]/g,'');for(const ch of target){const matches=page.locator('[data-edu=letter]').filter({hasText:new RegExp('^'+ch+'$')});await matches.first().click();}await click(page,'spell');}
     else if(game===9){const word=q.term.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640\s]/g,'');await click(page,'cell',`${pos},0`);await click(page,'cell',`${pos},${word.length-1}`);}
     else if(game===12){await page.waitForTimeout(2700);for(const id of q.sequence)await click(page,'recall',id);await solve(page,q);}
-    else{await solve(page,q);if(game===11){for(const i of [0,2,3])await click(page,'rotate',i);await click(page,'connect');}}
+    else{await solve(page,q);if(game===11){for(const tile of await page.locator('[data-edu=rotate]').all()){if((await tile.getAttribute('aria-label')).includes('رأسية'))await tile.click();}await click(page,'connect');}}
     await page.waitForFunction(()=>!document.querySelector('.edu-online-shell[disabled]'));
     const state=await snapshot(id),receipt=state.me.receipts.find(x=>x.id===q.id);assert.ok(receipt,`receipt ${game}/${pos}`);assert.equal(receipt.correct,true,`correct ${game}/${pos}`);
     if(pos+1<questions.length&&game!==9)await click(page,'next');
    }
-  }
+  }));
   // Wait for automatic room synchronization; a manual refresh button disappears when completion arrives.
   await host.waitForSelector('.online-result');await guest.waitForSelector('.online-result');const a=await snapshot(ids.host),b=await snapshot(ids.guest);assert.equal(a.status,'completed');assert.deepEqual(a.result,b.result);assert.equal(a.result.winner_id,null);assert.ok(a.result.scores.every(x=>x.score>0));for(const page of [host,guest])assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'screen overflow');
  });
