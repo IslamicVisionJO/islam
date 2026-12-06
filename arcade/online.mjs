@@ -10,10 +10,10 @@ const timeText=seconds=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2
 export async function openLobby({container,rpc,verify,userId,settings,onExit}){
  const controller=new AbortController(),opts={signal:controller.signal};
  let room=null,engine=null,factory=null,all=new Map(),indexed=new Map(),since={},queued=[],held=new Set();
- let raf=0,timer=0,disposed=false,locked=false,seq=0,offset=0,screen='',verificationAt=0,answered=-1,lastQuiz='';
+ let raf=0,timer=0,disposed=false,locked=false,seq=0,offset=0,screen='',verificationAt=0,answered=-1,lastQuiz='',waitingSignature='',pendingPoll=null,commandPending=false,liveText='';
  const storage='learning-arcade-room:'+userId;
  container.innerHTML=`<section class="net" dir="rtl"><style>
- .net{max-width:52rem;margin:auto;color:#edf7f6;background:#0e2034;padding:clamp(12px,3vw,28px);border-radius:18px;font:inherit}.net h2{margin:10px 0}.net button,.net input,.net select{font:inherit;border:1px solid #75a9b9;background:#183950;color:white;padding:8px 12px;border-radius:9px;min-height:42px}.net button{cursor:pointer}.net button:focus-visible{outline:3px solid #ffdc87}.net button:disabled{opacity:.55}.net label{display:grid;gap:4px}.net-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.net canvas{width:min(100%,360px,49vh);height:auto;display:block;margin:auto;touch-action:none;background:#081527}.net [data-status]{color:#ffdd92}.net [data-controls]{direction:ltr}.net [data-controls] button{touch-action:none;user-select:none}.net [data-quiz]:not(:empty){padding:12px;background:#fff;color:#12243b;border-radius:12px}.net [data-quiz] button{display:block;margin:4px 0;width:100%;text-align:start}.net ol{padding-inline-start:22px}.net-head{display:flex;align-items:center;justify-content:space-between}.net code{font-size:1.3em;letter-spacing:.12em;color:#ffe49d}
+ .net .net-seats{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.65rem;padding:0}.net-seats li{border:1px solid #47748d;border-radius:12px;padding:.7rem;background:linear-gradient(135deg,#19374a,#15293f);display:grid;gap:.35rem}.net-seats li[data-empty]{border-style:dashed;opacity:.72}.net-seats small{color:#aee9de}.net .net-departure{position:relative;text-align:center;padding:.6rem;background:linear-gradient(100deg,#0d2d41,#16485c,#2d314d);border-radius:12px}.net-departure code{display:block;font-size:clamp(1.55rem,5vw,2.4rem)}.net [data-live]{padding:.6rem;background:#17354a;border-inline-start:3px solid #e6bb68;border-radius:8px;font-variant-numeric:tabular-nums}.net{max-width:52rem;margin:auto;color:#edf7f6;background:#0e2034;padding:clamp(12px,3vw,28px);border-radius:18px;font:inherit}.net h2{margin:10px 0}.net button,.net input,.net select{font:inherit;border:1px solid #75a9b9;background:#183950;color:white;padding:8px 12px;border-radius:9px;min-height:42px}.net button{cursor:pointer}.net button:focus-visible{outline:3px solid #ffdc87}.net button:disabled{opacity:.55}.net label{display:grid;gap:4px}.net-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.net canvas{width:min(100%,360px,49vh);height:auto;display:block;margin:auto;touch-action:none;background:#081527}.net [data-status]{color:#ffdd92}.net [data-controls]{direction:ltr}.net [data-controls] button{touch-action:none;user-select:none}.net [data-quiz]:not(:empty){padding:12px;background:#fff;color:#12243b;border-radius:12px}.net [data-quiz] button{display:block;margin:4px 0;width:100%;text-align:start}.net ol{padding-inline-start:22px}.net-head{display:flex;align-items:center;justify-content:space-between}.net code{font-size:1.3em;letter-spacing:.12em;color:#ffe49d}
  </style><div class="net-head"><h2>${esc(games[settings.game]?.title)} · أونلاين</h2>${button('exit','رجوع')}</div><button type="button" data-act="friends">الأصدقاء والدعوات</button><div data-social></div><p data-status role="status"></p><div data-screen></div></section>`;
  const root=container.querySelector('.net'),body=root.querySelector('[data-screen]'),status=root.querySelector('[data-status]');
  const report=t=>{status.textContent=t;};
@@ -25,7 +25,7 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
  function ingest(state,sent){
   if(disposed)return;
   const fresh=room?.id!==state.id;
-  if(fresh){all=new Map();since={};queued=[];seq=0;engine=null;held.clear();answered=-1;lastQuiz='';}
+  if(fresh){factory=null;waitingSignature='';liveText='';all=new Map();since={};queued=[];seq=0;engine=null;held.clear();answered=-1;lastQuiz='';}
   const wallTime=Date.now(),shift=Date.parse(state.now)-(sent+(wallTime-sent)/2);offset=fresh?shift:offset*.5+shift*.5;
   let rewind=false;
   if(room&&JSON.stringify(state.players.map(p=>p.answers))!==JSON.stringify(room.players.map(p=>p.answers)))rewind=true;
@@ -45,10 +45,22 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
   if(state.status==='playing'&&!factory)factory=await loadGame(state.game);
   if(!disposed)render();
  }
- function people(){return room.players.map(p=>`<li>${esc(p.name)} ${p.slot===room.slot?'(أنت)':''} · ${p.left?'غادر':Date.now()+offset-Date.parse(p.seen)>8000?'الاتصال متأخر':p.ready?'جاهز':'متصل'}</li>`).join('');}
+ function people(){
+  return Array.from({length:room.capacity},(_,slot)=>{
+   const p=room.players.find(player=>player.slot===slot);
+   if(!p)return '<li data-empty>مقعد متاح<small>بانتظار الانضمام</small></li>';
+   const presence=p.left?'غادر':Date.now()+offset-Date.parse(p.seen)>8000?'يعيد الاتصال':p.ready?'جاهز للبدء':'متصل';
+   return `<li><strong>${esc(p.name)} ${slot===room.slot?'(أنت)':''}</strong><small>${presence}</small></li>`;
+  }).join('');
+ }
  function render(){
+  root.querySelector('h2').textContent=games[room.game].title+' · أونلاين';
   if(room.status==='waiting'){
-   screen='waiting';body.innerHTML=`<h3>غرفة الانتظار</h3><p>رمز الدعوة <code>${esc(room.code)}</code></p><p>${esc(games[room.game].title)} · ${esc(levels[room.level])} · ${timeText(room.seconds)} · ${room.capacity} لاعبين · ${room.knowledgePoints} نقطة للإجابة الصحيحة</p><ol>${people()}</ol><div class="net-row">${button('invite','مشاركة الدعوة')}${room.players[room.slot].ready?'بانتظار بقية اللاعبين':button('ready','أنا جاهز')}${button('leave','مغادرة الغرفة')}</div>`;return;
+   const seats=people();
+   const signature=[room.id,seats,room.players[room.slot].ready].join('|');
+   if(screen==='waiting'&&signature===waitingSignature)return;
+   waitingSignature=signature;screen='waiting';
+   body.innerHTML=`<h3>غرفة الانتظار</h3><div class="net-departure">رمز الدعوة <code dir="ltr">${esc(room.code)}</code></div><p>${esc(games[room.game].title)} · ${esc(levels[room.level])} · ${timeText(room.seconds)} · ${room.mode==='coop'?'تعاون ثنائي':'مواجهة'} · ${room.knowledgePoints} نقطة للإجابة الصحيحة</p><ol class="net-seats" aria-label="مقاعد الغرفة">${seats}</ol><p>يبدأ العد التنازلي المشترك عندما يجهز جميع اللاعبين.</p><div class="net-row">${button('invite','مشاركة الدعوة')}${room.players[room.slot].ready?'بانتظار بقية اللاعبين':button('ready','أنا جاهز')}${button('leave','مغادرة الغرفة')}</div>`;return;
   }
   if(room.status==='playing'){
    if(screen!=='play'){
@@ -82,7 +94,8 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
   const g=room.mode==='coop'?engine.boards[0]:engine.boards[room.slot],canvas=body.querySelector('canvas');
   g.draw(canvas.getContext('2d'),360,460);
   const time=Math.max(0,room.seconds-Math.floor(tick/60));
-  body.querySelector('[data-live]').textContent=tick<0?'تبدأ المباراة بعد '+Math.ceil(-tick/60):time===0?'انتهى الوقت · التحقق من النتيجة':timeText(time)+' · '+room.players.map(p=>p.name+' '+engine.score(p.slot)).join(' | ');
+  const summary=tick<0?'تبدأ المباراة بعد '+Math.ceil(-tick/60):time===0?'انتهى الوقت · التحقق من النتيجة':timeText(time)+' · '+room.players.map(p=>p.name+' '+(p.left?0:engine.score(p.slot)+room.knowledgePoints*Object.values(p.answers).filter(a=>a.correct).length)).join(' | ');
+  if(liveText!==summary){body.querySelector('[data-live]').textContent=summary;liveText=summary;}
   const quiz=body.querySelector('[data-quiz]'),visible=phase>=1140&&phase<1740&&tick<room.seconds*60;
   const sig=visible?[ix,room.index,!!room.question,answered===ix||!!room.players[room.slot].answers[ix]].join('/'):'';
   if(sig!==lastQuiz){
@@ -94,7 +107,7 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
  async function poll(){
   if(disposed)return;
   if(room&&['waiting','playing'].includes(room.status)&&!locked){
-   locked=true;
+   let release;pendingPoll=new Promise(resolve=>{release=resolve;});locked=true;
    try{
     const before=Date.now();const expired=room.deadline&&before+offset>Date.parse(room.deadline)+1300;
     if(expired&&before-verificationAt>5000){verificationAt=before;await verify(room.id);}
@@ -105,23 +118,29 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
     }
     if(screen!=='result')report('');
    }catch(err){report('تعذرت المزامنة. ستُعاد المحاولة تلقائيًا. '+(err?.message||''));}
-   finally{locked=false;}
+   finally{locked=false;pendingPoll=null;release();}
   }
-  timer=setTimeout(poll,room?.status==='playing'?320:1200);
+  if(!disposed)timer=setTimeout(poll,room?.status==='playing'?320:1200);
  }
  root.addEventListener('click',async e=>{
   const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
   if(a==='friends'){
-   try{const {contacts}=await import('./social.mjs');await contacts(root.querySelector('[data-social]'),rpc,room?.status==='waiting'?room.id:null,code=>update('join',{code}));}
+   try{const {contacts}=await import('./social.mjs');await contacts(root.querySelector('[data-social]'),rpc,room?.status==='waiting'?room.id:null,async code=>{if(commandPending)return;commandPending=true;try{if(pendingPoll)await pendingPoll;if(disposed)return;locked=true;await update('join',{code});root.querySelector('[data-social]').replaceChildren();}finally{locked=false;commandPending=false;}});}
    catch{report('تعذر تحميل الأصدقاء. تحقق من تفعيل خدمة الدعوات.');}return;
   }
   if(a==='exit'){onExit?.();return;}
   if(a==='invite'){
-   try{if(navigator.share)await navigator.share({text:'انضم إلى غرفتي في '+games[room.game].title+' · الرمز '+room.code});else await navigator.clipboard.writeText(room.code);report('رمز الغرفة '+room.code);}catch{}return;
+   try{if(navigator.share)await navigator.share({text:'انضم إلى غرفتي في '+games[room.game].title+' · الرمز '+room.code});else await navigator.clipboard.writeText(room.code);report('رمز الغرفة '+room.code);}catch{report('رمز الدعوة '+room.code);}return;
   }
   if(a==='again'){room=null;engine=null;factory=null;main();return;}
-  if(locked&&a.startsWith('answer')){setTimeout(()=>{if(!disposed)e.target.click();},100);return;}
-  if(locked)return;locked=true;
+  if(commandPending)return;
+  const origin=room?.id,questionIndex=room?.index;
+  commandPending=true;
+  if(pendingPoll)await pendingPoll;
+  if(disposed||room?.id!==origin||(a.startsWith('answer')&&(room?.index!==questionIndex||answered===questionIndex))){
+   commandPending=false;return;
+  }
+  locked=true;
   try{
    if(a==='history'||a==='ranking'){
     const rows=await call(a,{period:body.querySelector('[data-period]').value});
@@ -135,7 +154,7 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
    else if(a.startsWith('answer')){const ix=room.index;await update('answer',{index:ix,choice:Number(a.slice(6))});answered=ix;}
    report('');
   }catch(err){const msg=err?.message||String(err);report(Object.entries(messages).find(([k])=>msg.includes(k))?.[1]||'تعذر تنفيذ الطلب. '+msg);}
-  finally{locked=false;}
+  finally{locked=false;commandPending=false;}
  },opts);
  const touch=new Map();
  function point(e,c){const b=c.getBoundingClientRect();return {x:Math.max(0,Math.min(.999,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))};}

@@ -102,7 +102,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
 @media(max-width:760px){.layout{display:block;padding-bottom:calc(76px + env(safe-area-inset-bottom))}.sidebar{display:none}.content{padding:20px 18px 30px}.topbar{height:65px;padding:0 18px}.top-pill{display:none}.top-end{gap:7px}.breadcrumb .slash,.breadcrumb strong{display:none}.breadcrumb{font-size:.67rem}.mobile-bottom{height:calc(66px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--line);background:var(--side);z-index:90}.mobile-bottom button{min-width:0;font-size:.6rem;color:#abc2b5;min-height:54px}.mobile-bottom button.active{color:#f1d397}.dashboard-kicker{font-size:.6rem;line-height:1.8;margin-bottom:16px}.edition{display:none}.dashboard-hero{grid-template-columns:1fr;padding:26px;gap:25px;border-radius:16px}.dashboard-hero h1{font-size:2.3rem}.dashboard-hero .hero-copy>p{font-size:.83rem;margin-bottom:21px}.dashboard-hero .hero-actions{display:grid;grid-template-columns:1fr 1fr}.dashboard-hero .btn{padding:11px 8px;font-size:.73rem;gap:5px}.hero-bottom-note{font-size:.6rem;gap:7px;margin-top:20px}.journey-panel{display:grid;grid-template-columns:56px 1fr auto;column-gap:15px;text-align:right;padding:17px;align-items:center}.journey-emblem{grid-row:1/4;width:53px;height:53px;margin:0}.journey-emblem svg{width:31px}.journey-panel>span{grid-column:2}.journey-panel h2{grid-column:2;font-size:1rem}.journey-panel>strong{grid-column:3;grid-row:1/3;font-size:1.1rem}.journey-panel .bar{grid-column:2/4;grid-row:3;margin:8px 0 0}.journey-panel p{display:none}.dashboard-metrics{grid-template-columns:1fr 1fr;gap:10px}.mini-stat{padding:14px 11px;gap:9px;border-radius:11px}.mini-icon{width:34px;height:34px;flex-shrink:0}.mini-icon svg{width:17px}.mini-stat strong{font-size:1.22rem}.mini-stat div>span{font-size:.62rem}.path-grid{grid-template-columns:1fr}.path-card{padding:21px}.path-card .tag{position:absolute;top:24px;left:21px}.path-card h3{font-size:1.1rem}.path-card p{max-width:none;margin-bottom:15px}.path-card .path-icon{margin-bottom:15px}.unit-card-grid{gap:11px}.unit-map-card{padding:16px}.unit-map-card p{font-size:.67rem;min-height:55px}.unit-book{left:16px;top:20px}.unit-count{font-size:.6rem}.unit-map-card h3{font-size:.87rem}.unit-index{font-size:1.5rem}.dashboard-lower,.duel-breakdown,.unit-lessons{grid-template-columns:1fr}.section-header{gap:12px;align-items:center;margin-top:27px}.section-header h2{font-size:1.13rem}.section-header .text-link{font-size:.66rem}.dashboard-lower .panel{padding:20px}.setup-wrap{display:block}.setup-intro{padding:0 5px 20px}.setup-intro h1{font-size:1.9rem}.setup-facts{margin-top:15px;gap:8px}.form-card{padding:22px}.segmented{gap:3px}.segmented button{font-size:.72rem}.question-head{gap:10px;align-items:center}.question-head h2{font-size:1.08rem}.question-head .eyebrow{font-size:.64rem}.timer-box{min-width:80px;padding:8px 10px}.question-body{padding:20px 16px}.question-body h3{font-size:1.1rem;line-height:1.95}.question-head{padding:18px 16px}.choice{font-size:.92rem;padding:13px 12px;gap:10px}.choice-letter{width:30px;height:30px;font-size:.8rem}.game-topline{gap:10px;flex-wrap:wrap}.game-topline .text-link{font-size:.72rem}.review-answers{grid-template-columns:1fr}.result-hero{padding:30px 20px}.result-hero h1{font-size:1.6rem}.result-extra{font-size:.7rem}.panel{padding:20px}.heading h1{font-size:1.8rem}.heading p{font-size:.8rem}.about-hero{padding:27px 20px}.settings-grid,.stats-grid{grid-template-columns:1fr}.backline{margin-bottom:20px}.game-side-panel .question-jump{grid-template-columns:repeat(8,1fr)}.question-jump button{min-height:34px}.modal{width:calc(100% - 28px);padding:24px;margin:14px}.modal-actions .btn{flex:1}.chart-bars{height:180px}.nav-label{margin:10px}.layout.sidebar-open .sidebar{width:270px;overflow-y:auto}.layout.sidebar-open .student-credit{display:block}.weak-row{font-size:.8rem}.unit-stat-row{margin:18px 0}.achievement-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.content{padding-inline:14px}.dashboard-hero{padding:21px}.dashboard-hero h1{font-size:2rem}.dashboard-hero .hero-actions{grid-template-columns:1fr}.unit-card-grid{grid-template-columns:1fr}.unit-map-card p{min-height:0}.unit-map-card{padding:20px}.unit-count{font-size:.7rem}.unit-map-card p{font-size:.78rem}.unit-map-card h3{font-size:1rem}.dashboard-kicker{font-size:.56rem}.game-side-panel .question-jump{grid-template-columns:repeat(6,1fr)}.achievement-grid{grid-template-columns:1fr}.topbar{padding-inline:14px}.top-end .icon-btn{min-width:34px;width:34px}.top-start{min-width:0}.breadcrumb svg{display:none}.matching-row{display:flex;flex-wrap:wrap}.matching-row select{flex:1 1 100%}}
 @media(min-width:761px){.icon-btn.mobile-menu{display:none}.sidebar{overflow-y:auto;scrollbar-width:thin}.sidebar nav{gap:2px}.sidebar .nav-item{margin:2px 0}.sidebar .brand{padding-bottom:22px}}
-@media(max-width:1080px){.game-side:has(.side-info){display:none}}
+@media(max-width:1080px){.game-side:has(.side-info){order:1}.game-side-panel:has(.side-info){display:none}}
 
 /* Account access: the same learning space, with an explicit identity boundary. */
 .auth-screen{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:52px;width:min(1160px,100%);margin:auto;padding:46px 35px;isolation:isolate}
@@ -159,6 +159,34 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
 .arcade-shelf{margin:1.5rem 0}.arcade-shelf>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:1rem}.arcade-shelf article{overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:var(--panel)}.arcade-shelf img{display:block;width:100%;height:auto;aspect-ratio:2/1}.arcade-shelf article>div{padding:1rem}.arcade-shelf h3{margin:.35rem 0}.arcade-shelf p{margin:.3rem 0 1rem}.arcade-modal{border:0;border-radius:18px;padding:0;width:min(1000px,96vw);max-width:100vw;max-height:96dvh;color:#f6f4f0;background:#111b2d;overscroll-behavior:contain}.arcade-modal::backdrop{background:#030815db}
 .answer-area .choice,.answer-area .choice-letter{background:#223750;color:#fff}.answer-area .choice:is(:hover,.chosen){background:#354e68;color:#fff}.answer-area .choice.chosen{outline:2px solid #ffde88}[data-theme=light] .answer-area .choice,[data-theme=light] .answer-area .choice-letter{background:#fff;color:#172b40}[data-theme=light] .answer-area .choice:is(:hover,.chosen){background:#dbeaf7;color:#132d45}[data-theme=light] .answer-area .choice.chosen{outline:2px solid #275384}
 
+/* Cabinet art stays in flow so every button remains reachable at narrow widths. */
+.game-cover{display:block;overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#102a30;position:relative}
+.game-cover img,.arcade-shelf .game-cover img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.arcade-shelf .game-cover{border-radius:0}
+.edu-catalog article .game-cover,.mode-card .game-cover{margin-bottom:.4rem;flex:none}
+.mode-grid .mode-card .game-cover,.challenge-invite .game-cover{width:100%}
+.setup-intro .game-cover{margin-bottom:1.25rem}
+.challenge-invite{display:grid;grid-template-columns:minmax(150px,32%) 1fr;align-items:center;gap:1.5rem;margin-bottom:1rem}
+.challenge-invite p{margin:.5rem 0 1rem}
+.result-hero>.game-cover{width:min(100%,420px);margin:0 auto 1rem}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .game-cover img{transition:transform .35s ease,filter .35s ease}
+ :is(.edu-catalog article,.arcade-shelf article,.mode-card,.challenge-invite):is(:hover,:focus-within) .game-cover img{transform:scale(1.045);filter:brightness(1.08)}
+}
+@media(max-width:580px){.challenge-invite{grid-template-columns:1fr;gap:.8rem}}
+.challenge-board{overflow:hidden;margin-block-end:1rem;border-radius:16px}
+.challenge-board>.game-cover{border-radius:0}
+.challenge-board>div{padding:1rem}
+.challenge-options{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.65rem 0}
+.challenge-options [aria-pressed=true],.challenge-board [data-action=review-flag][aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+.challenge-options meter{width:100%;height:18px;accent-color:var(--gold)}
+.challenge-stops{width:100%;display:flex;flex-wrap:wrap;gap:.3rem}
+.challenge-stops i{width:14px;height:14px;border:1px solid var(--muted);transform:rotate(45deg);margin:3px}
+.challenge-stops .current{border:2px solid var(--gold)}
+.challenge-stops .complete{background:var(--gold);border-color:var(--gold)}
+
+.online-countdown{text-align:center}.online-countdown .game-cover{width:min(100%,360px);margin:0 auto 1rem}.online-countdown strong{font-size:2rem;color:var(--gold)}
+
 .edu-wiring{position:relative;padding:12px 0}.edu-wiring .edu-pairs{gap:60px;position:relative;z-index:1}.edu-node{position:relative;min-width:0}.edu-node>.btn{width:calc(100% - 12px);min-height:70px;background:var(--panel)}.edu-node.linked>.btn{border-color:var(--gold)}.edu-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.edu-wires path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round}.edu-memory .edu-node{border-radius:15px;background:var(--panel2);perspective:800px;margin-bottom:10px}.edu-memory .edu-node>.btn:first-child{font-size:1.1rem;min-height:95px;transition:transform .3s}.edu-memory .edu-node>.btn.flipped{transform:rotateX(360deg)}.edu-memory .edu-node>.btn:last-child{min-height:36px;font-size:.8rem;margin-top:0}.edu-game-8 [data-edu=order],.edu-game-8 [data-edu=remove]{border-bottom:6px solid var(--gold);border-radius:6px;box-shadow:0 5px 0 var(--panel2)}.edu-game-7 [data-edu=letter]{font-size:1.8rem;width:55px;height:60px;border-bottom:5px solid var(--gold)}.edu-game-7 .edu-spelling{padding:20px;border:2px dashed var(--gold);letter-spacing:5px;text-align:center}.edu-grid .btn[aria-pressed=true]{background:var(--gold);color:var(--panel);outline:0}.edu-board section{background:var(--panel2)}.edu-board [data-edu=board]{display:block;width:calc(100% - 12px);min-height:80px;font-size:1.2rem;border:2px solid var(--gold)}.edu-board button:disabled{opacity:.3}.edu-library [data-edu=clue]{min-height:130px;border-radius:5px 15px 15px 5px;border-inline-start:12px solid var(--gold);background:var(--panel2)}
 @media(max-width:500px){.edu-wiring .edu-pairs{gap:30px}.edu-node>.btn{margin:3px;width:calc(100% - 6px);font-size:.85rem}.edu-memory .edu-node>.btn:first-child{min-height:110px}}
 
@@ -195,6 +223,37 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
 .edu-lantern{position:absolute;top:18px;left:calc(50% - 10px);width:20px;height:36px;border:3px solid #a78952;border-radius:8px;background:radial-gradient(#fff6a1,#e7a136);box-shadow:0 0 32px #ffca5b88}.edu-lantern:before{content:'';position:absolute;height:18px;left:6px;top:-21px;border-left:2px solid #ac8c54}.edu-flow:not(.connected) .edu-water{animation:none;opacity:.25}.edu-flow.connected{box-shadow:inset 0 0 35px #8fffaa33}.edu-play [data-gate].scene-selecting{animation:gate-open .24s ease-in both}.edu-play [data-edu=board].scene-selecting{animation:tile-forward .24s ease-in both}.edu-round-outcome{position:relative;overflow:hidden;padding:20px;border:1px solid var(--gold);border-radius:20px;text-align:center;background:var(--panel2)}.edu-round-outcome.is-complete{background:radial-gradient(#285d49,#092b35);color:#ffe8ad;animation:prize-reveal .5s ease-out}.edu-round-outcome span{display:block;font-size:2.5rem;animation:scene-unlock .6s ease-out}.edu-game-3 .edu-task{overflow:visible}.edu-game-3 .edu-wheel-wrap{width:260px;max-width:100%}@keyframes gate-open{to{transform:perspective(500px) rotateY(-24deg) scale(1.04);box-shadow:0 0 35px #ffe6a188}}@keyframes tile-forward{to{transform:scale(1.08);box-shadow:0 0 35px #ffe6a188}}@media(prefers-reduced-motion:reduce){.edu-round-outcome,.edu-round-outcome span{animation:none}}
 .edu-round-outcome.is-complete:after,.million-outcome.is-win:after{content:'';position:absolute;inset:-80% 0 0;pointer-events:none;background-image:radial-gradient(ellipse,#ffda79 0 3px,transparent 4px),radial-gradient(ellipse,#8fe5c2 0 3px,transparent 4px),radial-gradient(ellipse,#9dbfff 0 2px,transparent 3px);background-size:67px 83px,91px 103px,113px 67px;background-position:0 0,29px 13px,43px 39px;animation:scene-confetti 1.3s ease-out both}@keyframes scene-confetti{from{transform:translateY(-15%);opacity:0}20%{opacity:.9}to{transform:translateY(55%) rotate(8deg);opacity:0}}@media(prefers-reduced-motion:reduce){.edu-round-outcome.is-complete:after,.million-outcome.is-win:after{display:none}}.effects-low .edu-round-outcome.is-complete:after,.effects-low .million-outcome.is-win:after{display:none}
 .edu-play .edu-task>h2{animation:prize-reveal .28s ease-out}.edu-play progress::-webkit-progress-value{transform-origin:right;animation:scene-progress .35s ease-out}.edu-play progress::-moz-progress-bar{background:linear-gradient(90deg,#a7762e,#ffe2a0);transform-origin:right;animation:scene-progress .35s ease-out}@keyframes scene-progress{from{transform:scaleX(.75)}to{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.edu-play .edu-task>h2,.edu-play progress::-webkit-progress-value{animation:none}.edu-play progress::-moz-progress-bar{animation:none}}.effects-low .edu-play progress::-webkit-progress-value{animation:none}.effects-low .edu-play progress::-moz-progress-bar{animation:none}
+
+/* Scoreboard and stage geometry are drawn locally, including in the standalone build. */
+.million-dais{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8%;min-height:160px;padding:18px;border-radius:18px;border:1px solid #b9a168;background:radial-gradient(ellipse at 50% 100%,#52779b 0%,#162e61 39%,#0b122e 70%);box-shadow:inset 0 0 35px #02091a}
+.million-dais:before{content:'';position:absolute;z-index:-1;inset:0;background:repeating-conic-gradient(from -4deg at 50% 130%,transparent 0deg 12deg,#aacfff32 13deg 14deg,transparent 15deg 19deg);animation:studio-lights 7s ease-in-out infinite alternate}
+.million-dais:after{content:'';position:absolute;z-index:-1;inset:auto -5% -22%;height:45%;border:4px double #dac387;border-radius:50%;background:repeating-radial-gradient(ellipse,#1d3864 0px 8px,#7baac4 9px,#112748 11px 24px);box-shadow:0 -4px 12px #d0c49288}
+.million-dais i{width:clamp(22px,5vw,56px);height:76px;border:3px double #899abb;border-radius:50% 50% 12% 12% / 12% 12% 25% 25%;background:linear-gradient(90deg,#131d36,#5680b4 34%,#283e63 68%,#101b33);transform:translateY(24px) perspective(200px) rotateX(-12deg);box-shadow:0 -6px 12px #aaccff44}
+.million-display{text-align:center;padding:6px 26px 12px;border:1px solid #e8c67c;border-radius:24% / 50%;background:radial-gradient(ellipse,#243b66,#091429 75%);box-shadow:0 0 0 4px #101f3e,0 0 0 5px #99adc8,0 4px 25px #a7caff44}
+.million-display strong,.million-display span{display:block}.million-display strong{color:#ffe397;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;font-variant-numeric:tabular-nums}.million-display span,.million-display small{color:#e3e9f5;font-size:.8rem}
+.million-ladder{margin:12px 0}.million-ladder summary{cursor:pointer;color:#ffe2a1;padding:8px 12px;border-block:1px solid #97afcb55}.million-ladder summary b{float:inline-end;font-variant-numeric:tabular-nums}
+.edu-game-0 .million-ladder .edu-ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}.million-ladder .edu-ladder li{display:flex;align-items:center;gap:6px}.million-ladder li span{font-size:.72rem;opacity:.78}
+.million-poll{margin:16px 0;padding:14px;border:1px solid #849dc3;border-radius:12px;background:#09192f;color:#e7f3ff}.million-poll figcaption{font-weight:700;margin-bottom:8px}.million-vote{display:grid;grid-template-columns:minmax(6em,1fr) minmax(30px,.5fr) 3.4em;align-items:center;gap:8px}.million-vote meter{width:100%;accent-color:#dfb867}
+@keyframes studio-lights{to{transform:scale(1.08) rotate(4deg);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.million-dais:before{animation:none}}
+
+.edu-card-brief{font-size:.9rem}.edu-card-brief summary{cursor:pointer;color:var(--gold);font-weight:700}.edu-card-brief p{margin:.5rem 0}
+.edu-rig{max-width:32rem;margin:1rem auto;text-align:center;padding:.8rem 1rem;border:1px solid #ad9355;border-radius:12px;background:#0b2430}
+.edu-crane{height:54px;position:relative;direction:ltr;overflow:hidden;border-bottom:3px solid #7f9a9a;background:repeating-linear-gradient(90deg,transparent 0 9%,#8bbdc044 9% 10%) bottom/100% 8px no-repeat}
+.edu-crane b{position:absolute;left:40%;width:20%;inset-block:0;background:#87e7ad29;border-inline:1px dashed #a9ef9b}
+.edu-crane i{position:absolute;top:24px;left:0;width:12%;height:18px;border:2px solid #f2dcab;border-radius:3px;background:linear-gradient(#c2ae75,#907d5a);animation:edu-traverse var(--period) ease-in-out infinite alternate}
+.edu-crane i::before{content:'';position:absolute;left:50%;bottom:100%;height:30px;border-left:2px solid #cdd7c0}
+.edu-crane.is-set i{animation-play-state:paused;visibility:hidden}.edu-crane.is-set b{background:#96edb149}
+@keyframes edu-traverse{from{left:0}to{left:88%}}
+@media(prefers-reduced-motion:reduce){.edu-crane i{animation:none;left:44%}}
+.effects-low .edu-crane i{animation:none;left:44%}
+.edu-paused{text-align:center;padding:clamp(2rem,8vw,6rem);background:radial-gradient(ellipse at top,#234c50,#102932);color:#f4e5cb}
+.edu-library [data-edu=clue]{position:relative;isolation:isolate;overflow:hidden;border-inline-start:8px ridge #c29a57;background:repeating-linear-gradient(0deg,transparent 0 16px,#b98c4836 17px 19px),linear-gradient(100deg,#3f2d22,#50332c,#251f20);color:white}
+.edu-library [data-edu=clue]:nth-child(2){background-color:#20565c;background-blend-mode:luminosity}.edu-library [data-edu=clue]:nth-child(3){background-color:#584177;background-blend-mode:luminosity}
+.edu-game-8 .edu-pairs .edu-node button,.edu-game-8 [data-edu=order],.edu-game-8 [data-edu=remove]{background:linear-gradient(145deg,#3a5664,#172e39);color:white;border-radius:3px 14px 3px 14px;border:1px solid #87b4ac;border-bottom:5px solid #739e96}
+.arcade-dialog.practice-blocks{border-color:#59c7a4}.arcade-dialog.practice-space{border-color:#9a90ea}.arcade-dialog.practice-pearls{border-color:#81ccdf}.arcade-dialog.practice-rhythm{border-color:#de91cc}
+.edu-keyrack,.edu-field-notes{border:1px solid #a9925c;border-radius:12px;padding:.8rem 1.1rem;background:#262a25;color:#fff2d6;margin-block:1rem}
+.edu-keyrack .btn{border-color:#e3b86c;color:#ffe7ad}.edu-keyrack [role=status]{display:block}.edu-field-notes summary{cursor:pointer;font-weight:700}
 
 @font-face{font-family:Tajawal;src:url('./fonts/Tajawal-Regular.ttf') format('truetype');font-display:swap}body,button,input,select{font-family:Tajawal,sans-serif}.learning-units,.credits-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.learning-lesson{display:block;width:100%;text-align:right;padding:18px;border:1px solid #d5ac5755;border-radius:12px;background:#0b3028;color:white;margin:10px 0}.learning-lesson small{display:block;color:#d5ac57}.learning-tabs,.learning-toolbar{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.learning-tabs button{padding:12px 20px;border-radius:24px;border:1px solid #d5ac57;background:transparent;color:inherit}.learning-tabs [aria-selected=true]{background:#d5ac57;color:#17252b}.learning-card{margin:18px 0;padding:16px;border:1px solid #d5ac5755;border-radius:16px}.source-excerpt{display:block;max-width:100%;width:100%;height:auto;background:#fff;border-radius:8px;margin:8px 0}.learning-card details{padding:12px;background:#0f8b6d18}.learning-card summary{cursor:pointer;font-weight:bold}#lesson-video{width:100%;max-height:70vh;background:#000;border-radius:16px}.brand-subtitle{color:#d5ac57}.credits-grid h3{font-size:1.8rem}@media(max-width:680px){.learning-units,.credits-grid{grid-template-columns:1fr}.learning-tabs button{padding:10px}.learning-panel{padding:12px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -639,6 +698,30 @@ html:fullscreen .layout:has(.revision-reader) :is(.sidebar,.topbar,.site-footer,
 .effects-low .wall-arena[data-danger=red] .wall-danger-line,.effects-low .wall-feedback{animation:none}
 .wall-join{margin-block:16px}.wall-join label{display:block;max-width:280px;margin-block:12px}
 .wall-match-score{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* The moving gate, its guide rails and the marked floor share the same projection. */
+.wall-arena {
+ height:clamp(150px,24vh,235px); isolation:isolate; border:2px solid #927c50;
+ background:radial-gradient(ellipse at 50% 88%,#6da798 0%,#285b61 29%,#193043 57%,#0b1724 85%);
+ box-shadow:inset 0 0 34px #020e1f,0 8px 20px #07172333;
+}
+.wall-vault,.wall-line-guide{position:absolute;inset:0;pointer-events:none}
+.wall-vault {display:flex;align-items:flex-end;justify-content:center;gap:6%;background:repeating-linear-gradient(90deg,#0000 0 15%,#dec68d15 15.2% 15.6%,#0000 15.8% 18%)}
+.wall-vault i {width:17%;height:72%;border:clamp(4px,1vw,12px) double #b0ac88;border-bottom:0;border-radius:100% 100% 0 0 / 55% 55% 0 0;box-shadow:0 0 0 5px #142c39,0 0 18px #113142,inset 0 0 25px #020d18;background:linear-gradient(120deg,#23464a,#0a1c2c 75%)}
+.wall-vault i:nth-child(2){height:85%;width:21%;background:radial-gradient(ellipse at 50% 85%,#ecdc9b,#72a097 22%,#233551 63%);box-shadow:0 0 0 5px #223c42,0 0 25px #92b3a488}
+.wall-line-guide{border-inline:7px double #958565;background:repeating-linear-gradient(0deg,transparent 0 12%,#e6f6ec55 12% 13%,transparent 13% 16%) left / 12px 100% no-repeat;box-shadow:inset 12px 0 12px -14px white,inset -12px 0 12px -14px white}
+.wall-stones{inset:-100% 0 auto;height:100%;border-bottom:5px ridge #cfb16c;display:flex;justify-content:space-around;align-items:flex-end;background:repeating-linear-gradient(0deg,#030e1d7d 0 2px,transparent 3px 19px,#fff4 20px 21px,transparent 21px 37px),repeating-linear-gradient(110deg,#60574a 0,#a09278 35px,#766c5f 75px,#514c42 76px 78px);box-shadow:0 8px 12px #04101ac9,inset 0 -12px 12px #352c2780}
+.wall-stones i{width:9%;height:100%;background:repeating-linear-gradient(0deg,transparent 0 23px,#f9d69381 24px 25px,transparent 26px 53px),linear-gradient(90deg,#483e32,#c4a66d 12%,#786744 23% 78%,#cdb582 88%,#655848);border-inline:2px solid #473f37}
+.wall-danger-line{height:4px;z-index:2}
+.wall-arena[data-response=hit]{animation:wall-impact .32s ease-out}
+.wall-arena[data-response=push] .wall-danger-line{animation:wall-repel .55s ease-out}
+.wall-danger-status{align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.wall-danger-status b{font-variant-numeric:tabular-nums}.wall-match-score small{display:block}
+.wall-room-wait{border-block-start:4px solid var(--gold);text-align:center;background:radial-gradient(ellipse at top,var(--panel2),var(--panel) 75%)}.wall-room-wait .wall-controls{justify-content:center}
+@keyframes wall-impact{25%{transform:translateX(4px)}65%{transform:translateX(-3px)}}
+@keyframes wall-repel{0%{box-shadow:0 -55px 45px 25px #82fdd0c9}100%{box-shadow:0 0 18px 5px var(--danger)}}
+
+@media(prefers-reduced-motion:reduce){.wall-arena[data-response],.wall-arena[data-response] .wall-danger-line{animation:none}}
 
 .academic-semester { display: grid; gap: 1rem; }
 .academic-semester .surface { min-width: 0; }
@@ -1434,14 +1517,32 @@ const Auth=(()=>{
 /** Central generated audio; no network assets or correctness cues during exams. */
 const Sound=(()=>{
  let context,voice;
+ const cues={
+  start:[580,730,870],win:[920,1150,1380],defeat:[140,110,82],
+  correct:[760,950],wrong:[170,125],level:[1200,1500,1800],achievement:[1040,1300,1560],
+  coins:[980,1470],combo:[1100,1466],point:[760,960],finish:[660,825,990],
+  timeout:[170,100],tap:[430,370],tick:[390,320],tie:[580,580],
+  connect:[620,930],inspect:[340,510],unlock:[880,1320],build:[740,1110],
+  spin:[260,80],stop:[680,340],suspense:[220,208],
+  studioAid:[600,780,940],wallPush:[280,420,560],wallImpact:[150,85,55],wallStart:[360,490,700]
+ };
  function stop(){try{voice?.stop();}catch{}voice=null;}
  function play(kind='tap'){
   if(!S.settings.sounds||document.querySelector('video:not([data-paused])')||S.session?.mode==='exam'&&S.session.phase!=='finished')return;
   try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;context??=new C();if(context.state==='suspended')void context.resume();stop();
    const key=typeof kind==='boolean'?(kind?'correct':'wrong'):kind;
-   const frequencies={start:580,combo:1100,coins:980,correct:760,point:760,wrong:170,timeout:170,win:920,finish:660,defeat:140,achievement:1040,level:1200,tap:430,connect:620,inspect:340,unlock:880,build:740,spin:260,stop:680,suspense:220};
-   const o=context.createOscillator(),gain=context.createGain(),now=context.currentTime,duration=['win','achievement','level'].includes(key)?.32:key==='spin'?.6:key==='suspense'?.3:.10;
-   o.frequency.setValueAtTime(frequencies[key]||530,now);if(key==='spin')o.frequency.exponentialRampToValueAtTime(80,now+duration);if(['unlock','build'].includes(key))o.frequency.exponentialRampToValueAtTime(1320,now+duration);gain.gain.setValueAtTime(Math.min(1,Math.max(0,Number(S.settings.volume??.5)))*.08,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(gain).connect(context.destination);o.start();o.stop(now+duration);voice=o;
+   const notes=cues[key]||cues.tap,now=context.currentTime;
+   const volume=Math.min(1,Math.max(0,Number(S.settings.volume??.5)));
+   if(!volume)return;
+   const duration=key==='spin'?.6:notes.length===3?.34:key==='suspense'?.3:.13;
+   const o=context.createOscillator(),gain=context.createGain();
+   o.type=['wrong','timeout','defeat','build','wallImpact'].includes(key)?'triangle':'sine';
+   o.frequency.setValueAtTime(notes[0],now);
+   for(let i=1;i<notes.length;i++)o.frequency.exponentialRampToValueAtTime(notes[i],now+duration*.85*i/(notes.length-1));
+   gain.gain.setValueAtTime(volume*.065,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+   o.connect(gain).connect(context.destination);
+   o.onended=()=>{o.disconnect();gain.disconnect();if(voice===o)voice=null;};
+   o.start();o.stop(now+duration);voice=o;
   }catch{}
  }
  return {play,stop,status:()=>context?.state||'uninitialized'};
@@ -1567,8 +1668,11 @@ const Wall=(()=>{
   else body=q?`<div class="wall-question"><p>ضع دائرة حول رمز الإجابة الصحيحة${context?' · '+e(context):''}</p><h3>${e(q.prompt)}</h3><div class="wall-answers">${q.options.map((o,i)=>`<button type="button" class="wall-choice" data-wall="answer" data-value="${e(o.id)}" ${busy?'disabled':''}><b>${letters[i]}</b><span>${e(o.text)}</span></button>`).join('')}</div></div>`:'';
   return `<section class="wall-play">
    <div class="wall-hud"><span>النقاط <b>${nf(r.score)}</b></span><span>السلسلة <b>${nf(r.streak)}</b></span><span>السرعة <b>${nf(Math.round(r.speed*100))}٪/ث</b></span><span>السؤال <b>${nf(r.index+1)} من ${nf(r.total)}</b></span></div>
-   <div class="wall-arena" data-danger="green" aria-hidden="true"><div class="wall-stones"></div><div class="wall-danger-line"></div></div>
-   <div class="wall-danger-status"><span id="wall-danger-label" role="status">الخطورة منخفضة</span><span id="wall-time">${fmt(r.elapsed)}</span></div>
+   <div class="wall-arena" data-danger="green" data-response="${r.phase==='feedback'?(r.feedback.correct?'push':'hit'):''}" aria-hidden="true">
+    <div class="wall-vault"><i></i><i></i><i></i></div>
+    <div class="wall-stones"><i></i><i></i><i></i></div><div class="wall-line-guide"></div><div class="wall-danger-line"></div>
+   </div>
+   <div class="wall-danger-status"><span id="wall-danger-label" role="status">الخطورة منخفضة</span><span>المسافة إلى الخطر <b id="wall-clearance">${nf(Math.round(100*(1-r.height)))}٪</b></span><span>زمن الصمود <b id="wall-time">${fmt(r.elapsed)}</b></span></div>
    <div class="wall-controls">${btn('sound',S.settings.sounds?'كتم الصوت':'تشغيل الصوت')}${!isMatch&&r.phase==='playing'?btn('pause','إيقاف مؤقت',busy):''}${btn('exit',isMatch?'انسحاب':'إنهاء الجولة',busy)}</div>${body}</section>`;
  }
  function view(){
@@ -1582,7 +1686,8 @@ const Wall=(()=>{
   const arena=document.querySelector('.wall-arena');
   if(!arena||!r)return;
   const stone=arena.querySelector('.wall-stones'),label=document.getElementById('wall-danger-label'),time=document.getElementById('wall-time');
-  const counter=document.getElementById('wall-countdown');
+  const counter=document.getElementById('wall-countdown'),clearance=document.getElementById('wall-clearance');
+  let lastPercent=-1,lastSecond=-1;
   function tick(){
    if(!isCurrent()||!arena.isConnected)return;
    const seconds=clock(),p=WallRules.project(r,seconds);
@@ -1591,7 +1696,10 @@ const Wall=(()=>{
    if(arena.dataset.danger!==band)arena.dataset.danger=band;
    const text=r.phase==='playing'&&r.freeze>seconds&&r.delay<=seconds?'الجدار مجمّد':p.height<.42?'الخطورة منخفضة':p.height<.65?'الخطورة متوسطة':p.height<.84?'اقترب الجدار':'خطر وشيك';
    if(label.textContent!==text)label.textContent=text;
-   if(time.textContent!==fmt(p.elapsed))time.textContent=fmt(p.elapsed);
+   const remaining=Math.max(0,Math.round(100*(1-p.height)));
+   if(remaining!==lastPercent){clearance.textContent=nf(remaining)+'٪';lastPercent=remaining;}
+   const second=Math.floor(p.elapsed);
+   if(second!==lastSecond){time.textContent=fmt(second);lastSecond=second;}
    if(counter){const n=Math.ceil(r.delay-seconds);if(n<=0){redraw();return;}if(counter.textContent!==nf(n))counter.textContent=nf(n);}
    if(p.height>=1&&r.phase==='playing'){onDanger();return;}
    if(r.phase==='playing'&&!document.hidden)raf=requestAnimationFrame(tick);
@@ -1614,7 +1722,7 @@ const Wall=(()=>{
   round=result;mark=performance.now();stateRequested=false;
   if(round?.phase==='finished'){
    if(!ranked&&round.reason!=='abandoned')localBest=Math.max(localBest,round.score);
-   playSound(round.reason==='complete'?'win':'finish');if(ranked)void refreshBoard();
+   playSound(round.reason==='complete'?'win':round.reason==='danger'?'defeat':'finish');if(ranked)void refreshBoard();
   }
   ui();
  }
@@ -1635,13 +1743,13 @@ const Wall=(()=>{
    if(server){
     const next=await Auth.wallRpc('wall_start',{p_level:level,p_unit:unit,p_lesson:lesson});
     if(token!==db.scopeToken())return;
-    ranked=true;install(next);
+    ranked=true;install(next);playSound('wallStart');
    }else{
     const pool=EducationalContent.pool(S.valid.filter(q=>firstScope(q.lesson_id)?q.delivery_allocation==='games_challenges'&&q.type==='multiple_choice'&&isStandaloneGameQuestion(q):ids.has(q.id)),unit,lesson);
     const priority=q=>q.difficulty===level?0:q.difficulty==='medium'?1:2;
     const questions=shuffle(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,40).map(q=>presentQuestion(q));
     if(!questions.length)throw Error('لا توجد أسئلة في هذا النطاق.');
-    ranked=false;install(WallRules.start(questions,level,unit,lesson));
+    ranked=false;install(WallRules.start(questions,level,unit,lesson));playSound('wallStart');
    }
   }catch(error){message=error.message;}
   finally{pending=false;ui();}
@@ -1657,7 +1765,7 @@ const Wall=(()=>{
     :WallRules.act(round,elapsed(),action,q?.id,option);
    if(token!==db.scopeToken())return;
    install(result);
-   if(prior!=='feedback'&&round.phase==='feedback')playSound(round.feedback.correct?'correct':'wrong');
+   if(prior!=='feedback'&&round.phase==='feedback')playSound(round.feedback.correct?'wallPush':'wallImpact');
   }catch(error){message=error.message;if(action==='state')stateRequested=true;}
   finally{pending=false;ui();}
   const shouldPause=suspend||!active()||document.hidden;
@@ -1689,7 +1797,7 @@ const Wall=(()=>{
   if(action==='exit'&&!confirm('إنهاء المحاولة الآن؟ المحاولة المنسحَب منها لا تدخل الترتيب.'))return;
   void act(action,b.dataset.value);
  });
- return {view,bind,enter,leave,play,bindScene,card:()=>`<article class="surface panel wall-catalog"><span class="edu-game-icon">${ico('eduBoard',38)}</span><h2>${name}</h2><p>ادفع الجدار بإجاباتك الصحيحة وابقَ في التحدي لأطول وقت.</p><button type="button" class="btn btn-gold" data-action="navigate" data-page="wall">ابدأ اللعبة</button>${onlineMatchButton}</article>`};
+ return {view,bind,enter,leave,play,bindScene,card:()=>`<article class="surface panel wall-catalog">${Arcade.cover('wall')}<h2>${name}</h2><p>ادفع الجدار بإجاباتك الصحيحة وابقَ في التحدي لأطول وقت.</p><button type="button" class="btn btn-gold" data-action="navigate" data-page="wall">ابدأ اللعبة</button>${onlineMatchButton}</article>`};
 })();
 
 const WallMatch=(()=>{
@@ -1715,13 +1823,13 @@ const WallMatch=(()=>{
    <button type="submit" class="btn btn-gold" ${pending?'disabled':''}>انضمام</button></form>`;
  }
  function matchup(){
-  if(room.status==='waiting')return `<section class="surface panel"><h2>بانتظار صديقك</h2>
+  if(room.status==='waiting')return `<section class="surface panel wall-room-wait"><h2>بانتظار صديقك</h2>
    <p>أرسل رمز الدعوة لصديقك ليدخله من صفحة الأونلاين في سباق الجدار. يبقى الرمز صالحًا 10 دقائق.</p>
    <strong class="online-invite-code" dir="ltr" data-wall-code>${e(room.code)}</strong>
    <div class="wall-controls">${button('copy','نسخ الرمز')}${button('leave','إلغاء المواجهة')}</div></section>`;
   if(room.status==='cancelled')return `<section class="surface panel"><h2>${room.reason==='expired'?'انتهت صلاحية الدعوة':'أُلغيت المواجهة'}</h2>${button('new','مواجهة جديدة')}</section>`;
   const r=room.round;
-  const summary=`<div class="wall-hud wall-match-score"><span>أنت <b>${nf(r.score)}</b></span><span>${e(room.opponent||'المنافس')} <b>${nf(room.opponentScore)}</b></span>
+  const summary=`<div class="wall-hud wall-match-score"><span>أنت <b>${nf(r.score)}</b></span><span>${e(room.opponent||'المنافس')} <b>${nf(room.opponentScore)}</b><small>${room.opponentFinished?'أنهى الجولة':'داخل الحلبة'}</small></span>
    <span>الوقت المشترك <b id="wall-match-time">${fmt(secondsLeft())}</b></span></div>`;
   if(room.status==='active'&&r.phase!=='finished')return summary+Wall.play(r,r.question,elapsed,pending,true);
   if(room.status==='active')return summary+'<p role="status">انتهت جولتك. بانتظار صديقك أو انتهاء الوقت المشترك.</p>';
@@ -1750,28 +1858,35 @@ const WallMatch=(()=>{
    timer=setTimeout(async()=>{
     const time=document.querySelector('#wall-match-time');
     if(time)time.textContent=fmt(secondsLeft());
-    await send('state');schedule();
+    await send('state');
    },2200);
   }
  }
  async function send(action,extra={}){
   if(!active()||!player()||pending)return;
   const request=generation,token=db.scopeToken();
-  const previous=room?.round?.phase;
+  const previous=room?.round?.phase,previousStatus=room?.status,previousQuestion=room?.round?.question?.id;
   pending=true;
   try{
    const next=await Auth.wallRpc('wall_match',{p_action:action,p_id:room?.id??null,...extra});
    if(request!==generation||token!==db.scopeToken())return;
    room=next;mark=performance.now();blocked=false;message='';
    if(action==='play'&&previous!=='feedback'&&room?.round?.phase==='feedback'){
-    playSound(room.round.feedback.correct?'correct':'wrong');
+    playSound(room.round.feedback.correct?'wallPush':'wallImpact');
    }
+   if(previousStatus==='waiting'&&room?.status==='active')playSound('wallStart');
+   if(previousStatus==='active'&&room?.status==='completed')playSound(room.winner==='you'?'win':room.winner==='tie'?'finish':'defeat');
   }catch(error){
    if(request!==generation||token!==db.scopeToken())return;
    if(checking)blocked=true;
    message=error.message;
   }finally{
-   if(request===generation){checking=false;pending=false;ui();schedule();}
+   if(request===generation){
+    const focused=action==='state'&&previousQuestion===room?.round?.question?.id?document.activeElement?.closest('[data-wall=answer]')?.dataset.value:null;
+    checking=false;pending=false;ui();
+    if(focused)Array.from(document.querySelectorAll('[data-wall=answer]')).find(b=>b.dataset.value===focused)?.focus({preventScroll:true});
+    schedule();
+   }
   }
  }
  async function enter(){
@@ -1779,6 +1894,7 @@ const WallMatch=(()=>{
   if(player())await send('state');
  }
  function leave(){generation++;clearTimeout(timer);pending=false;}
+ window.addEventListener('online',()=>{if(active()&&player()&&!pending)void send('state');});
  document.addEventListener('change',event=>{
   if(!active())return;
   const value=event.target.value;
@@ -2147,12 +2263,12 @@ function lessonView(){
 }
 const modes=[['training','التدريب الحر','10 أسئلة من الدرس والمستوى الذي تختاره','book'],['speed','تحدي ٦ ثوانٍ','ست ثوانٍ فقط لكل سؤال','zap'],['survival','البقاء للأقوى','استمر بالإجابة حتى أول خطأ','shield'],['hearts','القلوب الثلاثة','ثلاث فرص، واستمر حتى تنفد','heart'],['random','التحدي العشوائي','أسئلة متنوعة من الوحدات التي تختارها','refresh'],['boss','زعيم الوحدة','تحدٍّ يجمع دروس الوحدة كاملة','trophy'],['daily','التحدي اليومي','تحدٍّ خاص بتاريخ اليوم','fire'],['weekly','التحدي الأسبوعي','أسئلة أوسع تتجدد كل أسبوع','star'],['mistakes','مراجعة الأخطاء','عد إلى الأسئلة التي أخطأت فيها','target'],['duel','تحدي لاعبين | 1 ضد 1','منافسة بالتناوب على الجهاز نفسه','users'],['exam','الامتحان النهائي الوزاري','اختر المستوى والوحدات، 45 دقيقة للامتحان كله','clock']];
 function challengesView(){return `${heroTitle('أنماط التحدي','تحديات فردية ومحلية ومواجهة أونلاين مع صديقك')}
- <section class="surface panel"><h2>مواجهة أونلاين</h2><p>أنشئ غرفة وأرسل رمز الدعوة إلى صديقك، ويلعب كل منكما من جهازه.</p><button class="btn btn-primary" data-action="navigate" data-page="online">ابدأ مواجهة أونلاين</button></section><div class="mode-grid">${modes.map(([id,t,d,ic])=>`<button class="mode-card" data-action="setup" data-mode="${id}"><div class="mode-card-icon">${ico(ic,27)}</div><h3>${t}</h3><p>${d}</p><span>دخول التحدي ${ico('arrow',16)}</span></button>`).join('')}</div>`;}
+ <section class="surface panel challenge-invite">${Arcade.cover('mode-online')}<div><h2>مواجهة أونلاين</h2><p>أنشئ غرفة وأرسل رمز الدعوة إلى صديقك، ويلعب كل منكما من جهازه.</p><button class="btn btn-primary" data-action="navigate" data-page="online">ابدأ مواجهة أونلاين</button></div></section><div class="mode-grid">${modes.map(([id,t,d])=>`<button class="mode-card" data-action="setup" data-mode="${id}">${Arcade.cover('mode-'+id)}<h3>${t}</h3><p>${d}</p><span>دخول التحدي ${ico('arrow',16)}</span></button>`).join('')}</div>`;}
 function setupView(){const mode=modes.find(x=>x[0]===S.mode)||modes[0],chooser=['training','speed','survival','hearts','duel'].includes(S.mode);const mixed=['exam','random','boss','daily','weekly','duel'].includes(S.mode);
  const filterOptions=`<option value="all" ${S.scope==='all'?'selected':''}>جميع وحدات السنة الثانية</option><option value="s1_all" ${S.scope==='s1_all'?'selected':''}>جميع وحدات السنة الأولى</option>${S.units.map(u=>`<option value="${u.id}" ${S.scope===u.id?'selected':''}>${e(unitLabel(u))}</option>`).join('')}`;
  const units=S.units.map(u=>`<option value="${u.id}" ${S.unitId===u.id?'selected':''}>${e(unitLabel(u))}</option>`).join('');
  const lessons=(unitFor(S.unitId)?.lessons||[]).map(l=>`<option value="${l.id}" ${S.lessonId===l.id?'selected':''}>${e(l.name)}</option>`).join('');
- return `<div class="backline"><button class="text-link" data-action="navigate" data-page="challenges">${ico('arrow')} جميع التحديات</button></div><div class="setup-wrap"><div class="setup-intro"><div class="setup-icon">${ico(mode[3],33)}</div><div class="eyebrow">تحديك، بقواعدك</div><h1>${e(mode[1])}</h1><p>${e(mode[2])}</p><div class="setup-facts"><span>${ico('shield',16)} تصحيح من مفتاح البنك بعد الجولة</span><span>${ico('refresh',16)} أسئلة متجددة قدر المتاح</span><span>${ico('lock',16)} حفظ محلي، دون حساب</span></div></div><div class="form-card"><form id="setup-form"><h2>جهّز محاولتك</h2>
+ return `<div class="backline"><button class="text-link" data-action="navigate" data-page="challenges">${ico('arrow')} جميع التحديات</button></div><div class="setup-wrap"><div class="setup-intro">${Arcade.cover('mode-'+mode[0])}<h1>${e(mode[1])}</h1><p>${e(mode[2])}</p><div class="setup-facts"><span>${ico('shield',16)} تصحيح من مفتاح البنك بعد الجولة</span><span>${ico('refresh',16)} أسئلة متجددة قدر المتاح</span><span>${ico('lock',16)} حفظ محلي، دون حساب</span></div></div><div class="form-card"><form id="setup-form"><h2>جهّز محاولتك</h2>
  ${chooser?`<label>الوحدة<select id="form-unit">${units}</select></label><label>الدرس<select id="form-lesson">${lessons}</select></label>`:`<label>نطاق الأسئلة<select id="form-scope">${S.mode==='boss'?units:filterOptions}</select></label>`}
  <label>مستوى الصعوبة</label><div class="segmented">${[...DIFFICULTIES,...(mixed?['mixed']:[])].map(d=>`<button type="button" data-action="select-level" data-level="${d}" aria-pressed="${S.level===d}" class="${S.level===d?'selected':''}">${DIFF_NAMES[d]||'مختلط'}</button>`).join('')}</div>
  ${S.mode==='duel'?`<div class="players-input"><label>اسم اللاعب الأول<input id="player-one" maxlength="32" required value="${e(S.players[0])}" autocomplete="off"></label><label>اسم اللاعب الثاني<input id="player-two" maxlength="32" required value="${e(S.players[1])}" autocomplete="off"></label></div>`:''}
@@ -2198,6 +2314,48 @@ function questionControl(q,r,exam=false){
  }
  return '';
 }
+function challengeBoard(s){
+ const answered=s.answers.filter(Boolean).length,total=s.questions.length;
+ const title=modes.find(m=>m[0]===s.mode)?.[1];
+ if(!title)return '';
+ const current=s.questions[s.current],flags=s.reviewFlags||[];
+ const markable=['training','mistakes','exam'].includes(s.mode);
+ const marks=markable?`<button class="btn btn-outline btn-sm" data-action="review-flag" aria-pressed="${flags.includes(current.id)}">${ico('flag',16)} ${flags.includes(current.id)?'إزالة علامة المراجعة':'علّم هذا السؤال للمراجعة'}</button>`:'';
+ let control='',label='';
+ switch(s.mode){
+  case 'exam':
+   label='أسئلة معلّمة للمراجعة';
+   control=flags.length?s.questions.map((q,i)=>flags.includes(q.id)?`<button class="btn btn-outline btn-sm" data-action="exam-jump" data-index="${i}">${nf(i+1)}</button>`:'').join(''):'لم تعلّم سؤالًا بعد';
+   break;
+  case 'boss':
+  case 'random': {
+   label='اختر مسار السؤال التالي';
+   const routeQuestions=s.questions.slice(s.current+1);
+   const lessons=[...new Set(routeQuestions.map(q=>q.lesson_id))].slice(0,3);
+   control=lessons.map(id=>`<button class="btn btn-outline btn-sm" data-action="next-lesson-route" data-lesson="${e(id)}" aria-pressed="${routeQuestions[0].lesson_id===id}">${e(byLesson(id)?.name)}</button>`).join('')||'وصلت إلى المحطة الأخيرة';
+   break;
+  }
+  case 'speed':
+   label='الزمن المتبقي للسؤال';
+   control=`<meter id="speed-meter" min="0" max="6" value="${Math.min(6,timeRemaining(s))}" aria-label="ثوانٍ متبقية"></meter>`;
+   break;
+  case 'duel':
+   label='أدوار اللاعبين';
+   control=s.players.map((player,i)=>`<span>${e(player)} · ${nf(s.answers.filter((a,j)=>a&&j%2===i).length)} / ${nf(total/2)}</span>`).join('');
+   break;
+  case 'daily':case 'weekly':
+   label=s.mode==='daily'?'محطات اليوم':'محطات الأسبوع';
+   control=`<div class="challenge-stops" aria-label="${nf(answered)} من ${nf(total)}">${s.questions.map((_,i)=>`<i class="${s.answers[i]?'complete':i===s.current?'current':''}"></i>`).join('')}</div>`;
+   break;
+  case 'survival':case 'hearts':
+   label=s.mode==='survival'?'أطول سلسلة لك في البقاء':'أطول مسافة لك بالقلوب الثلاثة';
+   control=`<b>${nf(Math.max(0,...S.results.filter(r=>r.mode===s.mode).map(r=>r.answered||0)))} سؤالًا</b><span>المحاولة الحالية · ${nf(answered)}</span>`;
+   break;
+  default:
+   label='أسئلة للعودة إليها بعد الجولة';control=`<b>${nf(flags.length)}</b>`;
+ }
+ return `<section class="challenge-board surface" aria-label="${e(title)}">${Arcade.cover('mode-'+s.mode)}<div><h3>${label}</h3><div class="challenge-options">${control}</div>${marks}</div></section>`;
+}
 function gameView(){const s=S.session;if(!s)return '<p>لا توجد جلسة نشطة</p>';const exam=s.mode==='exam';const q=s.questions[s.current];if(!q)return '<p>السؤال غير متاح</p>';const total=s.questions.length,answered=s.answers.filter(x=>x!==null).length;const isDuel=s.mode==='duel';const playerTurn=s.current%2;const r=responseFor(s);const limit=timerLimit(s),left=timeRemaining(s);const header=exam?'الامتحان النهائي الوزاري':modes.find(x=>x[0]===s.mode)?.[1]||'التحدي';const modeLesson=byLesson(q.lesson_id)?.name||'المنهج كاملًا';
  const answers=s.answers.filter(x=>x!==null),points=answers.reduce((sum,x)=>sum+(x.points||0),0);
  const duelScores=[0,1].map(p=>s.answers.reduce((sum,x,i)=>sum+(i%2===p?(x?.points||0):0),0));
@@ -2209,7 +2367,7 @@ function gameView(){const s=S.session;if(!s)return '<p>لا توجد جلسة ن
  <div class="question-body">${s.phase==='ready'?`<div class="handoff" aria-live="polite">${ico('users',41)}<h3>استعد يا ${e(s.players[playerTurn])}!</h3><p>السؤال ${nf(s.current+1)} من ${nf(total)}. لا يظهر السؤال ولا يبدأ العدّاد قبل استعداد اللاعب.</p><button class="btn btn-gold btn-full" data-action="start-duel-turn">أنا ${e(s.players[playerTurn])}، جاهز للسؤال ${ico('arrow',19)}</button></div>`:`<div class="question-meta"><span class="question-type">${{multiple_choice:'اختر إجابة واحدة',fill_blank:'أكمل بالاختيار',matching:'توصيل',ordering:'ترتيب',true_false:'صح أم خطأ',multi_select:'اختر عدة إجابات'}[q.type]}</span></div><h3>${e(q.prompt)}</h3>
  ${['feedback','locked'].includes(s.phase)?`<div class="handoff neutral-confirmation ${s.phase==='feedback'&&s.feedback?'training-feedback':''}" aria-live="polite">${ico('lock',39)}<h3>${s.phase==='feedback'&&s.feedback?(s.answers[s.current]?.correct?'إجابة صحيحة، أحسنت!':'فرصة للتعلّم'):'تم تسجيل إجابتك'}</h3>${s.phase==='feedback'&&s.feedback?`<p>${e(describeAnswer(q))}</p><p>${e(q.explanation)}</p><small>الصفحة: ${e(q.source?.printed_pages?.join('، '))} • مطابقة علمية جزئية للبنك</small>`:'<p>ستجد شرح كل سؤال وصفحته في النتيجة النهائية.</p>'}<button class="btn btn-gold" data-action="next">${s.current===total-1?'عرض النتيجة النهائية':isDuel?`الدور التالي: ${e(s.players[(s.current+1)%2])}`:'السؤال التالي'} ${ico('arrow',18)}</button></div>`:
  `<div class="auto-answer-note" aria-live="polite">${ico('zap',16)} ${['multiple_choice','fill_blank','true_false','matching','ordering'].includes(q.type)?'اختر الإجابة، وسينتقل الموقع إلى السؤال التالي تلقائيًا.':'اختر الإجابات ثم اضغط متابعة؛ التصحيح يظهر بعد النهاية.'}</div><div class="answer-area">${questionControl(q,r,exam)}</div><div class="question-submit">${q.type==='multi_select'?`<button class="btn btn-gold" data-action="submit-answer" ${!isAnswered(q,r)?'disabled':''}>اعتماد الاختيارات والمتابعة تلقائيًا ${ico('arrow',17)}</button>`:''}${exam?`<button class="btn btn-outline" data-action="exam-skip">${ico('arrow',16)} ${s.current===total-1?'السؤال الأخير — راجع ثم سلّم':'تخطي السؤال الحالي'}</button>`:''}</div>`}`}</div></div></div>
- <aside class="game-side"><div class="surface panel game-side-panel"><h3>${exam?'لوحة الامتحان':'ملخص الجولة'}</h3><div class="game-side-facts">${statCard(nf(answered),'أسئلة مجابة','check')}${statCard(nf(total-answered),'أسئلة متبقية','clock')}${statCard('—','النقاط تظهر في النهاية','star')}</div>${exam?`<div class="question-jump">${s.questions.map((_,i)=>`<button class="${i===s.current?'current':''} ${s.answers[i]?'done':''}" data-action="exam-jump" data-index="${i}" aria-label="السؤال ${i+1}">${nf(i+1)}</button>`).join('')}</div><button class="btn btn-danger btn-full" data-action="confirm-submit-exam">تسليم الامتحان ${ico('flag',17)}</button>`:`<div class="side-info">${ico('info',18)} ${isDuel?`لكل لاعب ${nf(total/2)} سؤالًا. الوقت والنقاط بالقواعد نفسها؛ التصحيح في النهاية.`:s.mode==='speed'?'6 ثوان لكل سؤال، لا يمكن تغيير الوقت في هذا الوضع.':'أسئلتك تتغير مع كل جولة ولا تتكرر قبل اكتمال دورة المستوى.'}</div>`}</div></aside></div>`;
+ <aside class="game-side">${challengeBoard(s)}<div class="surface panel game-side-panel"><h3>${exam?'لوحة الامتحان':'ملخص الجولة'}</h3><div class="game-side-facts">${statCard(nf(answered),'أسئلة مجابة','check')}${statCard(nf(total-answered),'أسئلة متبقية','clock')}${statCard('—','النقاط تظهر في النهاية','star')}</div>${exam?`<div class="question-jump">${s.questions.map((_,i)=>`<button class="${i===s.current?'current':''} ${s.answers[i]?'done':''}" data-action="exam-jump" data-index="${i}" aria-label="السؤال ${i+1}">${nf(i+1)}</button>`).join('')}</div><button class="btn btn-danger btn-full" data-action="confirm-submit-exam">تسليم الامتحان ${ico('flag',17)}</button>`:`<div class="side-info">${ico('info',18)} ${isDuel?`لكل لاعب ${nf(total/2)} سؤالًا. الوقت والنقاط بالقواعد نفسها؛ التصحيح في النهاية.`:s.mode==='speed'?'6 ثوان لكل سؤال، لا يمكن تغيير الوقت في هذا الوضع.':'أسئلتك تتغير مع كل جولة ولا تتكرر قبل اكتمال دورة المستوى.'}</div>`}</div></aside></div>`;
 }
 function reviewCard(x,i,r,duel){
  const q=S.byId.get(x.id);if(!q)return '';
@@ -2220,11 +2378,11 @@ function reviewCard(x,i,r,duel){
  const sourceChecked=q.review?.verification_status==='sample_checked';
  return `<article class="review-item detailed-review ${x.correct?'passed':'failed'}" data-question-id="${e(q.id)}">
  <span class="review-indicator">${ico(x.correct?'check':'info',20)}</span><div class="review-content">
- <div class="review-topline"><span>السؤال ${nf(i+1)} ${duel?'• '+e(r.players?.[i%2]||''):''}</span><span class="review-status ${x.correct?'review-good':'review-wrong'}">${status}</span></div>
+ <div class="review-topline">${x.flagged?'<span class="review-status">معلّم للمراجعة</span>':''}<span>السؤال ${nf(i+1)} ${duel?'• '+e(r.players?.[i%2]||''):''}</span><span class="review-status ${x.correct?'review-good':'review-wrong'}">${status}</span></div>
  <strong class="review-prompt">${e(q.prompt)}</strong>
  <div class="review-answers"><div class="answer-box your-answer"><small>إجابتك${duel?' / إجابة اللاعب':''}</small><p>${e(describeResponse(q,x.response))}</p></div>
  <div class="answer-box correct-answer"><small>الإجابة الصحيحة من البنك</small><p>${e(describeAnswer(q))}</p></div></div>
- <div class="source-explanation"><b>${ico('book',18)} الشرح والدليل</b><p>${e(q.explanation)}</p><div class="source-page">${ico('book',16)} <span>المرجع: كتاب التربية الإسلامية المرفق – الفصل الثاني — الصفحة المطبوعة <b>${pageText}</b></span></div>${sourceChecked?'<small class="source-warning">مطابقة عيّنة مع نص الكتاب؛ لا تعني اعتمادًا علميًا شاملًا.</small>':'<small class="source-warning">لم يخضع هذا السؤال لمراجعة علمية بشرية كاملة في هذا الإصدار. رقم الصفحة من بيانات البنك؛ راجع الكتاب والمعلم.</small>'}</div>
+ <div class="source-explanation"><b>${ico('book',18)} الشرح والدليل</b><p>${e(q.explanation)}</p><div class="source-page">${ico('book',16)} <span>المرجع: كتاب التربية الإسلامية المرفق – الفصل ${firstScope(q.lesson_id)?'الأول':'الثاني'} — الصفحة المطبوعة <b>${pageText}</b></span></div>${sourceChecked?'<small class="source-warning">مطابقة عيّنة مع نص الكتاب؛ لا تعني اعتمادًا علميًا شاملًا.</small>':'<small class="source-warning">لم يخضع هذا السؤال لمراجعة علمية بشرية كاملة في هذا الإصدار. رقم الصفحة من بيانات البنك؛ راجع الكتاب والمعلم.</small>'}</div>
  </div></article>`;
 }
 function resultView(){
@@ -2233,7 +2391,7 @@ function resultView(){
  const mistakes=all.map((item,index)=>({...item,index})).filter(x=>!x.correct);
  const correct=all.map((item,index)=>({...item,index})).filter(x=>x.correct);
  const unanswered=all.filter(x=>x.response===null||x.response===undefined).length;
- return `<div class="result-wrap"><div class="result-hero"><div class="result-medal">${ico(r.accuracy>=70?'trophy':'target',54)}</div><div class="eyebrow">ظهرت النتيجة بعد إكمال الجولة</div><h1>${duel?r.winner===null?'تعادل بين اللاعبين':`الفائز: ${e(r.players?.[r.winner]||'')}`:'نتيجتك النهائية'}</h1><p>الآن يمكنك معرفة أخطائك، والإجابة الصحيحة، وسببها، وصفحة الكتاب.</p><div class="result-score">${nf(r.accuracy)}<small>%</small></div><div class="result-score-label">نسبة الإجابات الصحيحة</div><div class="result-extra">${ico('check',16)} ${nf(r.correct)} صحيحة ${ico('info',16)} ${nf(mistakes.length)} تحتاج مراجعة ${ico('clock',16)} ${nf(Math.round(r.average||0))} ثانية متوسطًا</div>${duel?`<div class="versus-results"><span>${e(r.players[0])}: ${nf(r.duelScores[0])} نقطة</span><b>VS</b><span>${e(r.players[1])}: ${nf(r.duelScores[1])} نقطة</span></div>`:''}</div>
+ return `<div class="result-wrap"><div class="result-hero">${modes.some(m=>m[0]===r.mode)?Arcade.cover('mode-'+r.mode):''}<div class="result-medal">${ico(r.accuracy>=70?'trophy':'target',54)}</div><div class="eyebrow">ظهرت النتيجة بعد إكمال الجولة</div><h1>${duel?r.winner===null?'تعادل بين اللاعبين':`الفائز: ${e(r.players?.[r.winner]||'')}`:'نتيجتك النهائية'}</h1><p>الآن يمكنك معرفة أخطائك، والإجابة الصحيحة، وسببها، وصفحة الكتاب.</p><div class="result-score">${nf(r.accuracy)}<small>%</small></div><div class="result-score-label">نسبة الإجابات الصحيحة</div><div class="result-extra">${ico('check',16)} ${nf(r.correct)} صحيحة ${ico('info',16)} ${nf(mistakes.length)} تحتاج مراجعة ${ico('clock',16)} ${nf(Math.round(r.average||0))} ثانية متوسطًا</div>${duel?`<div class="versus-results"><span>${e(r.players[0])}: ${nf(r.duelScores[0])} نقطة</span><b>VS</b><span>${e(r.players[1])}: ${nf(r.duelScores[1])} نقطة</span></div>`:''}</div>
  <section class="metric-grid">${statCard(nf(r.correct),'إجابات صحيحة','check')}${statCard(nf(mistakes.length-unanswered),'إجابات خاطئة','refresh')}${statCard(nf(unanswered),'لم تُجب عنها','clock')}${statCard(`+${nf(reward.xp)}`,'نقاط خبرة','zap')}</section>
  ${duel?`<section class="duel-breakdown">${[0,1].map(p=>{const answers=all.filter((_,i)=>i%2===p),good=answers.filter(x=>x.correct).length,elapsed=(r.duelStats?.[p]?.average||0);return `<article class="surface panel"><h2>${e(r.players[p])}</h2><p>${nf(r.duelScores[p])} نقطة • ${nf(good)} صحيحة من ${nf(answers.length)}</p><p>${nf(Math.round(good/(answers.length||1)*100))}% دقة • ${nf(Math.round(elapsed))} ثانية متوسطًا</p></article>`;}).join('')}</section>`:''}
  <section class="surface panel"><div class="info-grid">${statCard(nf(r.totalScore),'مجموع النقاط','star')}${statCard(nf(r.bestStreak),'أفضل سلسلة صحيحة','fire')}${statCard(`${nf(Math.round(r.average||0))} ث`,'متوسط الإجابة','clock')}${statCard(r.accuracy>=80?'متقدم':r.accuracy>=50?'جيد':'واصل التدريب','تقييم الجولة','award')}</div>${mistakes.length?`<h3>محطتك التالية</h3><div class="recommendations">${[...new Set(mistakes.map(x=>S.byId.get(x.id)?.lesson_id).filter(Boolean))].map(id=>`<button class="text-link" data-action="lesson" data-lesson="${id}">${e(byLesson(id)?.name)} ${ico('arrow',16)}</button>`).join('')}</div>`:''}</section>
@@ -2250,7 +2408,7 @@ function lesson(id){if(!byLesson(id))return;S.lessonId=id;S.unitId=unitOfLesson(
 function unit(id){if(!unitFor(id))return;S.unitId=id;S.lessonId=unitFor(id).lessons[0].id;go('unit');}
 function setup(mode,id){S.mode=mode||'training';if(S.mode==='exam')S.level='mixed';if(!['exam','random','boss','daily','weekly','duel'].includes(S.mode)&&S.level==='mixed')S.level='easy';if(id){S.lessonId=id;S.unitId=unitOfLesson(id)?.id||S.unitId;}go('setup');}
 
-function aboutView(){return `<div class="credits-grid"><section class="surface panel"><h2>إنشاء الطالب</h2><h3>أيوب محمد البطوش</h3><h2>بمساعدة الطلبة</h2><p>احمد عايد الجراعبه</p><p>عبد الجليل شحاده</p><p>يوسف عطا الله</p><p>محمد زياد ابو الريش</p><p>وسام النواره</p></section><section class="surface panel"><h2>بإشراف الأستاذ</h2><h3>محمد الطميزي</h3><p>مشروع طلابي بإشراف تربوي لتسهيل دراسة التربية الإسلامية بالتقنية والألعاب التفاعلية.</p></section></div>${heroTitle('حول المنصة','تعلّمٌ بفهم، وتحدٍّ بمعنى.')}<section class="about-hero surface panel"><div class="brand-mark">${ico('book',35)}</div><h2>التربية الإسلامية برؤية رقمية</h2><p>تدرّب على دروس التربية الإسلامية باستخدام كتاب التربية الإسلامية المرفق – الفصل الثاني.</p><div class="creator-credit">${STUDENT_CREDIT}</div></section><div class="stats-grid"><section class="surface panel"><h2>كيف تستخدم المنصة؟</h2><ol class="about-steps"><li>اختر وحدة ودرسًا، ثم حدّد المستوى والوقت.</li><li>أجب عن الأسئلة؛ التوصيل والترتيب لهما تفاعل خاص، والفراغ بالاختيار.</li><li>راجع نتيجتك وتفسير الإجابات وصفحات المصدر بعد الجولة.</li><li>عد إلى أخطائك، أو تحدَّ صديقًا على الجهاز نفسه.</li><li>إذا دخلت بحساب، يمكنك تصدير تقدمك من الإعدادات لحفظ نسخة خارج المتصفح.</li></ol></section></div><section class="surface panel"><h2>الخصوصية والحسابات</h2><p>يمكن لأي طالب إنشاء حساب باسمه وبريده الإلكتروني وكلمة مرور يختارها لهذا الموقع. إذا طُلب تأكيد البريد، يُفعّل الحساب بعد فتح رسالة التأكيد. يستطيع مسؤول المنصة الاطلاع على اسم الطالب وبريده ومعلوماته داخل المنصة وتقدمه ونتائجه وإجاباته لمتابعة تعلّمه. كلمات المرور لا تُعرض للمسؤول ولا تُحفظ كنص ظاهر. تُحفظ نسخة تقدم الحساب وفق حالة المزامنة.</p><p>لكل حساب مساحة تقدم منفصلة. الضيف يعمل في الذاكرة فقط، ويُمسح تقدمه عند تحديث الصفحة أو إغلاقها ولا يُنقل تلقائيًا إلى حساب. يُعرض اسم الطالب منفصلًا عن اسم المنشئ وعن اسمي المتنافسين.</p><p>الأصوات مؤثرات رقمية قصيرة قابلة للكتم؛ لا موسيقى. يمكن استخدام الأسئلة المضمّنة دون اتصال؛ تحتاج شروحات الدروس إلى ملفات الوسائط المصاحبة.</p></section>`;}
+function aboutView(){return `<div class="credits-grid"><section class="surface panel"><h2>إنشاء الطالب</h2><h3>أيوب محمد البطوش</h3><h2>بمساعدة الطلبة</h2><p>احمد عايد الجراعبه</p><p>عبد الجليل شحاده</p><p>يوسف عطا الله</p><p>محمد زياد ابو الريش</p><p>وسام النواره</p></section><section class="surface panel"><h2>بإشراف الأستاذ</h2><h3>محمد الطميزي</h3><p>مشروع طلابي بإشراف تربوي لتسهيل دراسة التربية الإسلامية بالتقنية والألعاب التفاعلية.</p></section></div>${heroTitle('حول المنصة','تعلّمٌ بفهم، وتحدٍّ بمعنى.')}<section class="about-hero surface panel"><div class="brand-mark">${ico('book',35)}</div><h2>التربية الإسلامية برؤية رقمية</h2><p>تدرّب على دروس التربية الإسلامية من كتابي الفصل الأول والثاني ضمن مسارك الدراسي.</p><div class="creator-credit">${STUDENT_CREDIT}</div></section><div class="stats-grid"><section class="surface panel"><h2>كيف تستخدم المنصة؟</h2><ol class="about-steps"><li>اختر وحدة ودرسًا، ثم حدّد المستوى والوقت.</li><li>أجب عن الأسئلة؛ التوصيل والترتيب لهما تفاعل خاص، والفراغ بالاختيار.</li><li>راجع نتيجتك وتفسير الإجابات وصفحات المصدر بعد الجولة.</li><li>عد إلى أخطائك، أو تحدَّ صديقًا على الجهاز نفسه.</li><li>إذا دخلت بحساب، يمكنك تصدير تقدمك من الإعدادات لحفظ نسخة خارج المتصفح.</li></ol></section></div><section class="surface panel"><h2>الخصوصية والحسابات</h2><p>يمكن لأي طالب إنشاء حساب باسمه وبريده الإلكتروني وكلمة مرور يختارها لهذا الموقع. إذا طُلب تأكيد البريد، يُفعّل الحساب بعد فتح رسالة التأكيد. يستطيع مسؤول المنصة الاطلاع على اسم الطالب وبريده ومعلوماته داخل المنصة وتقدمه ونتائجه وإجاباته لمتابعة تعلّمه. كلمات المرور لا تُعرض للمسؤول ولا تُحفظ كنص ظاهر. تُحفظ نسخة تقدم الحساب وفق حالة المزامنة.</p><p>لكل حساب مساحة تقدم منفصلة. الضيف يعمل في الذاكرة فقط، ويُمسح تقدمه عند تحديث الصفحة أو إغلاقها ولا يُنقل تلقائيًا إلى حساب. يُعرض اسم الطالب منفصلًا عن اسم المنشئ وعن اسمي المتنافسين.</p><p>الأصوات مؤثرات رقمية قصيرة قابلة للكتم؛ لا موسيقى. يمكن استخدام الأسئلة المضمّنة دون اتصال؛ تحتاج شروحات الدروس إلى ملفات الوسائط المصاحبة.</p></section>`;}
 document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;if(!['toggle-sound','choose','submit-answer','start-duel-turn'].includes(a))playSound('tap');
  if(a==='toggle-theme'){S.settings.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';S.settings.backgroundColor='';await saveState();render();}
  if(a==='toggle-sound'){S.settings.sounds=!S.settings.sounds;playSound();await saveState();render();}
@@ -2294,7 +2452,7 @@ function adminQuestionBank(){
  return `<section class="surface panel admin-question-bank" aria-labelledby="admin-question-bank-title">
   <h2 id="admin-question-bank-title">بنك الأسئلة</h2>
   <div class="metric-grid">${statCard(nf(S.questions.length),'سجلات البنك','book')}${statCard(nf(S.valid.length),'متاح للتدريب','check')}${statCard(nf(S.questions.length-S.valid.length),'مستبعد من التدريب','info')}</div>
-  <p>مرجع الأسئلة هو كتاب التربية الإسلامية المرفق – الفصل الثاني. أُجريت مطابقة عيّنة مع الكتاب.</p>
+  <p>تستند أسئلة السنتين إلى كتابي الفصل الأول والثاني. تظهر حالة مراجعة الأسئلة وصفحاتها في النتائج.</p>
   <p class="muted">يختار خادم الغرف أسئلة المواجهات، وقد تختلف عن أسئلة التدريب الفردي.</p>
   <details><summary>الأسئلة المتاحة حسب الوحدة والدرس والمستوى</summary>
    ${S.units.map(unit=>`<h3>${e(unit.name)} · ${nf(unitQuestions(unit.id).length)} سؤالًا</h3><ul>
@@ -2386,7 +2544,7 @@ function adminResponseText(question,response){try{return describeResponse(questi
 function adminQuestionReview(item,index){
  const question=S.byId.get(item?.id);if(!question)return '';
  const pages=(question.source?.printed_pages||[]).filter(Number.isInteger).map(n=>nf(n)).join('، ');
- return `<details class="admin-answer"><summary><span>السؤال ${nf(index+1)}</span><strong>${e(question.prompt)}</strong></summary><div class="review-answers"><div class="answer-box"><small>إجابة الطالب</small><p>${e(adminResponseText(question,item.response))}</p></div><div class="answer-box"><small>الإجابة الصحيحة</small><p>${e(describeAnswer(question))}</p></div></div><p>${item.correct===true?'إجابة صحيحة':item.response===null||item.response===undefined?'لم تتم الإجابة':'تحتاج إلى مراجعة'}</p><p class="muted">${e(question.explanation)}</p><small>كتاب التربية الإسلامية المرفق – الفصل الثاني${pages?' • الصفحة المطبوعة '+e(pages):''}</small></details>`;
+ return `<details class="admin-answer"><summary><span>السؤال ${nf(index+1)}</span><strong>${e(question.prompt)}</strong></summary><div class="review-answers"><div class="answer-box"><small>إجابة الطالب</small><p>${e(adminResponseText(question,item.response))}</p></div><div class="answer-box"><small>الإجابة الصحيحة</small><p>${e(describeAnswer(question))}</p></div></div><p>${item.correct===true?'إجابة صحيحة':item.response===null||item.response===undefined?'لم تتم الإجابة':'تحتاج إلى مراجعة'}</p><p class="muted">${e(question.explanation)}</p><small>كتاب التربية الإسلامية المرفق – الفصل ${firstScope(question.lesson_id)?'الأول':'الثاني'}${pages?' • الصفحة المطبوعة '+e(pages):''}</small></details>`;
 }
 function adminStudentDetailsView(){
  if(!authState().isAdmin)return '';
@@ -2443,9 +2601,19 @@ const Online=(()=>{
   try{const data=await operation;if(token!==generation||identity()!==user)throw stale();return data;}
   finally{if(inFlight===operation)inFlight=null;}
  }
+ function untilStart(room){
+  if(room?.status!=='active')return 0;
+  return Math.max(0,Date.parse(room.started_at)-Date.parse(room.server_now)-(Date.now()-receivedAt))||0;
+ }
  function schedule(delay=3000){
   clearTimeout(timer);timer=null;if(!visible()||!active(state.room))return;
-  timer=setTimeout(()=>refresh(false),delay);
+  const remaining=untilStart(state.room);
+  if(remaining>0){
+   timer=setTimeout(()=>{if(!visible())return;if(untilStart(state.room)>0){paint();schedule();}else void refresh(true);},Math.min(remaining,(remaining-1)%1000+1));
+  }else{
+   const interval=state.room.status==='waiting'&&!failures?Math.min(delay,1000):delay;
+   timer=setTimeout(()=>refresh(false),interval);
+  }
  }
  async function refresh(manual=true){
   if(!visible()||!state.room?.id||inFlight||state.busy){schedule();return;}
@@ -2485,9 +2653,14 @@ const Online=(()=>{
   const winner=players(room).find(p=>p.id===room.result.winner_id);
   return winner?'الفائز: '+winner.name:'تعادل بين اللاعبين';
  }
- function scores(room){return players(room).map(p=>`<div class="online-player"><strong>${e(p.name||'لاعب')}${p.id===identity()?' <small>(أنت)</small>':''}</strong><span>${nf(p.answered)} / ${nf(room.question_count||5)} إجابات</span>${room.status==='completed'?`<b>${nf(p.score)} ${room.activity?'نقطة':'صحيحة'}</b>`:''}</div>`).join('');}
- function lobby(){return `<section class="surface panel online-lobby"><div><h2>${ico('users')} واجه صديقك من جهازه</h2><button class="btn btn-outline" data-action="navigate" data-page="educational">اختر واحدة من الألعاب الـ13 وحدد وقتها</button><p>أنشئ غرفة وأرسل رمزها أو رابط دعوتها لصديقك، أو أدخل رمز الغرفة الذي وصلك.</p><p class="muted">خمسة أسئلة مشتركة و٩٠ ثانية تبدأ عند انضمام اللاعب الثاني. تُحسب الإجابات على الخادم، وتظهر النتيجة بعد انتهاء المواجهة. إغلاق الصفحة لا يوقف الوقت؛ يمكنك العودة إلى غرفتك من الحساب نفسه.</p><button class="btn btn-gold" data-action="online-create" ${state.busy||state.loading?'disabled':''}>${ico('users')} إنشاء غرفة</button></div><form id="online-join-form" class="online-join"><label for="online-code">رمز دعوة صديقك</label><input id="online-code" name="code" dir="ltr" maxlength="12" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required value="${e(state.code)}" placeholder="رمز الغرفة" ${state.busy||state.loading?'disabled':''}><button class="btn btn-primary" type="submit" ${state.busy||state.loading?'disabled':''}>انضمام إلى الغرفة</button></form></section>`;}
+ function scores(room){return players(room).map(p=>`<div class="online-player"><strong>${e(p.name||'لاعب')}${p.id===identity()?' <small>(أنت)</small>':''}</strong><span>${nf(p.answered)} / ${nf(room.question_count||5)} إجابات</span>${(room.status==='completed'||room.status==='active'&&room.activity&&Number.isFinite(p.score))?`<b>${nf(p.score)} ${room.activity?'نقطة':'صحيحة'}</b>`:''}</div>`).join('');}
+ function lobby(){return `<section class="surface panel online-lobby"><div><h2>${ico('users')} واجه صديقك من جهازه</h2><button class="btn btn-outline" data-action="navigate" data-page="educational">اختر واحدة من الألعاب الـ13 وحدد وقتها</button><p>أنشئ غرفة وأرسل رمزها أو رابط دعوتها لصديقك، أو أدخل رمز الغرفة الذي وصلك.</p><p class="muted">خمسة أسئلة مشتركة و٩٠ ثانية للعب بعد عدّ البداية. تُحسب الإجابات على الخادم، وتظهر النتيجة بعد انتهاء المواجهة. إغلاق الصفحة لا يوقف الوقت؛ يمكنك العودة إلى غرفتك من الحساب نفسه.</p><button class="btn btn-gold" data-action="online-create" ${state.busy||state.loading?'disabled':''}>${ico('users')} إنشاء غرفة</button></div><form id="online-join-form" class="online-join"><label for="online-code">رمز دعوة صديقك</label><input id="online-code" name="code" dir="ltr" maxlength="12" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required value="${e(state.code)}" placeholder="رمز الغرفة" ${state.busy||state.loading?'disabled':''}><button class="btn btn-primary" type="submit" ${state.busy||state.loading?'disabled':''}>انضمام إلى الغرفة</button></form></section>`;}
  function roomView(room){
+  const remaining=untilStart(room);
+  if(remaining>0){
+   const name=room.activity?EducationalContent.names[room.activity.game]:'مواجهة أونلاين';
+   return `<section class="surface panel online-room online-countdown">${Arcade.cover(room.activity?'edu-'+room.activity.game:'mode-online')}<h2>${e(name)}</h2><p role="status">تبدأ المباراة خلال <strong data-testid="duel-countdown">${nf(Math.ceil(remaining/1000))}</strong> ثوانٍ</p><div class="online-players">${scores(room)}</div></section>`;
+  }
   if(room.activity)return activityRoomView(room);
   const waiting=room.status==='waiting',running=room.status==='active',done=terminal.has(room.status),question=room.question;
   const deadline=Date.parse(running?room.deadline:room.expires_at),now=Date.parse(room.server_now)+(Date.now()-receivedAt),seconds=Math.max(0,Math.ceil((deadline-now)/1000));
@@ -2496,7 +2669,7 @@ const Online=(()=>{
  function activityRoomView(room){
   const a=room.activity,waiting=room.status==='waiting',done=terminal.has(room.status),name=EducationalContent.names[a.game]||'لعبة تعليمية';
   const scope=a.lesson!=='all'?byLesson(a.lesson)?.name:a.unit!=='all'?unitFor(a.unit)?.name:'جميع الوحدات والدروس';
-  return `<section class="surface panel online-room"><div class="online-room-heading"><h2>${ico(EducationalContent.icons[a.game],28)} ${e(name)}</h2><span class="tag">${e(label(room.status))}</span></div><div class="edu-online-summary"><p>نطاق مشترك: ${e(scope)}</p><p>وقت الغرفة: ${nf(a.seconds)} ثانية، يبدأ عند انضمام صديقك. المحتوى نفسه للاعبين؛ لكل لاعب تقدّمه المستقل.</p><p>الفائز بالأعلى نقاطًا؛ عند تساوي النقاط تُسجل النتيجة تعادلًا. ${done?'':waiting?'يبدأ العد التنازلي عند الانضمام.':`المتبقي: <b data-testid="online-time">${nf(Math.max(0,Math.ceil((Date.parse(room.deadline)-Date.parse(room.server_now))/1000)))}</b> ثانية`}</p></div><div class="online-players">${scores(room)}</div>${waiting?`<div class="online-invite"><p>أرسل الرمز لصديقك ليلعب التحدي نفسه والوقت نفسه</p><strong dir="ltr" class="online-invite-code" data-testid="online-room-code">${e(room.code)}</strong><button class="btn btn-outline" data-action="online-copy-code">نسخ الرمز</button><button class="btn btn-outline" data-action="online-copy-link">نسخ رابط الدعوة</button></div>`:done?`<div class="online-result"><h3>${e(outcome(room))}</h3><p>حُفظت نتيجة الغرفة على الخادم وفي سجل المدير.</p>${room.status==='completed'?Educational.onlineView({...room,localReceivedAt:receivedAt}):''}<button class="btn btn-gold" data-action="online-new">غرفة جديدة</button></div>`:`<fieldset class="edu-online-shell" ${state.busy||state.error?'disabled':''}>${Educational.onlineView({...room,localReceivedAt:receivedAt})}</fieldset>`}${!done?`<div class="online-actions"><button class="btn btn-outline" data-action="online-refresh" ${state.busy?'disabled':''}>تحديث الاتصال</button><button class="btn btn-outline" data-action="online-confirm-leave" ${state.busy?'disabled':''}>${waiting?'إلغاء الغرفة':'الانسحاب'}</button></div>`:''}</section>`;
+  return `<section class="surface panel online-room"><div class="online-room-heading"><h2>${ico(EducationalContent.icons[a.game],28)} ${e(name)}</h2><span class="tag">${e(label(room.status))}</span></div><div class="edu-online-summary"><p>نطاق مشترك: ${e(scope)}</p><p>وقت الغرفة: ${nf(a.seconds)} ثانية بعد عدّ البداية. المحتوى نفسه للاعبين؛ لكل لاعب تقدّمه المستقل.</p><p>الفائز بالأعلى نقاطًا؛ عند تساوي النقاط تُسجل النتيجة تعادلًا. ${done?'':waiting?'يبدأ العد التنازلي عند الانضمام.':`المتبقي: <b data-testid="online-time">${nf(Math.max(0,Math.ceil((Date.parse(room.deadline)-Date.parse(room.server_now))/1000)))}</b> ثانية`}</p></div><div class="online-players">${scores(room)}</div>${waiting?`<div class="online-invite"><p>أرسل الرمز لصديقك ليلعب التحدي نفسه والوقت نفسه</p><strong dir="ltr" class="online-invite-code" data-testid="online-room-code">${e(room.code)}</strong><button class="btn btn-outline" data-action="online-copy-code">نسخ الرمز</button><button class="btn btn-outline" data-action="online-copy-link">نسخ رابط الدعوة</button></div>`:done?`<div class="online-result"><h3>${e(outcome(room))}</h3><p>حُفظت نتيجة الغرفة على الخادم وفي سجل المدير.</p>${room.status==='completed'?Educational.onlineView({...room,localReceivedAt:receivedAt}):''}<button class="btn btn-gold" data-action="online-new">غرفة جديدة</button></div>`:`<fieldset class="edu-online-shell" ${state.busy||state.error?'disabled':''}>${Educational.onlineView({...room,localReceivedAt:receivedAt})}</fieldset>`}${!done?`<div class="online-actions"><button class="btn btn-outline" data-action="online-refresh" ${state.busy?'disabled':''}>تحديث الاتصال</button><button class="btn btn-outline" data-action="online-confirm-leave" ${state.busy?'disabled':''}>${waiting?'إلغاء الغرفة':'الانسحاب'}</button></div>`:''}</section>`;
  }
  async function submitActivity(roomId,questionId,response){await command('duel_answer',{p_room_id:roomId,p_question_id:questionId,p_answer:response});if(!state.error&&state.room?.activity&&state.room.me?.finished&&state.room.status==='active')await command('educational_duel_finish',{p_room_id:roomId});if(state.error)throw Error(state.error);return state.room;}
  async function finishActivity(roomId){await command('educational_duel_finish',{p_room_id:roomId});if(state.error)throw Error(state.error);return state.room;}
@@ -2568,6 +2741,7 @@ const MillionRules=Object.freeze({
  audience(options,correct,rng=Math.random){const chosen=rng()<.7?correct:options[Math.floor(rng()*options.length)].id;const major=45+Math.floor(rng()*31),rest=100-major,result={};let remaining=rest;const others=options.filter(o=>o.id!==chosen);result[chosen]=major;others.forEach((o,i)=>{const n=i===others.length-1?remaining:Math.floor(remaining*rng());result[o.id]=n;remaining-=n;});return result;}
 });
 
+const OFFLINE_GAME_COVERS=null;
 const Arcade = (() => {
  const games = [
   ['blocks','أبراج النور','رتّب القطع وأكمل الصفوف.','فردي ومواجهة'],
@@ -2576,9 +2750,13 @@ const Arcade = (() => {
   ['tiles','نبض المسارات','اعزف المقطع بدقة وحافظ على الإيقاع.','فردي ومواجهة']
  ];
  let dialog;
+ function cover(id){
+  const src=OFFLINE_GAME_COVERS?.[id]||`arcade/covers/${id}.webp`;
+  return `<span class="game-cover"><img loading="lazy" decoding="async" src="${src}" width="1920" height="1080" alt=""></span>`;
+ }
  function cards(){
   return '<section class="arcade-shelf"><h2>صالة الألعاب التفاعلية</h2><div>'+games.map(([id,name,desc,modes])=>
-   `<article><img loading="lazy" src="arcade/covers/${id}.png" alt="" width="480" height="240"><div><small>${modes}</small><h3>${name}</h3><p>${desc}</p><button class="btn btn-gold" data-arcade-game="${id}">العب ${name}</button></div></article>`).join('')+'</div></section>';
+   `<article>${cover(id)}<div><small>${modes}</small><h3>${name}</h3><p>${desc}</p><button class="btn btn-gold" data-arcade-game="${id}">العب ${name}</button></div></article>`).join('')+'</div></section>';
  }
  async function open(id){
   if(dialog||!games.some(g=>g[0]===id))return;
@@ -2601,7 +2779,7 @@ const Arcade = (() => {
    cleanup=await app.mount(panel,{
     id, close, userId:identity.user?.id, isAdmin:identity.isAdmin===true,
     rpc:(name,args)=>Auth.arcadeRpc(name,args),verify:room=>Auth.arcadeVerify(room),
-    history:()=>S.profile.arcade?.history||[], lowQuality:S.settings.lowEffects, muted:S.settings.sound===false,
+    history:()=>S.profile.arcade?.history||[], lowQuality:S.settings.lowEffects, muted:!S.settings.sounds, volume:S.settings.volume??.5,
     record:async result=>{
      if(scope!==db.scopeToken()||S.writerBlocked||S.writerSuspended)throw Error('تعذر حفظ الجولة في هذا الحساب.');
      if(S.profile.arcade?.history?.some(r=>r.id===result.id))return;
@@ -2616,7 +2794,7 @@ const Arcade = (() => {
   }catch{panel.replaceChildren(document.createTextNode('تعذر تحميل ملفات اللعبة. تحقق من الاتصال وأعد المحاولة. '));const back=document.createElement('button');back.textContent='إغلاق';back.onclick=close;panel.append(back);}
  }
  document.addEventListener('click',ev=>{const button=ev.target.closest?.('[data-arcade-game]');if(button)void open(button.dataset.arcadeGame);});
- return {cards,open};
+ return {cards,open,cover};
 })();
 
 /** Isolated arcade practice. Local practice and unranked realtime friend rooms; no account writes. */
@@ -2631,21 +2809,29 @@ const ArcadeGames=(()=>{
  const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  const eligible=bank=>bank.filter(q=>q.type==='multiple_choice'&&q.payload?.options?.length===4&&q.payload.options.some(o=>o.id===q.answer?.option_id)&&!q.review?.excluded&&q.review?.answer_checked===true&&q.review?.source_checked===true&&q.source?.printed_pages?.length);
- function cards(bank,unit,lesson){const n=eligible(bank).length;return games.map((g,i)=>'<article class="surface panel"><span class="edu-game-icon" aria-hidden="true">'+g.icon+'</span><h2>'+g.name+'</h2><p>'+g.desc+'</p><p>تدريب فردي • '+n+' سؤال متاح وفق النطاق</p><button class="btn btn-gold" data-arcade="'+i+'" data-unit="'+e(unit)+'" data-lesson="'+e(lesson)+'" '+(n?'':'disabled')+'>ابدأ اللعب</button><p class="muted">مواجهة صديق مباشرة (غير مصنفة، بلا مكافآت حساب).</p></article>').join('');}
+ function cards(bank,unit,lesson){const n=eligible(bank).length;return games.map((g,i)=>'<article class="surface panel">'+Arcade.cover('practice-'+i)+'<h2>'+g.name+'</h2><p>'+g.desc+'</p><p>تدريب فردي • '+n+' سؤال متاح وفق النطاق</p><button class="btn btn-gold" data-arcade="'+i+'" data-unit="'+e(unit)+'" data-lesson="'+e(lesson)+'" '+(n?'':'disabled')+'>ابدأ اللعب</button><p class="muted">مواجهة صديق مباشرة (غير مصنفة، بلا مكافآت حساب).</p></article>').join('');}
  let closeActive=null;
  function launch(kind,unit,lesson){
   if(closeActive||!games[kind])return;
   const bank=eligible(EducationalContent.pool(S.valid.filter(q=>(!firstScope(q.lesson_id)||q.delivery_allocation==='games_challenges')&&isStandaloneGameQuestion(q)),unit,lesson));
   if(!bank.length){notify('لا توجد أسئلة موثقة كافية في هذا النطاق.');return;}
   const d=document.createElement('dialog');
-  d.className='arcade-dialog'; d.dir='rtl'; d.setAttribute('aria-label',games[kind].name);
+  d.className='arcade-dialog practice-'+['blocks','space','pearls','rhythm'][kind]; d.dir='rtl'; d.setAttribute('aria-label',games[kind].name);
   d.innerHTML='<style>.arcade-dialog{background:#111c30;color:#f8fafc;border:1px solid #48647c;border-radius:20px;width:min(96vw,650px);max-height:94dvh;padding:16px;box-sizing:border-box;overflow:auto;font-family:inherit}.arcade-dialog::backdrop{background:#020617d9}.arcade-dialog *{box-sizing:border-box}.arcade-dialog header,.arcade-dialog .arcade-controls,.arcade-dialog .arcade-stats{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.arcade-dialog h2{margin:0;font-size:1.25rem}.arcade-dialog canvas{display:block;max-width:100%;width:auto;max-height:52dvh;margin:10px auto;background:#071322;border:1px solid #526780;border-radius:12px;touch-action:none}.arcade-dialog button,.arcade-dialog select{background:#243951;color:#fff;border:1px solid #71869e;border-radius:10px;padding:10px 12px;font:inherit;min-height:44px;cursor:pointer}.arcade-dialog button:focus-visible,.arcade-dialog select:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}.arcade-dialog .arcade-primary{background:#0f766e;color:white}.arcade-dialog .arcade-q{background:#1e293b;color:#f8fafc;padding:16px;border-radius:12px;margin:10px 0}.arcade-dialog .arcade-q button{display:block;width:100%;text-align:right;margin:8px 0;background:#334155;color:#f8fafc;line-height:1.65}.arcade-dialog .arcade-q .correct{background:#14532d;color:#dcfce7}.arcade-dialog .arcade-q .wrong{background:#7f1d1d;color:#fee2e2}.arcade-dialog [hidden]{display:none!important}.arcade-dialog .arcade-controls{justify-content:center;direction:ltr}.arcade-dialog p{line-height:1.65;margin:8px 0}.arcade-dialog .arcade-stats{font-variant-numeric:tabular-nums;color:#e2e8f0}</style><header><h2>'+games[kind].name+'</h2><button data-ac="close" aria-label="إغلاق">✕</button></header><section data-setup><p>'+games[kind].desc+'. أجب عن أسئلة الكتاب لتحصل على نقاط وقدرات مساعدة.</p><label>المستوى <select data-level><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label><p data-count></p><label>وضع اللعب <select data-mode><option value="solo">فردي</option><option value="host">إنشاء غرفة صديق</option><option value="join">الانضمام لغرفة صديق</option></select></label><label data-code-label hidden>رمز الغرفة <input data-code maxlength="32" dir="ltr" autocomplete="off" style="max-width:100%;padding:10px;color:#fff;background:#243951;border:1px solid #71869e;border-radius:8px"></label><p data-room-status role="status"></p><button data-ac="copy" hidden>نسخ رمز الغرفة</button><button data-ac="start" class="arcade-primary">ابدأ الجولة</button></section><section data-play hidden><div class="arcade-stats"><span data-score></span><span data-health></span><span data-time></span><span data-peer></span></div><canvas width="320" height="440" aria-label="لوحة اللعبة"></canvas><div data-question class="arcade-q" hidden></div><div class="arcade-controls"><button data-ac="left" aria-label="يسار">◀</button><button data-ac="right" aria-label="يمين">▶</button><button data-ac="up" aria-label="تدوير أو إطلاق">↑</button><button data-ac="down" aria-label="إسقاط أو إطلاق">↓</button><button data-ac="pause" aria-label="إيقاف أو استئناف">⏸</button><button data-ac="sound" aria-pressed="false">الصوت: مغلق</button></div><p data-help></p></section><section data-result hidden></section>';
+  const guidance=[
+   'حرّك القطعة بالأسهم، ودوّرها بالسهم الأعلى ثم أسقطها بالسهم الأسفل. يبيّن الظل مكان هبوطها. تزيل الإجابة الصحيحة صفًّا مزدحمًا.',
+   'تحرّك بالأسهم وأطلق بالمسافة، أو المس الساحة للتصويب. ترتفع شدة كل موجة، وتمنحك الإجابة الصحيحة درعًا مؤقتًا.',
+   'المس الهدف أو اضبط الزاوية بالأسهم ثم أطلق. ارتدّ عن الحواف لتصل إلى المجموعات المعزولة. تؤخر الإجابة الصحيحة نزول صف جديد.',
+   'انتظر وصول البلاطة إلى الشريط المضيء ثم المس مسارها أو اضغط D F J K. إصابة مركز الشريط ترفع نقاط السلسلة.'
+  ];
+  d.querySelector('[data-setup] p').textContent=guidance[kind];
   document.body.append(d);
   const $=s=>d.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),qbox=$('[data-question]'),level=$('[data-level]');
   const scopeToken=storageScope();
-  let active=false,paused=false,ended=false,raf=0,last=0,acc=0,elapsed=0,nextQ=12,score=0,correct=0,wrong=0,health=3,questions=[],qi=0,current=null,answered=false,state=null,speed=1,particles=[],keys=new Set(),audio=null,soundEnabled=false;
+  let active=false,paused=false,ended=false,raf=0,last=0,acc=0,elapsed=0,nextQ=12,score=0,correct=0,wrong=0,health=3,questions=[],qi=0,current=null,answered=false,state=null,speed=1,particles=[],keys=new Set(),audio=null,soundEnabled=!!S.settings?.sounds;
   const W=320,H=440,MAX_TIME=180;
   let room=null,peer=null,roomEpoch=0,roomTimer=0,lastSend=0,roomCode='',roomReady=false,roundSeed=null,roundStart=0,random=Math.random;
+  let countdownFrame=0,reconnectTimer=0,helloAt=0,lastPeerScore=0,peerFinished=false;
   const playerId=crypto.randomUUID();
   const mode=$('[data-mode]'),status=$('[data-room-status]');
   function seeded(seed){let n=seed>>>0;return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296;};}
@@ -2653,13 +2839,112 @@ const ArcadeGames=(()=>{
   function selection(){return bank.filter(q=>q.difficulty===level.value).sort((a,b)=>a.id.localeCompare(b.id));}
   function signature(){let h=2166136261;for(const q of selection())for(const ch of q.id+'|'+q.prompt+'|'+q.answer.option_id+'|'+q.payload.options.map(o=>o.id+':'+o.text).join('|'))h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0).toString(16);}
   function send(type,extra={}){if(!room||!roomReady)return;room.channel.send({type:'broadcast',event:'arcade',payload:{type,from:playerId,...extra}}).catch(()=>{});}
-  function dropRoom(){roomEpoch++;clearTimeout(roomTimer);if(room){send('leave');const old=room;room=null;old.remove(old.channel).catch(()=>{});}roomReady=false;peer=null;roundSeed=null;roundStart=0;random=Math.random;}
+  function dropRoom(){roomEpoch++;clearTimeout(roomTimer);clearTimeout(reconnectTimer);cancelAnimationFrame(countdownFrame);if(room){send('leave');const old=room;room=null;old.remove(old.channel).catch(()=>{});}roomReady=false;peer=null;roundSeed=null;roundStart=0;random=Math.random;peerFinished=false;lastPeerScore=0;}
   function roomFailure(message){dropRoom();status.textContent=message;count();$('[data-ac="copy"]').hidden=true;mode.disabled=level.disabled=false;}
-  function scheduleRound(seed,startAt){if(active||ended||roundStart)return;roundSeed=seed;roundStart=startAt;status.textContent='تم الاتصال؛ تبدأ الجولة بعد لحظات.';clearTimeout(roomTimer);roomTimer=setTimeout(()=>{if(roomReady&&peer){start();}else roomFailure('انقطع اتصال الغرفة قبل البدء.');},Math.max(0,startAt-Date.now()));}
-  async function connectRoom(){if(room)return;const host=mode.value==='host',code=host?crypto.randomUUID().replaceAll('-',''):$('[data-code]').value.trim().toLowerCase();if(!/^[a-f0-9]{32}$/.test(code)){status.textContent='أدخل رمزًا صحيحًا مكونًا من 32 حرفًا.';return;}const epoch=++roomEpoch;roomCode=code;status.textContent='جارٍ الاتصال…';mode.disabled=level.disabled=true;$('[data-ac="start"]').disabled=true;try{const opened=await Auth.arcadeChannel(code);if(epoch!==roomEpoch){await opened.remove(opened.channel);return;}room=opened;room.channel.on('broadcast',{event:'arcade'},({payload:m})=>{if(epoch!==roomEpoch||!m||typeof m.from!=='string'||m.from===playerId)return;if(m.type==='hello'&&host&&!peer&&!active&&!roundStart){if(m.kind!==kind||m.unit!==unit||m.lesson!==lesson||m.level!==level.value||m.signature!==signature()){send('reject',{to:m.from});return;}peer=m.from;const seed=crypto.getRandomValues(new Uint32Array(1))[0],startAt=Date.now()+3500;send('ready',{to:peer,seed,startAt});scheduleRound(seed,startAt);}else if(m.type==='ready'&&!host&&!peer&&m.to===playerId&&Number.isInteger(m.seed)&&Number.isFinite(m.startAt)&&Math.abs(m.startAt-Date.now())<15000){peer=m.from;scheduleRound(m.seed,m.startAt);}else if(m.type==='reject'&&m.to===playerId&&!host&&!peer){roomFailure('اختر اللعبة والنطاق والمستوى نفسيهما لدى صديقك.');}else if(m.from===peer&&m.type==='progress'&&Number.isFinite(m.score)&&Number.isFinite(m.correct)){$('[data-peer]').textContent='الصديق: '+Math.max(0,Math.round(m.score))+' نقطة | '+Math.max(0,Math.round(m.correct))+' صحيحة';}else if(m.from===peer&&m.type==='finish'){$('[data-peer]').textContent='أنهى الصديق جولته';}else if(m.from===peer&&m.type==='leave'){if(active){$('[data-peer]').textContent='غادر الصديق؛ تستمر الجولة فرديًا.';dropRoom();}else if(!ended)roomFailure('غادر الصديق الغرفة.');}}).subscribe(s=>{if(epoch!==roomEpoch)return;if(s==='SUBSCRIBED'){roomReady=true;status.textContent=host?'شارك الرمز مع صديقك: '+code:'بانتظار قبول المضيف…';$('[data-ac="copy"]').hidden=!host;if(!host)send('hello',{kind,unit,lesson,level:level.value,signature:signature()});clearTimeout(roomTimer);roomTimer=setTimeout(()=>{if(!peer)roomFailure('لم ينضم صديق خلال دقيقتين. أعد المحاولة.');},120000);}else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(s)){if(active){$('[data-peer]').textContent='انقطع الاتصال؛ الجولة محلية.';dropRoom();}else if(!ended)roomFailure('تعذر الاتصال بخدمة اللعب المباشر.');}});}catch(err){if(epoch===roomEpoch)roomFailure(err.message||'تعذر الاتصال.');}}
+  function scheduleRound(seed,startAt,localStart=startAt){
+   if(active||ended||roundStart)return;
+   roundSeed=seed;roundStart=startAt;clearTimeout(roomTimer);
+   function tick(){
+    const seconds=Math.max(0,Math.ceil((localStart-Date.now())/1000));
+    const message='تم الاتصال • تبدأ الجولة خلال '+seconds;
+    if(status.textContent!==message)status.textContent=message;
+    if(seconds>0)countdownFrame=requestAnimationFrame(tick);
+   }
+   tick();
+   roomTimer=setTimeout(()=>{
+    cancelAnimationFrame(countdownFrame);
+    if(roomReady&&peer)start();else roomFailure('انقطع الاتصال قبل إشارة البداية.');
+   },Math.max(0,localStart-Date.now()));
+  }
+  function progress(){send('progress',{score,correct,answered:correct+wrong});}
+  function showPeer(message){
+   $('[data-peer]').textContent=message;
+   const outcome=$('[data-peer-result]');if(outcome)outcome.textContent=message;
+  }
+  async function connectRoom(){
+   if(room)return;
+   const host=mode.value==='host',code=host?crypto.randomUUID().replaceAll('-',''):$('[data-code]').value.trim().toLowerCase();
+   if(!/^[a-f0-9]{32}$/.test(code)){status.textContent='أدخل رمزًا صحيحًا مكونًا من 32 حرفًا.';return;}
+   const epoch=++roomEpoch;roomCode=code;status.textContent='جارٍ الاتصال…';
+   mode.disabled=level.disabled=true;$('[data-ac="start"]').disabled=true;
+   function receive({payload:m}){
+    if(epoch!==roomEpoch||!m||typeof m.from!=='string'||m.from===playerId)return;
+    if(m.type==='hello'&&host&&!peer&&!active&&!roundStart){
+     if(m.kind!==kind||m.unit!==unit||m.lesson!==lesson||m.level!==level.value||m.signature!==signature()){
+      send('reject',{to:m.from});return;
+     }
+     peer=m.from;const seed=crypto.getRandomValues(new Uint32Array(1))[0],now=Date.now(),startAt=now+3500;
+     send('ready',{to:peer,seed,startAt,hostAt:now});scheduleRound(seed,startAt);return;
+    }
+    if(m.type==='ready'&&!host&&!peer&&m.to===playerId&&Number.isInteger(m.seed)&&Number.isFinite(m.startAt)){
+     // The host clock is the shared reference. Midpoint estimation compensates device clock skew.
+     const now=Date.now(),skew=Number.isFinite(m.hostAt)?m.hostAt-(helloAt+now)/2:0;
+     const localStart=m.startAt-skew;if(Math.abs(localStart-now)>15000)return;
+     peer=m.from;scheduleRound(m.seed,m.startAt,localStart);return;
+    }
+    if(m.type==='reject'&&m.to===playerId&&!host&&!peer){roomFailure('اختر اللعبة والنطاق والمستوى نفسيهما لدى صديقك.');return;}
+    if(m.from!==peer)return;
+    if(m.type==='resume'){progress();if(ended)send('finish',{score});}
+    if(m.type==='progress'&&Number.isFinite(m.score)&&Number.isFinite(m.correct)&&!peerFinished){
+     lastPeerScore=Math.max(0,Math.round(m.score));showPeer('الصديق: '+lastPeerScore+' نقطة | '+Math.max(0,Math.round(m.correct))+' صحيحة'+(Number.isInteger(m.answered)?' من '+m.answered:''));
+    }
+    if(m.type==='finish'){
+     peerFinished=true;if(Number.isFinite(m.score))lastPeerScore=Math.max(0,Math.round(m.score));
+     showPeer('أنهى الصديق جولته • '+lastPeerScore+' نقطة');
+    }
+    if(m.type==='leave'){
+     if(active){showPeer('غادر الصديق؛ تستمر الجولة فرديًا.');dropRoom();}
+     else if(!ended)roomFailure('غادر الصديق الغرفة.');
+    }
+   }
+   function connection(state){
+    if(epoch!==roomEpoch)return;
+    if(state==='SUBSCRIBED'){
+     roomReady=true;clearTimeout(reconnectTimer);
+     if(peer&&(active||ended)){send('resume');progress();if(ended)send('finish',{score});return;}
+     if(roundStart)return;
+     status.textContent=host?'شارك الرمز مع صديقك: '+code:'بانتظار قبول المضيف…';$('[data-ac="copy"]').hidden=!host;
+     if(!host){helloAt=Date.now();send('hello',{kind,unit,lesson,level:level.value,signature:signature()});}
+     clearTimeout(roomTimer);roomTimer=setTimeout(()=>{if(!peer)roomFailure('لم ينضم صديق خلال دقيقتين. أعد المحاولة.');},120000);
+    }else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(state)){
+     roomReady=false;
+     if(peer&&(active||ended)){
+      showPeer('انقطع الاتصال • جارٍ انتظار عودة الغرفة');clearTimeout(reconnectTimer);
+      reconnectTimer=setTimeout(()=>{if(!roomReady){showPeer('انتهت مهلة الاتصال • نُكمل الجولة محليًا');dropRoom();}},30000);
+     }else roomFailure('تعذر الاتصال بخدمة اللعب المباشر.');
+    }
+   }
+   try{
+    const opened=await Auth.arcadeChannel(code);if(epoch!==roomEpoch){await opened.remove(opened.channel);return;}
+    room=opened;room.channel.on('broadcast',{event:'arcade'},receive).subscribe(connection);
+   }catch(err){if(epoch===roomEpoch)roomFailure(err.message||'تعذر الاتصال.');}
+  }
   mode.addEventListener('change',()=>{$('[data-code-label]').hidden=mode.value!=='join';status.textContent='';});
-  function beep(ok){if(!soundEnabled)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio??=new AC();const o=audio.createOscillator(),gain=audio.createGain();o.frequency.value=ok?620:220;gain.gain.setValueAtTime(.045,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.12);o.connect(gain);gain.connect(audio.destination);o.start();o.stop(audio.currentTime+.13);}catch{}}
-  function burst(x,y,c){for(let i=0;i<12;i++){const a=Math.random()*Math.PI*2;particles.push({x,y,vx:Math.cos(a)*70,vy:Math.sin(a)*70,t:.55,c});}}
+  const cues={
+   start:[392,660,.22], correct:[554,830,.18], wrong:[196,115,.17],
+   clear:[523,1046,.23], laser:[1046,174,.09], pop:[740,370,.1],
+   wave:[330,660,.25], tap:[440,349,.05], finish:[440,880,.26], loss:[196,98,.3]
+  };
+  function beep(event,lane=0){
+   const volume=Number(S.settings?.volume??.5);
+   if(!soundEnabled||!volume)return;
+   try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    audio??=new AC();
+    if(audio.state==='suspended')void audio.resume().catch(()=>{});
+    const note=[262,330,392,523][lane];
+    const [from,to,duration]=event==='tile'?[note,note,.18]:cues[event];
+    const oscillator=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
+    oscillator.type=['laser','loss','wrong'].includes(event)?'triangle':'sine';
+    oscillator.frequency.setValueAtTime(from,now);
+    oscillator.frequency.exponentialRampToValueAtTime(to,now+duration);
+    gain.gain.setValueAtTime(volume*.065,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    oscillator.connect(gain);gain.connect(audio.destination);
+    oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};
+    oscillator.start();oscillator.stop(now+duration);
+   }catch{}
+  }
+  function burst(x,y,c){if(S.settings?.lowEffects||particles.length>=180)return;for(let i=0;i<12;i++){const a=Math.random()*Math.PI*2;particles.push({x,y,vx:Math.cos(a)*70,vy:Math.sin(a)*70,t:.55,c});}}
   function paintRect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.fillStyle='#ffffff35';ctx.fillRect(x+2,y+2,Math.max(0,w-4),3);}
   function disk(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();ctx.beginPath();ctx.arc(x-r*.25,y-r*.25,r*.26,0,Math.PI*2);ctx.fillStyle='#ffffff80';ctx.fill();}
   function initBlocks(){state={board:Array.from({length:20},()=>Array(10).fill(0)),bag:[],piece:null,x:0,y:0,fall:0,lines:0};spawn();}
@@ -2667,11 +2952,11 @@ const ArcadeGames=(()=>{
   function blockCollision(x,y,m){return m.some((r,j)=>r.some((v,i)=>v&&(x+i<0||x+i>=10||y+j>=20||(y+j>=0&&state.board[y+j][x+i]))));}
   function blockMove(dx,dy){const s=state;if(!blockCollision(s.x+dx,s.y+dy,s.piece.m)){s.x+=dx;s.y+=dy;return true;}if(dy>0)lock();return false;}
   function lock(){const s=state;for(let j=0;j<s.piece.m.length;j++)for(let i=0;i<s.piece.m[j].length;i++)if(s.piece.m[j][i]){if(s.y+j<0){finish('امتلأت اللوحة');return;}s.board[s.y+j][s.x+i]=s.piece.c;}
-   let cleared=0;s.board=s.board.filter((r,j)=>{if(r.every(Boolean)){cleared++;burst(160,20+j*20,'#fbbf24');return false;}return true;});while(s.board.length<20)s.board.unshift(Array(10).fill(0));if(cleared){s.lines+=cleared;score+=cleared*cleared*100;beep(true);}spawn();}
+   let cleared=0;s.board=s.board.filter((r,j)=>{if(r.every(Boolean)){cleared++;burst(160,20+j*20,'#fbbf24');return false;}return true;});while(s.board.length<20)s.board.unshift(Array(10).fill(0));if(cleared){s.lines+=cleared;score+=cleared*cleared*100;beep('clear');}spawn();}
   function rotate(){const s=state,m=s.piece.m[0].map((_,i)=>s.piece.m.map(r=>r[i]).reverse());for(const dx of [0,-1,1,-2,2])if(!blockCollision(s.x+dx,s.y,m)){s.x+=dx;s.piece.m=m;break;}}
   function initSpace(){state={x:160,shots:[],enemies:[],enemyShots:[],dir:1,wave:0,fire:0,enemyFire:0,shield:0};wave();}
-  function wave(){const s=state;s.wave++;s.enemies=[];for(let y=0;y<3+Math.min(2,s.wave-1);y++)for(let x=0;x<7;x++)s.enemies.push({x:35+x*40,y:36+y*27,c:colors[y]});s.dir=1;}
-  function fire(){const s=state;if(s.fire>0)return;s.shots.push({x:s.x,y:397});s.fire=.22;beep(true);}
+  function wave(){const s=state;s.wave++;if(s.wave>1)beep('wave');s.enemies=[];for(let y=0;y<3+Math.min(2,s.wave-1);y++)for(let x=0;x<7;x++)s.enemies.push({x:35+x*40,y:36+y*27,c:colors[y]});s.dir=1;}
+  function fire(){const s=state;if(s.fire>0)return;s.shots.push({x:s.x,y:397});s.fire=.22;beep('laser');}
   function hit(){if(state.shield>0)return;health--;state.shield=1.5;burst(state.x,408,'#fb7185');if(health<=0)finish('انتهت فرص المركبة');}
   const R=18,cols=8,rows=11,dx=36,dy=31;
   function pos(r,c){return{x:24+c*dx+(r%2?18:0),y:25+r*dy};}
@@ -2680,9 +2965,9 @@ const ArcadeGames=(()=>{
   function initBubble(){state={grid:Array.from({length:rows},(_,r)=>Array.from({length:cols},()=>r<4?Math.floor(random()*5):-1)),aim:-Math.PI/2,ball:null,color:0,shots:0};state.color=bubbleColor();}
   function bubbleFire(){const s=state;if(s.ball)return;s.ball={x:160,y:414,vx:Math.cos(s.aim)*365,vy:Math.sin(s.aim)*365,c:s.color};}
   function connected(seeds,color=null){const s=state,seen=new Set(),queue=seeds.slice();while(queue.length){const [r,c]=queue.pop(),k=r*cols+c,v=s.grid[r][c];if(seen.has(k)||v<0||(color!==null&&v!==color))continue;seen.add(k);queue.push(...neighbors(r,c));}return seen;}
-  function bubbleSet(b){const s=state,candidates=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(s.grid[r][c]<0&&(r===0||neighbors(r,c).some(([y,x])=>s.grid[y][x]>=0))){const p=pos(r,c);candidates.push({r,c,d:Math.hypot(p.x-b.x,p.y-b.y)});}candidates.sort((a,b)=>a.d-b.d);if(!candidates.length){finish('امتلأت اللوحة');return;}const {r,c}=candidates[0];s.grid[r][c]=b.c;s.ball=null;const group=connected([[r,c]],b.c);if(group.size>=3){for(const k of group){const p=pos(Math.floor(k/cols),k%cols);burst(p.x,p.y,colors[b.c]);s.grid[Math.floor(k/cols)][k%cols]=-1;}const keep=connected(Array.from({length:cols},(_,i)=>[0,i]));let fallen=0;for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(s.grid[y][x]>=0&&!keep.has(y*cols+x)){s.grid[y][x]=-1;fallen++;}score+=group.size*30+fallen*45;beep(true);}else if(++s.shots%5===0){if(s.grid[rows-1].some(v=>v>=0)){finish('وصلت الفقاعات إلى الأسفل');return;}s.grid.pop();s.grid.unshift(Array.from({length:cols},()=>Math.floor(random()*5)));}if(s.grid[rows-1].some(v=>v>=0)){finish('وصلت الفقاعات إلى الأسفل');return;}if(s.grid.flat().every(v=>v<0)){score+=300;initBubble();}else s.color=bubbleColor();}
+  function bubbleSet(b){const s=state,candidates=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(s.grid[r][c]<0&&(r===0||neighbors(r,c).some(([y,x])=>s.grid[y][x]>=0))){const p=pos(r,c);candidates.push({r,c,d:Math.hypot(p.x-b.x,p.y-b.y)});}candidates.sort((a,b)=>a.d-b.d);if(!candidates.length){finish('امتلأت اللوحة');return;}const {r,c}=candidates[0];s.grid[r][c]=b.c;s.ball=null;const group=connected([[r,c]],b.c);if(group.size>=3){for(const k of group){const p=pos(Math.floor(k/cols),k%cols);burst(p.x,p.y,colors[b.c]);s.grid[Math.floor(k/cols)][k%cols]=-1;}const keep=connected(Array.from({length:cols},(_,i)=>[0,i]));let fallen=0;for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(s.grid[y][x]>=0&&!keep.has(y*cols+x)){s.grid[y][x]=-1;fallen++;}score+=group.size*30+fallen*45;beep('pop');}else if(++s.shots%5===0){if(s.grid[rows-1].some(v=>v>=0)){finish('وصلت الفقاعات إلى الأسفل');return;}s.grid.pop();s.grid.unshift(Array.from({length:cols},()=>Math.floor(random()*5)));}if(s.grid[rows-1].some(v=>v>=0)){finish('وصلت الفقاعات إلى الأسفل');return;}if(s.grid.flat().every(v=>v<0)){score+=300;initBubble();}else s.color=bubbleColor();}
   function initTiles(){state={tiles:[],spawn:0,combo:0,best:0,lane:0};}
-  function tap(lane){const s=state;if(lane<0||lane>3||kind!==3||!active||paused||current||ended)return;const t=s.tiles.filter(t=>t.lane===lane&&!t.hit&&t.y>0&&t.y<440).sort((a,b)=>b.y-a.y)[0];if(!t){s.combo=0;health--;beep(false);if(health<=0)finish('انتهت فرص البلاطات');return;}t.hit=true;s.combo++;s.best=Math.max(s.best,s.combo);score+=Math.abs(t.y-345)<55?100+s.combo*2:60;burst(lane*80+40,t.y+20,'#2dd4bf');beep(true);}
+  function tap(lane){const s=state;if(lane<0||lane>3||kind!==3||!active||paused||current||ended)return;const t=s.tiles.filter(t=>t.lane===lane&&!t.hit&&t.y+34>=274&&t.y+34<=420).sort((a,b)=>b.y-a.y)[0];if(!t){s.combo=0;health--;beep('wrong');if(health<=0)finish('انتهت فرص البلاطات');return;}t.hit=true;s.combo++;s.best=Math.max(s.best,s.combo);const precise=Math.abs(t.y+34-347)<=24;score+=precise?100+s.combo*4:60+s.combo;s.precise=precise;burst(lane*80+40,t.y+20,'#2dd4bf');beep('tile',lane);}
   function input(a){if(!active||paused||ended||current)return;
    if(kind===0){if(a==='left')blockMove(-1,0);if(a==='right')blockMove(1,0);if(a==='up')rotate();if(a==='down'){while(!blockCollision(state.x,state.y+1,state.piece.m)){state.y++;score+=2;}lock();}}
    if(kind===1){if(a==='left')state.x=Math.max(16,state.x-20);if(a==='right')state.x=Math.min(304,state.x+20);if(a==='up'||a==='down')fire();}
@@ -2695,26 +2980,51 @@ const ArcadeGames=(()=>{
    if(kind===3){s.spawn-=dt;if(s.spawn<=0){s.tiles.push({lane:Math.floor(random()*4),y:-70,hit:false});s.spawn=Math.max(.29,.83/speed-elapsed*.0015);}for(const t of s.tiles){t.y+=dt*(140+elapsed*.6)*speed;if(!t.hit&&t.y>H){t.hit=true;s.combo=0;health--;if(health<=0){finish('انتهت فرص البلاطات');return;}}}s.tiles=s.tiles.filter(t=>t.y<H+100);}
    if(!ended&&elapsed>=nextQ&&qi<questions.length){nextQ+=18;showQuestion();}
   }
-  function draw(){ctx.fillStyle='#071322';ctx.fillRect(0,0,W,H);if(!state)return;const s=state;
-   if(kind===0){for(let y=0;y<20;y++)for(let x=0;x<10;x++){ctx.strokeStyle='#ffffff12';ctx.strokeRect(60+x*20,20+y*20,20,20);if(s.board[y][x])paintRect(61+x*20,21+y*20,18,18,colors[s.board[y][x]-1]);}if(s.piece)s.piece.m.forEach((row,y)=>row.forEach((v,x)=>{if(v)paintRect(61+(s.x+x)*20,21+(s.y+y)*20,18,18,colors[s.piece.c-1]);}));}
-   if(kind===1){for(let i=0;i<65;i++){ctx.fillStyle=i%4?'#8da5c5':'#dbeafe';ctx.fillRect((i*71)%W,(i*137+elapsed*12)%H,1,1);}for(const a of s.enemies){paintRect(a.x-13,a.y-8,26,16,a.c);paintRect(a.x-8,a.y-12,16,7,a.c);}ctx.fillStyle=s.shield>0?'#fbbf24':'#2dd4bf';ctx.beginPath();ctx.moveTo(s.x,390);ctx.lineTo(s.x-18,421);ctx.lineTo(s.x+18,421);ctx.closePath();ctx.fill();for(const b of s.shots)paintRect(b.x-2,b.y,4,10,'#5eead4');for(const b of s.enemyShots)paintRect(b.x-2,b.y,4,8,'#fb7185');}
-   if(kind===2){for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(s.grid[r][c]>=0){const p=pos(r,c);disk(p.x,p.y,R-1,colors[s.grid[r][c]]);}ctx.strokeStyle='#cbd5e1';ctx.setLineDash([5,8]);ctx.beginPath();ctx.moveTo(160,414);ctx.lineTo(160+Math.cos(s.aim)*95,414+Math.sin(s.aim)*95);ctx.stroke();ctx.setLineDash([]);disk(160,414,R,colors[s.color]);if(s.ball)disk(s.ball.x,s.ball.y,R,colors[s.ball.c]);}
-   if(kind===3){for(let i=0;i<4;i++){ctx.fillStyle=i%2?'#172840':'#223752';ctx.fillRect(i*80,0,79,H);}ctx.fillStyle='#2dd4bf55';ctx.fillRect(0,310,W,80);for(const t of s.tiles)if(!t.hit){paintRect(t.lane*80+3,t.y,74,67,'#020617');ctx.strokeStyle='#60a5fa';ctx.strokeRect(t.lane*80+3,t.y,74,67);}}
+  const field=ctx.createLinearGradient(0,0,W,H);
+  const palettes=[['#092c33','#101b30'],['#231b43','#071729'],['#0c4555','#0c2334'],['#251947','#122336']];
+  field.addColorStop(0,palettes[kind][0]);field.addColorStop(1,palettes[kind][1]);
+  function ship(x,y,hostile,tint){
+   ctx.save();ctx.translate(x,y);if(hostile)ctx.rotate(Math.PI);
+   ctx.fillStyle=tint;ctx.beginPath();ctx.moveTo(0,-15);ctx.lineTo(6,-2);ctx.lineTo(15,5);
+   ctx.lineTo(15,11);ctx.lineTo(4,7);ctx.lineTo(0,10);ctx.lineTo(-4,7);
+   ctx.lineTo(-15,11);ctx.lineTo(-15,5);ctx.lineTo(-6,-2);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#d0f0fa';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#162b48';ctx.fillRect(-2,-6,4,12);
+   ctx.fillStyle='#ffb156';ctx.fillRect(-2,10,4,3+Math.sin(elapsed*16)*2);ctx.restore();
+  }
+  function guideShot(s){
+   const vx=Math.cos(s.aim),vy=Math.sin(s.aim),edge=vx<0?R:W-R;
+   const impact=Math.abs(vx)<.001?Infinity:(edge-160)/vx;
+   const range=Math.min(235,(25-414)/vy);
+   ctx.beginPath();ctx.moveTo(160,414);
+   if(impact>=range)ctx.lineTo(160+range*vx,414+range*vy);
+   else{ctx.lineTo(edge,414+impact*vy);ctx.lineTo(edge-(range-impact)*vx,414+range*vy);}
+   ctx.stroke();
+  }
+  function draw(){ctx.fillStyle=field;ctx.fillRect(0,0,W,H);if(!state)return;const s=state;
+   if(kind===0){for(let y=0;y<20;y++)for(let x=0;x<10;x++){ctx.strokeStyle='#ffffff12';ctx.strokeRect(60+x*20,20+y*20,20,20);if(s.board[y][x])paintRect(61+x*20,21+y*20,18,18,colors[s.board[y][x]-1]);}if(s.piece){let target=s.y;while(!blockCollision(s.x,target+1,s.piece.m))target++;
+    ctx.strokeStyle='#94f8cb99';ctx.setLineDash([3,3]);s.piece.m.forEach((row,y)=>row.forEach((v,x)=>{if(v)ctx.strokeRect(62+(s.x+x)*20,22+(target+y)*20,16,16);}));ctx.setLineDash([]);}
+    if(s.piece)s.piece.m.forEach((row,y)=>row.forEach((v,x)=>{if(v)paintRect(61+(s.x+x)*20,21+(s.y+y)*20,18,18,colors[s.piece.c-1]);}));}
+   if(kind===1){for(let i=0;i<65;i++){ctx.fillStyle=i%4?'#8da5c5':'#dbeafe';ctx.fillRect((i*71)%W,(i*137+elapsed*12)%H,1,1);}for(const a of s.enemies)ship(a.x,a.y,true,a.c);ship(s.x,407,false,'#38cac5');if(s.shield>0){ctx.strokeStyle='#aaf7ff';ctx.beginPath();ctx.arc(s.x,407,23,0,2*Math.PI);ctx.stroke();}for(const b of s.shots)paintRect(b.x-2,b.y,4,10,'#5eead4');for(const b of s.enemyShots)paintRect(b.x-2,b.y,4,8,'#fb7185');}
+   if(kind===2){for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(s.grid[r][c]>=0){const p=pos(r,c);disk(p.x,p.y,R-1,colors[s.grid[r][c]]);}ctx.strokeStyle='#cbd5e1';ctx.setLineDash([5,8]);guideShot(s);ctx.setLineDash([]);disk(160,414,R,colors[s.color]);if(s.ball)disk(s.ball.x,s.ball.y,R,colors[s.ball.c]);}
+   if(kind===3){for(let i=0;i<4;i++){ctx.fillStyle=i%2?'#805bd126':'#63cfff20';ctx.fillRect(i*80,0,79,H);}ctx.fillStyle='#2dd4bf55';ctx.fillRect(0,274,W,146);ctx.fillStyle='#cffdf8';ctx.fillRect(0,346,W,2);for(const t of s.tiles)if(!t.hit){paintRect(t.lane*80+3,t.y,74,67,['#217c81','#405eaa','#875a99','#926c3a'][t.lane]);ctx.strokeStyle='#60a5fa';ctx.strokeRect(t.lane*80+3,t.y,74,67);}}
    for(const p of particles){ctx.globalAlpha=Math.min(1,p.t*2);paintRect(p.x,p.y,3,3,p.c);}ctx.globalAlpha=1;
   }
-  function stats(){ $('[data-score]').textContent='النقاط: '+score;$('[data-health]').textContent=(kind===0||kind===2?'صحيحة: '+correct:'الفرص: '+health);$('[data-time]').textContent='الوقت: '+Math.ceil(MAX_TIME-elapsed)+'ث';}
-  function frame(now){if(!active||ended)return;if(scopeToken!==storageScope()){close();return;}const dt=Math.min(.035,(now-last)/1000||0);last=now;if(!paused&&!current){update(dt);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt;}particles=particles.filter(p=>p.t>0);}draw();stats();if(room&&now-lastSend>1000){lastSend=now;send('progress',{score,correct});}if(active&&!ended)raf=requestAnimationFrame(frame);}
+  const extraStat=document.createElement('span');$('.arcade-stats').append(extraStat);
+  function stats(){extraStat.textContent=kind===0?'الصفوف: '+state.lines:kind===1?'الموجة: '+state.wave:kind===2?'الإطلاقات: '+state.shots:'السلسلة: '+state.combo; $('[data-score]').textContent='النقاط: '+score;$('[data-health]').textContent=(kind===0||kind===2?'صحيحة: '+correct:'الفرص: '+health);$('[data-time]').textContent='الوقت: '+Math.ceil(MAX_TIME-elapsed)+'ث';}
+  function frame(now){if(!active||ended)return;if(scopeToken!==storageScope()){close();return;}const dt=Math.min(.035,(now-last)/1000||0);last=now;if(!paused&&!current){update(dt);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt;}particles=particles.filter(p=>p.t>0);}draw();stats();if(room&&now-lastSend>1000){lastSend=now;progress();}if(active&&!ended)raf=requestAnimationFrame(frame);}
   function showQuestion(){current=questions[qi++];answered=false;keys.clear();qbox.hidden=false;qbox.replaceChildren();const h=document.createElement('h3');h.textContent=current.prompt;qbox.append(h);const opts=shuffle(current.payload.options);opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent='أبجد'[i]+'. '+o.text;b.onclick=()=>answer(o.id,b);qbox.append(b);});qbox.querySelector('button')?.focus();canvas.hidden=true;$('[data-help]').hidden=true;}
-  function answer(id,b){if(answered||!current)return;answered=true;const ok=id===current.answer.option_id;ok?correct++:wrong++;beep(ok);if(ok){score+=150;if(kind===0){const idx=state.board.findIndex(r=>r.some(Boolean));if(idx>=0){state.board.splice(idx,1);state.board.unshift(Array(10).fill(0));}}if(kind===1||kind===3)health=Math.min(5,health+1);if(kind===2)state.shots=Math.max(0,state.shots-1);}
+  function answer(id,b){if(answered||!current)return;answered=true;const ok=id===current.answer.option_id;ok?correct++:wrong++;beep(ok?'correct':'wrong');if(ok){score+=150;if(kind===0){const idx=state.board.findIndex(r=>r.some(Boolean));if(idx>=0){state.board.splice(idx,1);state.board.unshift(Array(10).fill(0));}}if(kind===1||kind===3)health=Math.min(5,health+1);if(kind===1)state.shield=Math.max(4,state.shield);if(kind===2)state.shots=Math.max(0,state.shots-1);}else if(kind===0){state.fall=.8/speed;}else if(kind===1){state.enemyFire=0;}else if(kind===2){state.shots++;}else{state.combo=0;}
    [...qbox.querySelectorAll('button')].forEach(x=>{x.disabled=true;});b.classList.add(ok?'correct':'wrong');const p=document.createElement('p');p.textContent=(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+current.payload.options.find(o=>o.id===current.answer.option_id).text+' — ')+current.explanation+' | صفحة '+current.source.printed_pages.join('، ');qbox.append(p);const n=document.createElement('button');n.textContent='متابعة اللعب';n.onclick=()=>{current=null;qbox.hidden=true;canvas.hidden=false;$('[data-help]').hidden=false;last=performance.now();n.blur();canvas.focus();};qbox.append(n);n.focus();}
-  function finish(reason){if(ended)return;send('progress',{score,correct});send('finish');ended=true;active=false;cancelAnimationFrame(raf);keys.clear();$('[data-play]').hidden=true;const out=$('[data-result]');out.hidden=false;out.innerHTML='<h3></h3><p></p><p>نتائج تدريبية غير مصنفة؛ لا تُضاف إلى ترتيب الحساب. نتائج الصديق إرشادية وغير موثقة من الخادم.</p><button data-ac="again" class="arcade-primary">العب مجددًا</button>';out.querySelector('h3').textContent=reason;out.querySelector('p').textContent='النقاط: '+score+' | صحيحة: '+correct+' | خاطئة: '+wrong;beep(true);}
+  function finish(reason){if(ended)return;progress();send('finish',{score});ended=true;active=false;cancelAnimationFrame(raf);keys.clear();$('[data-play]').hidden=true;const out=$('[data-result]');out.hidden=false;out.innerHTML='<h3></h3><p></p><p data-peer-result></p><p>نتائج تدريبية غير مصنفة؛ لا تُضاف إلى ترتيب الحساب. نتائج الصديق إرشادية وغير موثقة من الخادم.</p><button data-ac="again" class="arcade-primary">العب مجددًا</button>';out.querySelector('h3').textContent=reason;out.querySelector('p').textContent='النقاط: '+score+' | صحيحة: '+correct+' | خاطئة: '+wrong;if(peer)showPeer(peerFinished?'أنهى الصديق جولته • '+lastPeerScore+' نقطة':'الصديق • '+lastPeerScore+' نقطة');beep(elapsed>=MAX_TIME?'finish':'loss');}
   function count(){const n=bank.filter(q=>q.difficulty===level.value).length;$('[data-count]').textContent=n?'متاح '+n+' سؤال في هذا المستوى.':'لا تتوفر أسئلة موثقة لهذا المستوى.';$('[data-ac="start"]').disabled=n===0;}
-  function start(){$('[data-ac="pause"]').textContent='⏸';random=roundSeed===null?Math.random:seeded(roundSeed);questions=roundSeed===null?shuffle(selection()):deterministic(selection(),seeded(roundSeed^0x9e3779b9));if(!questions.length)return;score=correct=wrong=elapsed=qi=0;health=3;nextQ=8;speed={easy:.8,medium:1,hard:1.3}[level.value];active=true;paused=ended=answered=false;current=null;particles=[];keys.clear();qbox.hidden=true;canvas.hidden=false;canvas.tabIndex=0;$('[data-help]').hidden=false;$('[data-setup]').hidden=true;$('[data-result]').hidden=true;$('[data-play]').hidden=false;const help=['الأسهم للحركة والتدوير؛ السهم للأسفل إسقاط سريع.','الأسهم للحركة والمسافة لإطلاق النار.','حدد الاتجاه باللمس أو الأسهم، ثم أطلق.','اضغط المسارات أو مفاتيح D F J K.'][kind];$('[data-help]').textContent=help;[initBlocks,initSpace,initBubble,initTiles][kind]();last=performance.now();showQuestion();raf=requestAnimationFrame(frame);}
+  function start(){$('[data-ac="pause"]').textContent='⏸';random=roundSeed===null?Math.random:seeded(roundSeed);questions=roundSeed===null?shuffle(selection()):deterministic(selection(),seeded(roundSeed^0x9e3779b9));if(!questions.length)return;beep('start');score=correct=wrong=elapsed=qi=0;health=3;nextQ=8;speed={easy:.8,medium:1,hard:1.3}[level.value];active=true;paused=ended=answered=false;current=null;particles=[];keys.clear();qbox.hidden=true;canvas.hidden=false;canvas.tabIndex=0;$('[data-help]').hidden=false;$('[data-setup]').hidden=true;$('[data-result]').hidden=true;$('[data-play]').hidden=false;const help=['الأسهم للحركة والتدوير؛ السهم للأسفل إسقاط سريع.','الأسهم للحركة والمسافة لإطلاق النار.','حدد الاتجاه باللمس أو الأسهم، ثم أطلق.','اضغط المسارات أو مفاتيح D F J K.'][kind];$('[data-help]').textContent=help;[initBlocks,initSpace,initBubble,initTiles][kind]();last=performance.now();showQuestion();raf=requestAnimationFrame(frame);}
   function close(){dropRoom();active=false;cancelAnimationFrame(raf);keys.clear();document.removeEventListener('keydown',keydown);document.removeEventListener('keyup',keyup);document.removeEventListener('visibilitychange',visibility);audio?.close().catch(()=>{});d.remove();closeActive=null;}
+  const soundButton=$('[data-ac="sound"]');
+  soundButton.setAttribute('aria-pressed',String(soundEnabled));soundButton.textContent=soundEnabled?'الصوت: يعمل':'الصوت: مغلق';
   function keydown(ev){if(!active||current||ended||ev.target instanceof HTMLSelectElement)return;const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',' ':'up'};if(kind===3&&['d','f','j','k'].includes(ev.key.toLowerCase())){ev.preventDefault();if(!ev.repeat)tap(['d','f','j','k'].indexOf(ev.key.toLowerCase()));return;}if(map[ev.key]){ev.preventDefault();keys.add(ev.key);if(!ev.repeat||kind===0||kind===2)input(map[ev.key]);}}
   function keyup(ev){keys.delete(ev.key);}
   function visibility(){if(document.hidden&&active&&!current){paused=true;keys.clear();$('[data-ac="pause"]').textContent='استئناف';}}
-  d.addEventListener('click',ev=>{const b=ev.target.closest('[data-ac]');if(!b)return;const a=b.dataset.ac;if(a==='close')close();else if(a==='sound'){soundEnabled=!soundEnabled;b.setAttribute('aria-pressed',String(soundEnabled));b.textContent=soundEnabled?'الصوت: يعمل':'الصوت: مغلق';if(soundEnabled)beep(true);}else if(a==='copy'){navigator.clipboard?.writeText(roomCode).then(()=>{status.textContent='تم نسخ رمز الغرفة.';}).catch(()=>{status.textContent='انسخ الرمز يدويًا: '+roomCode;});}else if(a==='start'){if(mode.value==='solo')start();else void connectRoom();}else if(a==='again'){ended=false;dropRoom();mode.disabled=level.disabled=false;$('[data-ac="start"]').disabled=false;$('[data-ac="copy"]').hidden=true;status.textContent='';$('[data-result]').hidden=true;$('[data-setup]').hidden=false;}else if(a==='pause'&&!current){paused=!paused;keys.clear();b.textContent=paused?'استئناف':'⏸';last=performance.now();}else input(a);});
+  d.addEventListener('click',ev=>{const b=ev.target.closest('[data-ac]');if(!b)return;const a=b.dataset.ac;if(a==='close')close();else if(a==='sound'){soundEnabled=!soundEnabled;b.setAttribute('aria-pressed',String(soundEnabled));b.textContent=soundEnabled?'الصوت: يعمل':'الصوت: مغلق';if(soundEnabled)beep('tap');}else if(a==='copy'){navigator.clipboard?.writeText(roomCode).then(()=>{status.textContent='تم نسخ رمز الغرفة.';}).catch(()=>{status.textContent='انسخ الرمز يدويًا: '+roomCode;});}else if(a==='start'){if(mode.value==='solo')start();else void connectRoom();}else if(a==='again'){ended=false;dropRoom();mode.disabled=level.disabled=false;$('[data-ac="start"]').disabled=false;$('[data-ac="copy"]').hidden=true;status.textContent='';$('[data-result]').hidden=true;$('[data-setup]').hidden=false;}else if(a==='pause'&&!current){paused=!paused;keys.clear();b.textContent=paused?'استئناف':'⏸';last=performance.now();}else input(a);});
   canvas.addEventListener('pointerdown',ev=>{if(!active||paused||current||ended)return;const r=canvas.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height;if(kind===3)tap(Math.min(3,Math.floor(x/80)));if(kind===2){state.aim=Math.max(-Math.PI+.17,Math.min(-.17,Math.atan2(y-414,x-160)));bubbleFire();}if(kind===1){state.x=Math.max(16,Math.min(304,x));fire();}});
   d.addEventListener('cancel',ev=>{ev.preventDefault();close();});level.addEventListener('change',count);document.addEventListener('keydown',keydown);document.addEventListener('keyup',keyup);document.addEventListener('visibilitychange',visibility);closeActive=close;count();d.showModal();
  }
@@ -2728,8 +3038,9 @@ const EducationalBoards=(()=>{
   const memory=g.game===12, pairs=g.response||{};
   const cards=(side)=>q.payload[side].map((x,i)=>{
    const selected=side==='left'?g.left===x.id:Object.values(pairs).includes(x.id);
+   const revealed=memory&&g.peeked===side+':'+x.id;
    const linked=side==='left'?!!pairs[x.id]:Object.values(pairs).includes(x.id);
-   return `<div class="edu-node ${linked?'linked':''}" data-node="${e(x.id)}" data-side="${side}" data-target="${side==='left'?e(pairs[x.id]||''):''}">${btn(memory?`${selected||linked?x.text:'❖'}`:x.text,side,x.id,`aria-label="${memory&&!selected&&!linked?'بطاقة ذاكرة '+(i+1):e(x.text)}" aria-pressed="${selected}"`)}${memory?btn('اقلب البطاقة','peek',side+':'+x.id):''}</div>`;
+   return `<div class="edu-node ${linked?'linked':''}" data-node="${e(x.id)}" data-side="${side}" data-target="${side==='left'?e(pairs[x.id]||''):''}">${btn(memory?`${selected||linked||revealed?x.text:'❖'}`:x.text,side,x.id,`aria-label="${memory&&!selected&&!linked&&!revealed?'بطاقة ذاكرة '+(i+1):e(x.text)}" aria-pressed="${selected}"`)}${memory?btn(revealed?'أخفِ البطاقة':'اقلب البطاقة','peek',side+':'+x.id):''}</div>`;
   }).join('');
   return `<p>${memory?'اقلب البطاقات لاستكشافها، ثم اختر المفهوم ومعناه.':'اختر مفهومًا ثم معناه لرسم خط بينهما. يمكنك تغيير الوصلة قبل التحقق.'}</p><div class="edu-wiring ${memory?'edu-memory':''}"><svg class="edu-wires" aria-hidden="true"></svg><div class="edu-pairs"><div>${cards('left')}</div><div>${cards('right')}</div></div><span class="edu-connection-count" role="status">${Object.keys(pairs).length} / ${q.payload.left.length} وصلات</span></div>${btn('تحقق من التوصيل','submit')}`;
  }
@@ -2744,9 +3055,10 @@ const EducationalBoards=(()=>{
    line.setAttribute('d',`M${x} ${y} C${(x+xx)/2} ${y},${(x+xx)/2} ${yy},${xx} ${yy}`);svg.append(line);
   }
  }}
- new MutationObserver(records=>{if(records.some(r=>r.target.namespaceURI!=='http://www.w3.org/2000/svg'))requestAnimationFrame(draw);}).observe(document.getElementById('app'),{childList:true,subtree:true});
- window.addEventListener('resize',draw);
- document.addEventListener('click',ev=>{const b=ev.target.closest('[data-edu=peek]');if(!b)return;ev.stopImmediatePropagation();const node=b.closest('.edu-node'),card=node.querySelector('button'),[side,id]=b.dataset.value.split(':');const q=S.byId.get(document.querySelector('.edu-play')?.dataset.question);if(!q)return;card.textContent=card.textContent==='❖'?q.payload[side].find(x=>x.id===id).text:'❖';card.classList.toggle('flipped');});
+ let frame=0;
+ function schedule(){if(!frame&&document.querySelector('.edu-wiring'))frame=requestAnimationFrame(()=>{frame=0;draw();});}
+ new MutationObserver(records=>{if(records.some(r=>r.target.namespaceURI!=='http://www.w3.org/2000/svg'))schedule();}).observe(document.getElementById('app'),{childList:true,subtree:true});
+ window.addEventListener('resize',schedule);
  return {match};
 })();
 
@@ -2760,10 +3072,10 @@ const EducationalScenes=(()=>{
  'اختر بوابة صح أو خطأ قبل انتهاء مهلة العبارة إن فعّلتها.',
  'اختر قيمة من لوحة الفئات؛ كل خانة تُلعب مرة واحدة.',
  'افتح الكتب على الرفوف، واقرأ الأدلة، ثم حل لغز المكتبة.',
- 'اضغط الحروف لبناء المصطلح. يمكنك التراجع وإعادة التركيب.',
+ 'اضغط الحروف أو اكتبها بلوحة المفاتيح العربية لبناء المصطلح. يمكنك التراجع بزر الحذف.',
  'ركّب البلاطات بالترتيب أو صِل المفهوم بمعناه، ثم تحقق.',
  'ابحث عن المصطلحات في الشبكة وحدد أول حرف وآخر حرف في الصف.',
- 'كل إجابة صحيحة تضيف طابقًا إلى المنارة. أكمل البناء في الوقت المحدد.',
+ 'أجب لبناء طابق. في الجولة الفردية، ثبّت الحجر عند مركز الرافعة قبل الإجابة لتحصل على ٤٠ نقطة دقة إضافية إذا أجبت بشكل صحيح.',
  'اختر الحكم الموافق للدليل، ثم أدر الأنابيب حتى يمتد مسار متصل.',
  'احفظ التسلسل، ثم استرجعه. بعد ذلك اقلب بطاقات المفاهيم والمعاني وصِل الأزواج.'
  ];
@@ -2776,23 +3088,34 @@ const EducationalScenes=(()=>{
  }
  function wheel(g){
   const colors=['#288b86','#b25c2e','#7053a3','#a13f62','#3e72b1','#628e35','#bc8a2e','#237eaa'],step=360/g.ids.length;
-  const sectors=g.ids.map((_,i)=>`${colors[i%colors.length]} ${i*step}deg ${(i+1)*step}deg`).join(',');
-  return `<div class="edu-wheel-wrap"><b class="edu-pointer" aria-hidden="true">▼</b><div class="edu-wheel ${g.spinning?'is-spinning':''}" style="background:conic-gradient(from ${-step/2}deg,${sectors});--wheel-end:${g.angle||0}deg;--wheel-start:${(g.angle||0)-1080}deg;transform:rotate(${g.angle||0}deg)">${g.ids.map((_,i)=>`<span style="--sector:${i*step}deg">${nf(i+1)}</span>`).join('')}</div></div>`;
+  const sectors=g.ids.map((_,i)=>`${g.used?.includes(i)?'#394856':colors[i%colors.length]} ${i*step}deg ${(i+1)*step}deg`).join(',');
+  return `<div class="edu-wheel-wrap"><b class="edu-pointer" aria-hidden="true">▼</b><div class="edu-wheel ${g.spinning?'is-spinning':''}" style="background:conic-gradient(from ${-step/2}deg,${sectors});--wheel-end:${g.angle||0}deg;--wheel-start:${g.angleFrom??(g.angle||0)-1080}deg;transform:rotate(${g.angle||0}deg)">${g.ids.map((_,i)=>`<span style="--sector:${i*step}deg">${nf(i+1)}</span>`).join('')}</div></div>`;
  }
  function outcome(g){const complete=g.items.length>=g.ids.length&&g.items.every(x=>x.correct);return `<div class="edu-round-outcome ${complete?'is-complete':''}" role="status">${complete?'<span aria-hidden="true">✦ ✧ ✦</span><p>أحسنت! أكملت التحدي بنجاح</p>':'<p>انتهت الجولة — راجع إجاباتك وواصل التعلّم</p>'}</div>`;}
- function view(g,q,body,btn){let scene='';
-  if(g.game===0)scene=`<ol class="edu-ladder">${g.ids.map((_,i)=>`<li class="${i===g.index?'active':i<g.index?'complete':''}">${nf(Math.round(1000000*(i+1)/g.ids.length))} ${i<g.index?'✓':''}</li>`).reverse().join('')}</ol>`;
+ function view(g,q,body,btn,keyMark){let scene='';
+  if(g.game===0){
+   const prize=i=>nf(Math.round(1000000*(i+1)/g.ids.length));
+   const completed=g.items.filter(item=>item.correct).length;
+   const steps=g.ids.map((_,i)=>`<li class="${i===g.index?'active':i<completed?'complete':''}" ${i===g.index?'aria-current="step"':''}><span>${nf(i+1)}</span> <b>${prize(i)}</b> ${i<completed?'✓':''}</li>`).reverse();
+   const board=`<div class="million-dais"><i aria-hidden="true"></i><div class="million-display"><small>قيمة السؤال</small><strong>${prize(g.index)}</strong><span>نقطة افتراضية</span></div><i aria-hidden="true"></i></div>`;
+   scene=`${board}<details class="million-ladder"><summary>سلم الجوائز <b>${nf(completed)} / ${nf(g.ids.length)}</b></summary><ol class="edu-ladder">${steps.join('')}</ol></details>`;
+  }
   if(g.game===2)scene=`<div class="edu-room"><div class="edu-room-window">☀</div><div class="edu-room-desk">${btn('🗝 افحص الدرج','inspect')}${btn('📚 افحص الكتاب','hint')}</div><i class="edu-lantern" aria-hidden="true"></i><div class="edu-exit ${g.index===4&&g.feedback?.correct?'unlocked':''}"><span>باب المكتبة</span>${Array.from({length:5},(_,i)=>`<span class="edu-lock ${i<g.index+(g.feedback?.correct?1:0)?'unlocked':''}">${i<g.index+(g.feedback?.correct?1:0)?'🔓':'🔒'}</span>`).join('')}</div><div class="edu-room-note" role="status">${g.inspected?e(q.explanation):'درج مغلق على دليل • افحصه لتقرأ التلميح'}</div></div>`;
+  if(g.game===2&&g.inspected&&!g.online&&!g.feedback){
+   scene+=`<div class="edu-keyrack"><p>نقش القفل: <strong>${e(keyMark)}</strong> • اختر المفتاح المطابق قبل حل اللغز لكسب ٢٥ نقطة دقة.</p>${['هلال','شمس','نجمة'].map((mark,i)=>btn(['☾','☀','✦'][i]+' '+mark,'choose-key',mark,g.keyChoice==='fit'?'disabled':'')).join('')}<span role="status">${g.keyChoice==='fit'?'المفتاح مناسب':g.keyChoice==='miss'?'تفحّص النقش مجددًا':''}</span></div>`;
+  }
   if(g.game===3&&g.open)scene=wheel(g);
   if(g.game===4){scene='<div class="edu-garden" aria-hidden="true"><i></i><i></i><i></i></div>';body=body.replace(/data-edu="answer" data-value="(true|false)"/g,(_,v)=>`data-edu="answer" data-value="${v}" data-gate="${v}"`);}
   if(g.game===6)scene='<div class="edu-library-sign">📖 مكتبة الأدلة • ابحث واقرأ واستنتج</div>';
   if(g.game===10)scene=`<div class="edu-sky" aria-label="منارة من ${g.floors} طوابق"><div class="edu-beacon" style="--light:${Math.min(1,.2+g.floors/8)}">✦</div>${Array.from({length:g.floors},(_,i)=>`<div class="edu-floor" style="--floor:${i}"><i></i><span>${nf(i+1)}</span><i></i></div>`).reverse().join('')}<div class="edu-foundation">قاعدة العلم</div></div>`;
+  if(g.game===10&&!g.online&&!g.feedback)scene+=`<div class="edu-rig"><div class="edu-crane ${g.placement?'is-set':''}" aria-hidden="true" style="--period:${Math.max(.9,2.6-g.index*.16)}s"><b></b><i></i></div>${g.placement?`<p role="status">${g.placement==='center'?'تثبيت مركزي • أجب لتحصل على مكافأة الدقة':'ثُبّت الحجر • أجب لبناء الطابق'}</p>`:btn('ثبّت الحجر في المركز','place')}</div>`;
   if(g.game===11&&g.unlocked)body=body.replace('<div class="edu-pipes" dir="ltr">',`<div class="edu-flow ${g.rotations.every(r=>r%2===0)?'connected':''}" dir="ltr"><span class="edu-source">●</span><div class="edu-pipes" dir="ltr">`).replace('</div>'+btn('اختبر اتصال المسار','connect'),'</div><span class="edu-sink">◉</span></div>'+btn('اختبر اتصال المسار','connect'));
   if(g.game===7)body=body.replace(/<p class="edu-spelling"[^>]*>.*?<\/p>/,`<div class="edu-spelling" aria-label="المصطلح المركب" aria-live="polite">${g.picks.map(id=>btn(g.letters.find(l=>l.id===id).text,'unletter',id)).join('')}${Array.from({length:g.letters.length-g.picks.length},()=>'<span class="edu-letter-slot">ـ</span>').join('')}</div>`);
   if(g.game===11&&g.unlocked)body=body.replace(/>(│|─)<\/button>/g,'><svg class="edu-pipe-art" viewBox="0 0 80 80" aria-hidden="true"><path class="edu-pipe-shell" d="M0 40H80"/><path class="edu-water" d="M0 40H80"/><path class="edu-collars" d="M8 24V56M72 24V56"/></svg></button>');
   return `<details class="edu-instructions" open><summary>طريقة اللعب</summary><p>${instructions[g.game]}</p></details>${scene}<div class="edu-task ${g.feedback?(g.feedback.correct?'scene-correct':'scene-wrong'):''}">${g.feedback?.correct?'<div class="edu-sparks" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div>':''}${body}</div>`;
  }
- return {view,wheel,outcome,select};
+ function brief(i){return `<details class="edu-card-brief"><summary>طريقة اللعب</summary><p>${instructions[i]}</p></details>`;}
+ return {view,wheel,outcome,select,brief};
 })();
 
 /** Distinct educational activities, using the existing account-scoped sync transaction. */
@@ -2819,49 +3142,116 @@ const Educational=(()=>{
  const scoped=()=>C.pool(S.valid.filter(q=>!firstScope(q.lesson_id)||q.delivery_allocation==='games_challenges').filter(isStandaloneGameQuestion),unit,lesson);
  const current=()=>g&&S.byId.get(g.ids[g.index]);
  function persist(){if(!g||g.online||token!==storageScope())return;S.profile.educationalActive=clone(g);const p=clone(S.profile),t=token;write=write.catch(()=>{}).then(()=>scopeIsCurrent(t)?db.put('profile',p,scopeOptions(t)):undefined);return write;}
- function restore(){if(g&&(token!==storageScope()||g.online&&S.page!=='online'))g=null;if(!g&&S.profile.educationalActive){const x=S.profile.educationalActive;if(x&&C.names[x.game]&&Array.isArray(x.ids)&&x.ids.every(id=>S.byId.has(id))){g=clone(x);if(g.game===0&&!g.cloud&&authState().mode==='account')g.practice=true;token=storageScope();unit=g.unit;lesson=g.lesson;}}}
- function resetQuestion(){g.response=null;g.feedback=null;g.audience=null;g.friend=null;g.hint=false;g.half=false;g.picks=[];g.left=null;g.startedQuestion=Date.now();g.deadline=g.game===4&&g.timer?Date.now()+g.timer*1000:null;g.open=![3,5,6,12].includes(g.game);g.inspected=false;if(g.game===12){g.sequence=g.online?g.sequences[g.index]:shuffle(current().payload.left.map(x=>x.id)).slice(0,Math.min(2+g.index, current().payload.left.length));g.previewUntil=Date.now()+2500;g.recalled=[];}if(g.game===7){const t=C.terms([current()]).find(t=>t.term===g.terms[g.index]);g.letters=shuffle([...C.normalize(t.term)].map((text,i)=>({text,id:String(i)})));}if(g.game===11){g.rotations=[1,2,1,3];g.unlocked=false;}}
+ function restore(){if(g&&(token!==storageScope()||g.online&&S.page!=='online'))g=null;if(!g&&S.profile.educationalActive){const x=S.profile.educationalActive;if(x&&C.names[x.game]&&Array.isArray(x.ids)&&x.ids.every(id=>S.byId.has(id))){g=clone(x);if(g.spinning){g.spinning=false;g.open=true;}if(g.game===0&&!g.cloud&&authState().mode==='account')g.practice=true;token=storageScope();unit=g.unit;lesson=g.lesson;}}}
+ function resetQuestion(){g.response=null;g.feedback=null;g.audience=null;g.friend=null;g.hint=false;g.half=false;g.halfDistractor=null;g.picks=[];g.left=null;g.startedQuestion=Date.now();g.deadline=g.game===4&&g.timer?Date.now()+g.timer*1000:null;g.open=![3,5,6,12].includes(g.game);g.inspected=false;g.peeked=null;g.placement=null;g.keyChoice=null;g.notice='';
+ if(g.game===6){if(!g.online)g.clues=[];g.shelves=Array.from({length:Math.min(3,g.ids.length)},(_,i)=>g.online?i:(g.index+i)%g.ids.length);}
+ if(g.game===12){g.sequence=g.online?g.sequences[g.index]:shuffle(current().payload.left.map(x=>x.id)).slice(0,Math.min(2+g.index, current().payload.left.length));g.previewUntil=Date.now()+2500;g.recalled=[];}if(g.game===7){const t=C.terms([current()]).find(t=>t.term===g.terms[g.index]);g.letters=shuffle([...C.normalize(t.term)].map((text,i)=>({text,id:String(i)})));}if(g.game===11){g.rotations=[1,2,1,3].map((r,i)=>(r+g.index+i*g.index)%4);if(g.rotations.every(r=>r%2===0))g.rotations[0]=1;g.unlocked=false;}}
  function duration(){const v=document.getElementById('edu-duration')?.value||'0',n=Number(v==='custom'?document.getElementById('edu-custom-duration')?.value:v);if(!Number.isInteger(n)||n!==0&&(n<15||n>1800))throw Error('اختر وقتًا من 15 إلى 1800 ثانية.');return n;}
  async function start(game,timer,roundTime=duration()){const startingToken=storageScope();if(S.session){notify('أكمل التحدي المحفوظ أولًا قبل بدء لعبة تعليمية.');return;}if(g&&!g.done){notify('أكمل الجولة الحالية أو أنهها أولًا.');return;}const bank=scoped(),eligible=C.eligible(bank,game);if(!eligible.length)return;const termGame=[7,9].includes(game);let entries=shuffle(eligible);if([0,10].includes(game))entries=entries.sort((a,b)=>DIFFICULTIES.indexOf(a.difficulty)-DIFFICULTIES.indexOf(b.difficulty));if(termGame){const used=new Set();entries=entries.filter(t=>!used.has(t.q.id)&&used.add(t.q.id));}entries=entries.slice(0,game===2?5:game===5?12:game===9?5:game===0?15:8);if(game===2&&entries.length<5)return;
  let cloud=null,practice=game===0&&firstScope(unit);if(game===0&&authState().mode==='account'&&!firstScope(unit)){try{cloud=await Auth.millionRpc('million_start',{p_unit:unit,p_lesson:lesson,p_seconds:roundTime});if(!cloud.ids.every(id=>S.byId.has(id)))throw Error('بنك الأسئلة مختلف');entries=cloud.ids.map(id=>S.byId.get(id));if(startingToken!==storageScope())return;unit=cloud.unit;lesson=cloud.lesson;}catch(err){practice=true;notify(err.message+' الجولة الحالية تدريبية بلا مكافآت.');}}
  if(startingToken!==storageScope())return;g={id:cloud?.id||crypto.randomUUID(),cloud,practice,aids:{},combo:0,bestCombo:0,game,unit,lesson,ids:entries.map(x=>(termGame?x.q:x).id),terms:termGame?entries.map(x=>x.term):[],index:0,items:[],score:0,started:Date.now(),timer,roundSeconds:roundTime,done:false,found:[],clues:[],used:[],floors:0,room:0};token=storageScope();if(roundTime)g.end=Date.now()+roundTime*1000;if(cloud){g.end=cloud.deadline?Date.parse(cloud.deadline):null;g.items=cloud.receipts.map(x=>({...x,lesson_id:S.byId.get(x.id).lesson_id,points:x.correct?Math.round(1000000/cloud.ids.length):0,elapsed:0}));g.index=g.items.length;g.score=Math.round(1000000*g.items.length/g.ids.length);setWallet(cloud);}if(game===9)makeGrid();resetQuestion();persist();playSound('start');render();}
- function makeGrid(){g.words=g.terms.map(C.normalize);g.grid=Array.from({length:g.words.length},(_,r)=>Array.from({length:12},(_,c)=>g.words[r][c]||'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'[Math.floor(Math.random()*28)]));g.anchor=null;}
- function controls(q){if(g.pending)return '<p role="status" class="million-pending">جارٍ تثبيت الإجابة…</p>'; if(q.type==='matching')return EducationalBoards.match(q,g,btn);if(q.type==='true_false')return btn('صح','answer','true')+btn('خطأ','answer','false');if(['multiple_choice','fill_blank'].includes(q.type))return q.payload.options.filter(o=>!g.half||o.id===q.answer.option_id||o.id===q.payload.options.find(x=>x.id!==q.answer.option_id)?.id).map(o=>btn(o.text,'answer',o.id)).join('');return `<p>${e(q.prompt)}</p><div class="edu-choices">${(g.response||[]).map((id,i)=>btn(`${i+1}. ${q.payload.items.find(x=>x.id===id).text}`,'remove',id)).join('')}</div><div class="edu-choices">${q.payload.items.filter(x=>!(g.response||[]).includes(x.id)).map(x=>btn(x.text,'order',x.id)).join('')}</div>${btn('تحقق من الترتيب','submit')}`;}
- function catalog(){const bank=scoped();return `${S.millionWallet?.token===storageScope()?`<p class="surface panel">محفظة المليون المؤكدة من الخادم: ${nf(S.millionWallet.coins)} عملات. منفصلة عن رصيد الألعاب الأخرى.</p>`:''}${heroTitle('ألعاب تعليمية','اختر نطاقك الدراسي، ثم العب وتعلّم من التفسير.', '')}${Arcade.cards()}<section class="surface panel edu-scope"><label>الوحدة<select id="edu-unit"><option value="all" ${unit==='all'?'selected':''}>جميع وحدات السنة الثانية</option><option value="s1_all" ${unit==='s1_all'?'selected':''}>جميع وحدات السنة الأولى</option>${S.units.map(u=>`<option value="${u.id}" ${unit===u.id?'selected':''}>${e(unitLabel(u))}</option>`).join('')}</select></label><label>الدرس<select id="edu-lesson"><option value="all">${unit==='all'?'جميع الدروس':'الوحدة كاملة'}</option>${S.units.filter(u=>unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit).flatMap(u=>u.lessons).map(l=>`<option value="${l.id}" ${lesson===l.id?'selected':''}>${e(l.name)}</option>`).join('')}</select></label><label>وقت الجولة لجميع الألعاب<select id="edu-duration"><option value="0" ${durationChoice==='0'?'selected':''}>دون مؤقت (الأونلاين: 3 دقائق افتراضيًا)</option>${[30,60,90,120,180,300,600,900].map(t=>`<option value="${t}" ${durationChoice===String(t)?'selected':''}>${t} ثانية</option>`).join('')}<option value="custom" ${durationChoice==='custom'?'selected':''}>وقت أحدده بنفسي</option></select></label><label id="edu-custom-label" ${durationChoice==='custom'?'':'hidden'}>الوقت بالثواني<input id="edu-custom-duration" type="number" min="15" max="1800" step="1" value="${e(customSeconds)}"></label><label>مهلة العبارة للفردي<select id="edu-timer"><option value="0" ${questionTimer==='0'?'selected':''}>دون مؤقت للعبارة</option><option value="5" ${questionTimer==='5'?'selected':''}>5 ثوانٍ لكل عبارة</option><option value="10" ${questionTimer==='10'?'selected':''}>10 ثوانٍ لكل عبارة</option></select></label><p>نطاق المحتوى: <strong>${e(scopeLabel())}</strong></p>${firstScope(unit)?'<p class="source-warning">'+FIRST_DRAFT_NOTE+' الألعاب المحلية فقط؛ المواجهات المصنفة للسنة الأولى غير مفعّلة.</p>':''}</section><div class="edu-catalog">${Wall.card()}${ArcadeGames.cards(bank,unit,lesson)}${C.names.map((name,i)=>{const n=C.eligible(bank,i).length,ok=n>=(i===2?5:1);return `<article class="surface panel"><span class="edu-game-icon">${ico(C.icons[i],38)}</span><h2>${name}</h2><p>${['سلم جوائز افتراضي • ثلاث مساعدات • الفوز الكامل فقط','وصل كل مفهوم بمعناه','خمسة أقفال في رحلة لاستعادة مفتاح المكتبة','دُر ثم أجب عن السؤال المحدد','صحح فهمك مع تفسير كل عبارة','اختر فئة وقيمة وأكمل اللوحة','اكتشف معلومات على رفوف المكتبة ثم حل اللغز','ابنِ المصطلح من حروفه','رتّب نصًا موثقًا أو صنّف المفهوم مع معناه','حدد بداية الكلمة ونهايتها في الشبكة','كل إجابة صحيحة تبني طابقًا','افتح المسار بالدليل ثم أدر القطع','تذكر التسلسل ثم أوصل معانيه'][i]}</p><p>أفضل نتيجة: ${nf(Math.max(0,...S.results.filter(r=>r.educationalGame===i).map(r=>r.totalScore||0)))}</p>${ok?'':'<small>اختر نطاقًا آخر لتشغيل هذه اللعبة.</small>'}${btn('ابدأ اللعبة','start',i,ok?'':'disabled')}${btn('تحدَّ صديقك أونلاين','online',i,ok&&!firstScope(unit)?'':'disabled')}</article>`;}).join('')}</div><section class="surface panel"><h2>نتائج الألعاب</h2>${S.results.filter(r=>r.educationalGame!==undefined).slice(-15).reverse().map(r=>`<p>${e(C.names[r.educationalGame])} • ${nf(r.totalScore)} نقطة • ${e(r.lessonIds.map(id=>byLesson(id)?.name).join('، '))}</p>`).join('')||'<p>لم تُكمل جولة بعد.</p>'}</section>`;}
+ function makeGrid(){
+  // Shared room grids are reproducible on both devices and keep the server's coordinate contract.
+  let seed=2166136261;for(const ch of g.id)seed=Math.imul(seed^ch.charCodeAt(0),16777619);
+  const random=()=>((seed=Math.imul(1664525,seed)+1013904223)>>>0)/4294967296;
+  const alphabet='ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+  g.words=g.terms.map(C.normalize);g.offsets=[];g.grid=g.words.map(word=>{
+   const offset=g.online?0:Math.floor(random()*(13-word.length));
+   g.offsets.push(offset);
+   const letters=!g.online&&random()<.5?[...word].reverse():[...word];
+   return Array.from({length:12},(_,col)=>letters[col-offset]??alphabet[Math.floor(random()*alphabet.length)]);
+  });g.anchor=null;
+ }
+ function keyMark(){
+  const marks=['نجمة','هلال','شمس'];
+  return marks[Array.from(current().id).reduce((n,ch)=>n+ch.charCodeAt(0),0)%marks.length];
+ }
+ function shelfIndices(){return g.shelves||Array.from({length:Math.min(3,g.ids.length)},(_,i)=>i);}
+ function placeFloor(){
+  const rail=document.querySelector('.edu-crane'),stone=rail?.querySelector('i');
+  if(!rail||!stone||g.placement!==null&&g.placement!==undefined)return;
+  const track=rail.getBoundingClientRect(),block=stone.getBoundingClientRect();
+  const error=Math.abs(block.left+block.width/2-track.left-track.width/2)/track.width;
+  g.placement=error<.1?'center':'edge';playSound('build');
+ }
+ function pauseGame(){
+  if(g.online||g.cloud||g.done||g.pending||g.spinning)return;
+  if(!g.pausedAt){g.pausedAt=Date.now();return;}
+  const offset=Math.max(0,Date.now()-g.pausedAt);
+  for(const key of ['end','deadline','previewUntil','startedQuestion','started'])if(g[key])g[key]+=offset;
+  g.pausedAt=null;
+ }
+ function remainingOptions(q){
+  const options=q.payload.options;
+  if(!g.half)return options;
+  // Saved games from earlier versions retained the first distractor.
+  const distractor=g.halfDistractor||options.find(o=>o.id!==q.answer.option_id)?.id;
+  return options.filter(o=>o.id===q.answer.option_id||o.id===distractor);
+ }
+ function studioPoll(q){
+  return `<figure class="million-poll"><figcaption>تصويت الجمهور المحاكى</figcaption>${q.payload.options.map(option=>{
+   const share=g.audience[option.id]||0;
+   return `<div class="million-vote"><span>${e(option.text)}</span><meter min="0" max="100" value="${share}" aria-label="${e(option.text)}"></meter><b>${nf(share)}٪</b></div>`;
+  }).join('')}<small>قد يخطئ الجمهور في تقدير الإجابة.</small></figure>`;
+ }
+ function fieldNotes(){
+  return `<details class="edu-field-notes"><summary>دفتر الأدلة • ${nf(g.clues.length)}</summary>${g.clues.map(i=>{
+   const q=S.byId.get(g.ids[shelfIndices()[i]]);return q?`<h3>${e(q.topic)}</h3>${source(q)}`:'';
+  }).join('')}</details>`;
+ }
+ function controls(q){if(g.pending)return '<p role="status" class="million-pending">جارٍ تثبيت الإجابة…</p>'; if(q.type==='matching')return EducationalBoards.match(q,g,btn);if(q.type==='true_false')return btn('صح','answer','true')+btn('خطأ','answer','false');if(['multiple_choice','fill_blank'].includes(q.type))return remainingOptions(q).map(o=>btn(o.text,'answer',o.id)).join('');return `<p>${e(q.prompt)}</p><div class="edu-choices">${(g.response||[]).map((id,i)=>btn(`${i+1}. ${q.payload.items.find(x=>x.id===id).text}`,'remove',id)).join('')}</div><div class="edu-choices">${q.payload.items.filter(x=>!(g.response||[]).includes(x.id)).map(x=>btn(x.text,'order',x.id)).join('')}</div>${btn('تحقق من الترتيب','submit')}`;}
+ function catalog(){const bank=scoped();return `${S.millionWallet?.token===storageScope()?`<p class="surface panel">محفظة المليون المؤكدة من الخادم: ${nf(S.millionWallet.coins)} عملات. منفصلة عن رصيد الألعاب الأخرى.</p>`:''}${heroTitle('ألعاب تعليمية','اختر نطاقك الدراسي، ثم العب وتعلّم من التفسير.', '')}${Arcade.cards()}<section class="surface panel edu-scope"><label>الوحدة<select id="edu-unit"><option value="all" ${unit==='all'?'selected':''}>جميع وحدات السنة الثانية</option><option value="s1_all" ${unit==='s1_all'?'selected':''}>جميع وحدات السنة الأولى</option>${S.units.map(u=>`<option value="${u.id}" ${unit===u.id?'selected':''}>${e(unitLabel(u))}</option>`).join('')}</select></label><label>الدرس<select id="edu-lesson"><option value="all">${unit==='all'?'جميع الدروس':'الوحدة كاملة'}</option>${S.units.filter(u=>unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit).flatMap(u=>u.lessons).map(l=>`<option value="${l.id}" ${lesson===l.id?'selected':''}>${e(l.name)}</option>`).join('')}</select></label><label>وقت الجولة لجميع الألعاب<select id="edu-duration"><option value="0" ${durationChoice==='0'?'selected':''}>دون مؤقت (الأونلاين: 3 دقائق افتراضيًا)</option>${[30,60,90,120,180,300,600,900].map(t=>`<option value="${t}" ${durationChoice===String(t)?'selected':''}>${t} ثانية</option>`).join('')}<option value="custom" ${durationChoice==='custom'?'selected':''}>وقت أحدده بنفسي</option></select></label><label id="edu-custom-label" ${durationChoice==='custom'?'':'hidden'}>الوقت بالثواني<input id="edu-custom-duration" type="number" min="15" max="1800" step="1" value="${e(customSeconds)}"></label><label>مهلة العبارة للفردي<select id="edu-timer"><option value="0" ${questionTimer==='0'?'selected':''}>دون مؤقت للعبارة</option><option value="5" ${questionTimer==='5'?'selected':''}>5 ثوانٍ لكل عبارة</option><option value="10" ${questionTimer==='10'?'selected':''}>10 ثوانٍ لكل عبارة</option></select></label><p>نطاق المحتوى: <strong>${e(scopeLabel())}</strong></p>${firstScope(unit)?'<p class="source-warning">'+FIRST_DRAFT_NOTE+' الألعاب المحلية فقط؛ المواجهات المصنفة للسنة الأولى غير مفعّلة.</p>':''}</section><div class="edu-catalog">${Wall.card()}${ArcadeGames.cards(bank,unit,lesson)}${C.names.map((name,i)=>{const n=C.eligible(bank,i).length,ok=n>=(i===2?5:1);return `<article class="surface panel">${Arcade.cover('edu-'+i)}<h2>${name}</h2><p>${['سلم جوائز افتراضي • ثلاث مساعدات • الفوز الكامل فقط','وصل كل مفهوم بمعناه','خمسة أقفال في رحلة لاستعادة مفتاح المكتبة','دُر ثم أجب عن السؤال المحدد','صحح فهمك مع تفسير كل عبارة','اختر فئة وقيمة وأكمل اللوحة','اكتشف معلومات على رفوف المكتبة ثم حل اللغز','ابنِ المصطلح من حروفه','رتّب نصًا موثقًا أو صنّف المفهوم مع معناه','حدد بداية الكلمة ونهايتها في الشبكة','كل إجابة صحيحة تبني طابقًا','افتح المسار بالدليل ثم أدر القطع','تذكر التسلسل ثم أوصل معانيه'][i]}</p><p>أفضل نتيجة: ${nf(Math.max(0,...S.results.filter(r=>r.educationalGame===i).map(r=>r.totalScore||0)))}</p>${EducationalScenes.brief(i)}${ok?'':'<small>اختر نطاقًا آخر لتشغيل هذه اللعبة.</small>'}${btn('ابدأ اللعبة','start',i,ok?'':'disabled')}${btn('تحدَّ صديقك أونلاين','online',i,ok&&!firstScope(unit)?'':'disabled')}</article>`;}).join('')}</div><section class="surface panel"><h2>نتائج الألعاب</h2>${S.results.filter(r=>r.educationalGame!==undefined).slice(-15).reverse().map(r=>`<p>${e(C.names[r.educationalGame])} • ${nf(r.totalScore)} نقطة • ${e(r.lessonIds.map(id=>byLesson(id)?.name).join('، '))}</p>`).join('')||'<p>لم تُكمل جولة بعد.</p>'}</section>`;}
  function scopeLabel(){return lesson!=='all'?byLesson(lesson)?.name:unit==='s1_all'?'جميع وحدات السنة الأولى':unit!=='all'?unitLabel(unitFor(unit)):'جميع وحدات السنة الثانية';}
- function view(){restore();if(!g)return catalog();const q=current();if(!q)return catalog();let body='';const feedback=g.feedback;
+ function view(){restore();if(!g)return catalog();const q=current();if(!q)return catalog();if(g.pausedAt&&!g.done)return `${heroTitle(C.names[g.game],scopeLabel())}<section class="surface panel edu-paused"><h2>الجولة متوقفة مؤقتًا</h2><p>المرحلة ${nf(g.items.length+1)} من ${nf(g.ids.length)} • ${nf(g.score)} نقطة</p>${btn('استئناف اللعب','pause')}${btn('إنهاء الجولة','finish')}</section>`;let body='';const feedback=g.feedback;
  if(g.done)return `${g.game!==0?EducationalScenes.outcome(g):''}${g.game===0&&!g.online?`<div class="million-outcome ${g.won?'is-win':'is-loss'}"><h2>${g.won?'اكتمل الفوز!':'انتهت الجولة'}</h2><p>${g.won?(g.cloud?'أجبت عن جميع الأسئلة. المكافأة المؤكدة: '+nf(g.cloud.awardCoins)+' عملات في محفظة المليون.':g.practice?'أكملت التدريب. لا توجد مكافأة مالية لهذه الجولة.':'أجبت عن جميع الأسئلة بنجاح.'):'لم يتحقق الفوز الكامل؛ مكافأة الفوز صفر، والعملات صفر.'}</p></div>`:''}${heroTitle(C.names[g.game],'اكتملت الجولة ضمن: '+scopeLabel())}<section class="surface panel"><h2>${nf(g.score)} نقطة</h2><p>مكافأة الجولة المحفوظة: ${nf(S.results.find(r=>r.id===g.id)?.reward?.xp||0)} XP</p><p>${nf(g.items.filter(x=>x.correct).length)} إجابات صحيحة من ${nf(g.items.length)} • ${nf(g.floors)} طوابق</p><p>${g.online?'أُرسلت إجاباتك إلى خادم الغرفة. النتيجة النهائية تظهر بعد انتهاء لعبكما أو الوقت المشترك.':authState().mode==='guest'?'تقدم الضيف مؤقت.':'النتيجة في تقدم حسابك؛ راجع حالة المزامنة لتأكيد الحفظ السحابي.'}</p>${g.items.map(x=>`<details><summary>${x.correct?'✓':'✕'} ${e(S.byId.get(x.id)?.prompt)}</summary><p>${e(describeAnswer(S.byId.get(x.id)))}</p>${source(S.byId.get(x.id))}</details>`).join('')}${g.online?btn('العودة إلى الألعاب','catalog'):btn('العب مجددًا','replay')+btn('جميع الألعاب','catalog')}</section>`;
  if(feedback)body=`<section class="edu-feedback" role="status"><h2>${feedback.correct?'إجابة صحيحة':'تحتاج إلى مراجعة'}</h2><p>${e(describeAnswer(q))}</p>${source(q)}${btn(g.game===2&&!feedback.correct?'حاول فتح القفل مجددًا':'متابعة','next')}</section>`;
- else if(g.game===9)body=`<p>انقر بداية الكلمة ونهايتها في الصف نفسه؛ تُقرأ الحروف من اليمين إلى اليسار.</p><div class="edu-word-list">${g.words.map((w,i)=>`<span>${g.found.includes(i)?'✓':''} ${e(g.terms[i])}</span>`).join('')}</div><div class="edu-grid" dir="rtl">${g.grid.flatMap((row,r)=>row.map((ch,c)=>btn(ch,'cell',`${r},${c}`,`aria-label="صف ${r+1} عمود ${c+1} ${ch}" aria-pressed="${g.anchor===`${r},${c}`||g.found.includes(r)&&c<g.words[r].length}"`))).join('')}</div><div role="status">${g.notice||''}</div>`;
+ else if(g.game===9)body=`<p>انقر بداية الكلمة ونهايتها في الصف نفسه. قد تظهر الكلمة بأيٍّ من الاتجاهين.</p><div class="edu-word-list">${g.words.map((w,i)=>`<span>${g.found.includes(i)?'✓':''} ${e(g.terms[i])}</span>`).join('')}</div><div class="edu-grid" dir="rtl">${g.grid.flatMap((row,r)=>row.map((ch,c)=>btn(ch,'cell',`${r},${c}`,`aria-label="صف ${r+1} عمود ${c+1} ${ch}" aria-pressed="${g.anchor===`${r},${c}`||g.found.includes(r)&&c>=(g.offsets?.[r]||0)&&c<(g.offsets?.[r]||0)+g.words[r].length}"`))).join('')}</div><div role="status">${g.notice||''}</div>`;
  else if(g.game===7)body=`<h2>كوّن المصطلح: ${e(C.terms([q]).find(t=>t.term===g.terms[g.index])?.definition)}</h2><p class="edu-spelling" aria-live="polite">${g.picks.map(id=>g.letters.find(x=>x.id===id).text).join('')||'…'}</p><div class="edu-choices">${g.letters.filter(x=>!g.picks.includes(x.id)).map(x=>btn(x.text,'letter',x.id)).join('')}</div>${btn('تراجع','undo')}${btn('إعادة المحاولة','clear')}${btn('تحقق','spell')}`;
  else if(g.game===12){body=Date.now()<g.previewUntil?`<h2>تذكر ترتيب المفاهيم</h2><ol>${g.sequence.map(id=>`<li>${e(q.payload.left.find(x=>x.id===id).text)}</li>`).join('')}</ol>`:g.recalled.length<g.sequence.length?`<p>أعد التسلسل: ${nf(g.recalled.length)} / ${nf(g.sequence.length)}</p>${q.payload.left.map(x=>btn(x.text,'recall',x.id)).join('')}`:`<h2>والآن صِل المفاهيم بمعانيها</h2>${controls(q)}`;}
- else if(g.game===3&&!g.open)body=`${EducationalScenes.wheel(g)}<p>المؤشر: السؤال ${nf(g.index+1)} من النطاق المختار</p>${btn(g.spinning?'تدور العجلة…':'أدر العجلة','spin','',g.spinning?'disabled':'')}`;
+ else if(g.game===3&&!g.open)body=`${EducationalScenes.wheel(g)}<p>القطاعات المتبقية: ${nf(g.ids.length-g.used.length)}</p>${btn(g.spinning?'تدور العجلة…':'أدر العجلة','spin','',g.spinning?'disabled':'')}`;
  else if(g.game===5&&!g.open)body=`<p>اختر خانة غير مستخدمة. القيمة تحدد مستوى الصعوبة.</p><div class="edu-board">${[...new Set(g.ids.map(id=>S.byId.get(id).topic))].map(topic=>`<section><h3>${e(topic)}</h3>${g.ids.map((id,i)=>({q:S.byId.get(id),i})).filter(x=>x.q.topic===topic).map(({q,i})=>btn(`${byLesson(q.lesson_id)?.name} • ${{easy:100,medium:300,hard:500}[q.difficulty]}`,'board',i,g.used.includes(i)?'disabled':'')).join('')}</section>`).join('')}</div>${btn('إنهاء اللوحة وعرض النتيجة','finish')}`;
- else if(g.game===6&&!g.open)body=`<p>أنت أمين المكتبة. افتح الرفوف المعنونة لتجمع المعلومات قبل حل سؤال التحقيق.</p><div class="edu-library">${g.ids.slice(0,3).map((id,i)=>btn(`📚 رف ${S.byId.get(id).topic}${g.clues.includes(i)?' ✓':''}`,'clue',i)).join('')}</div><div role="status">${g.notice||''}</div>${btn('حل لغز المكتبة','open','',g.clues.length<Math.min(3,g.ids.length)?'disabled':'')}`;
+ else if(g.game===6&&!g.open)body=`<p>أنت أمين المكتبة. افتح الرفوف المعنونة لتجمع المعلومات قبل حل سؤال التحقيق.</p><div class="edu-library">${shelfIndices().map((index,i)=>btn(`رف ${nf(i+1)} · ${S.byId.get(g.ids[index]).topic}${g.clues.includes(i)?' ✓':''}`,'clue',i)).join('')}</div><div role="status">${g.notice||''}</div>${btn('حل لغز المكتبة','open','',g.clues.length<Math.min(3,g.ids.length)?'disabled':'')}`;
  else if(g.game===11&&g.unlocked)body=`<h2>أحسنت ربط الدليل بالحكم. صِل الآن البداية بالنهاية.</h2><p>البداية ← مسار أفقي من أربع قطع ← النهاية. أدر كل قطعة حتى تتصل منافذها يمينًا ويسارًا.</p><div class="edu-pipes" dir="ltr">${g.rotations.map((r,i)=>btn(r%2?'│':'─','rotate',i,`style="--turn:${r*90}deg" aria-label="قطعة ${i+1} ${r%2?'رأسية':'أفقية'}"`)).join('')}</div>${btn('اختبر اتصال المسار','connect')}`;
- else body=`${g.game===2?`<p>استعد مفتاح مكتبة العلم. القفل ${nf(g.index+1)} من 5؛ لن يُفتح قبل حل لغزه.</p><div class="edu-doors">${Array.from({length:5},(_,i)=>`<span>${i<g.index?'🔓':'🔒'}</span>`).join('')}</div>`:''}${g.game===10?`<div class="edu-tower">${Array.from({length:g.floors},()=>'<div>طابق معرفة</div>').join('')||'قاعدة المنارة'}</div>`:''}<h2>${e(q.prompt)}</h2>${controls(q)}${g.game===0?`${g.practice?'<p role="status">جولة تدريبية: مكافآت الحساب غير متاحة حتى تفعيل خدمة المكافآت أو استعادة الاتصال.</p>':''}<p>الجائزة المعروضة افتراضية: ${nf(Math.round(1000000*(g.index+1)/g.ids.length))}. لا تُضاف إلى رصيدك. ${g.cloud?'مكافأة الفوز المؤكدة من الخادم: '+nf(Math.floor(g.ids.length/2))+' عملات.':g.practice?'المكافأة في هذه الجولة التدريبية: صفر.':'مكافأة الضيف المؤقتة عند الفوز الكامل فقط: '+nf(g.ids.length*10)+' XP و'+nf(Math.floor(g.ids.length/2))+' عملات.'}</p><div class="million-aids">${btn('50:50','half','',g.aids?.half?'disabled':'')}${btn('الجمهور','audience','',g.aids?.audience?'disabled':'')}${btn('اتصال بصديق','friend','',g.aids?.friend?'disabled':'')}</div>${g.audience?`<p>تصويت محاكى قد يخطئ — المجموع 100٪</p>${q.payload.options.map(o=>`<p>${e(o.text)}: ${g.audience[o.id]}٪</p>`).join('')}`:''}${g.friend?`<p>اقتراح صديق محاكى قد يخطئ: ${e(q.payload.options.find(o=>o.id===g.friend)?.text)}</p>`:''}`:btn('تلميح من الدرس','hint')}${g.hint?source(q):''}`;
- return `${heroTitle(C.names[g.game],scopeLabel(),btn('إنهاء الجولة','finish'))}<section class="surface panel edu-play edu-game-${g.game}" data-question="${e(q.id)}"><div class="edu-status"><strong>${nf(g.score)} نقطة</strong><span>مرحلة ${nf(g.index+1)} / ${nf(g.ids.length)}</span><span id="edu-clock" role="timer">${g.end?`وقت الجولة: ${Math.max(0,Math.ceil((g.end-Date.now())/1000))} ثانية`:'دون مؤقت للجولة'}</span></div><progress max="${g.ids.length}" value="${g.items.length}"></progress>${g.combo>=3?`<p class="edu-combo" role="status">✦ سلسلة ${nf(g.combo)} إجابات صحيحة</p>`:''}${EducationalScenes.view(g,q,body,btn)}</section>`;
+ else body=`${g.game===6?fieldNotes():''}${g.game===2?`<p>استعد مفتاح مكتبة العلم. القفل ${nf(g.index+1)} من 5؛ لن يُفتح قبل حل لغزه.</p><div class="edu-doors">${Array.from({length:5},(_,i)=>`<span>${i<g.index?'🔓':'🔒'}</span>`).join('')}</div>`:''}${g.game===10?`<div class="edu-tower">${Array.from({length:g.floors},()=>'<div>طابق معرفة</div>').join('')||'قاعدة المنارة'}</div>`:''}<h2>${e(q.prompt)}</h2>${controls(q)}${g.game===0?`${g.practice?'<p role="status">جولة تدريبية: مكافآت الحساب غير متاحة حتى تفعيل خدمة المكافآت أو استعادة الاتصال.</p>':''}<p>الجائزة المعروضة افتراضية: ${nf(Math.round(1000000*(g.index+1)/g.ids.length))}. لا تُضاف إلى رصيدك. ${g.cloud?'مكافأة الفوز المؤكدة من الخادم: '+nf(Math.floor(g.ids.length/2))+' عملات.':g.practice?'المكافأة في هذه الجولة التدريبية: صفر.':'مكافأة الضيف المؤقتة عند الفوز الكامل فقط: '+nf(g.ids.length*10)+' XP و'+nf(Math.floor(g.ids.length/2))+' عملات.'}</p><div class="million-aids">${btn('50:50','half','',g.aids?.half?'disabled':'')}${btn('الجمهور','audience','',g.aids?.audience?'disabled':'')}${btn('اتصال بصديق','friend','',g.aids?.friend?'disabled':'')}</div>${g.audience?studioPoll(q):''}${g.friend?`<p>اقتراح صديق محاكى قد يخطئ: ${e(q.payload.options.find(o=>o.id===g.friend)?.text)}</p>`:''}`:btn('تلميح من الدرس','hint')}${g.hint?source(q):''}`;
+ return `${heroTitle(C.names[g.game],scopeLabel(),(!g.online&&!g.cloud?btn('إيقاف مؤقت','pause','',''+(g.pending||g.spinning?'disabled':'')):'')+btn('إنهاء الجولة','finish'))}<section class="surface panel edu-play edu-game-${g.game}" data-question="${e(q.id)}"><div class="edu-status"><strong>${nf(g.score)} نقطة</strong><span>مرحلة ${nf(Math.min(g.ids.length,[3,5,9].includes(g.game)?g.items.length+(g.feedback?0:1):g.index+1))} / ${nf(g.ids.length)}</span><span id="edu-clock" role="timer">${g.end?`وقت الجولة: ${Math.max(0,Math.ceil((g.end-Date.now())/1000))} ثانية`:'دون مؤقت للجولة'}</span></div><progress max="${g.ids.length}" value="${g.items.length}"></progress>${g.combo>=3?`<p class="edu-combo" role="status">✦ سلسلة ${nf(g.combo)} إجابات صحيحة</p>`:''}${EducationalScenes.view(g,q,body,btn,g.game===2?keyMark():null)}</section>`;
  }
- async function record(correct,response=null){if(g.pending)return;if(g.deadline&&Date.now()>=g.deadline){correct=false;response=null;}if(g.feedback||g.done)return;if(g.end&&Date.now()>=g.end){await finish('timeout');return;}const q=current();if(g.items.some(x=>x.id===q.id&&(g.game!==2||x.correct)))return;if(g.online){const game=g,scope=token,payload={answer:response,spun:!!g.open,clues:g.ids.slice(0,Math.min(3,g.ids.length)),sequence:g.recalled||[],pipes:g.rotations||[],word:g.game===7?g.picks.map(id=>g.letters.find(x=>x.id===id).text).join(''):undefined};game.pending=true;try{const room=await Online.submitActivity(game.online,q.id,payload);if(g!==game||token!==scope||!scopeIsCurrent(scope))return;onlineView(room);const receipt=room.me?.receipts?.find(x=>x.id===q.id);if(receipt)game.feedback={correct:receipt.correct};}finally{game.pending=false;if(S.page==='online')render();}return;}if(g.cloud){const round=g,t=token;g.pending=true;try{const receipt=await Auth.millionRpc('million_answer',{p_session:g.cloud.id,p_question:q.id,p_answer:response});if(g!==round||t!==storageScope())return;g.cloud=receipt;setWallet(receipt);if(receipt.status==='timeout'||receipt.status==='exit'){g.pending=false;await finish(receipt.status);return;}correct=receipt.receipts.find(x=>x.id===q.id)?.correct===true;}finally{if(g===round)g.pending=false;}if(g.done)return;}const points=correct?(g.game===0?Math.round(1000000*(g.index+1)/g.ids.length)-g.score:g.game===5?{easy:100,medium:300,hard:500}[q.difficulty]:g.game===7?100+Math.max(0,60-Math.floor((Date.now()-g.startedQuestion)/1000)):100):0;g.score+=points;if(correct)g.floors++;g.items.push({id:q.id,lesson_id:q.lesson_id,correct,response,points,elapsed:(Date.now()-g.startedQuestion)/1000});g.feedback={correct};g.combo=correct?(g.combo||0)+1:0;g.bestCombo=Math.max(g.bestCombo||0,g.combo);playSound(correct?(g.game===2?'unlock':g.game===10?'build':g.combo>=3?'combo':'correct'):'wrong');g.used.push(g.index);if(g.game===0&&!correct){await finish('loss');return;}if(g.cloud?.status==='won'){await finish('complete');return;}persist();render();}
- async function finish(reason='complete'){if(g?.cloud&&!g.done){const round=g,t=token;const receipt=await Auth.millionRpc('million_finish',{p_session:g.cloud.id});if(g!==round||t!==storageScope())return;g.cloud=receipt;setWallet(receipt);}if(g?.online){if(g.pending||g.finishing||g.done)return;g.finishing=true;try{const room=await Online.finishActivity(g.online);onlineView(room);}finally{if(g)g.finishing=false;if(S.page==='online')render();}return;}if(!g||g.done||token!==storageScope()||S.writerSuspended||S.writerBlocked)return;const finishingGame=g,finishingToken=token;const oldProfile=clone(S.profile),oldResults=clone(S.results);g.done=true;g.endReason=reason;g.won=g.game===0?(g.cloud?g.cloud.status==='won':MillionRules.won(g,reason)):null;const correct=g.items.filter(x=>x.correct).length;const result={id:g.id,mode:'training',educationalGame:g.game,lessonId:g.lesson==='all'?null:g.lesson,lessonIds:[...new Set(g.ids.map(id=>S.byId.get(id).lesson_id))],scope:g.unit,difficulty:'mixed',at:new Date().toISOString(),answered:g.items.length,correct,wrong:g.items.length-correct,accuracy:g.items.length?Math.round(100*correct/g.items.length):0,totalScore:g.score,bestStreak:g.bestCombo||0,duration:(Date.now()-g.started)/1000,items:clone(g.items),serverAward:g.cloud?.awardCoins||0,reward:g.game===0?(g.cloud||g.practice||authState().mode==='account'?{xp:0,coins:0}:MillionRules.reward(g,reason)):{xp:correct*10,coins:Math.floor(correct/2)}};if(!S.results.some(r=>r.id===g.id)){S.results.push(result);S.profile.xp=(S.profile.xp||0)+result.reward.xp;S.profile.coins=(S.profile.coins||0)+result.reward.coins;S.profile.level=levelFromXp(S.profile.xp);}S.profile.educationalActive=clone(g);await write.catch(()=>{});if(finishingToken!==storageScope())return;try{await db.batch({results:clone(S.results),profile:clone(S.profile)},[],scopeOptions(token));}catch(error){if(finishingToken===storageScope()){finishingGame.done=false;S.results=oldResults;S.profile=oldProfile;S.profile.educationalActive=clone(finishingGame);}throw error;}if(finishingToken===storageScope()){if(typeof persistAchievements==='function')await persistAchievements().catch(()=>notify('حُفظت النتيجة، وتعذر حفظ تاريخ الإنجاز الآن.'));playSound(g.game===0&&!g.won?'defeat':S.profile.level>(oldProfile.level||1)?'level':correct?'win':'defeat');}render();}
- async function action(a,v){if(a==='entry'){if(g&&!g.done){go('educational');return;}unit=unitFor(v)?v:unitOfLesson(v)?.id||'all';lesson=byLesson(v)?v:'all';g=null;go('educational');return;}if(a==='online'){if(firstScope(unit)){notify('مواجهات السنة الأولى على الخادم غير مفعّلة بعد.');return;}await Online.createActivity({p_game:Number(v),p_unit:unit,p_lesson:lesson,p_seconds:duration()||180});return;}if(a==='start'){if(startPending)return;startPending=true;try{const t=Number(document.getElementById('edu-timer').value);await start(Number(v),Number(v)===4?([5,10].includes(t)?t:0):Number(v)===10?([90,120].includes(t)?t:60):0);}finally{startPending=false;}return;}if(!g||token!==storageScope())return;if(a==='catalog'&&g.online){if(!g.done){notify('أنهِ لعبك أو انسحب من الغرفة أولًا.');return;}g=null;go('educational');return;}if(a==='catalog'||a==='replay'){const game=g.game,t=g.timer,seconds=g.roundSeconds||0;g=null;delete S.profile.educationalActive;await db.put('profile',clone(S.profile),scopeOptions(token));if(a==='replay')await start(game,t,seconds);else render();return;}if(a==='finish'){if(!window.confirm(g.game===0?'الخروج قبل الفوز يمنح صفر عملات وصفر مكافأة فوز. هل تنهي الجولة؟':'إنهاء الجولة وحفظ النتيجة الحالية؟'))return;await finish('exit');return;}if(g.done||g.pending||g.finishing)return;const q=current();if(g.feedback&&a!=='next')return;
+ async function record(correct,response=null){if(g.pending)return;if(g.deadline&&Date.now()>=g.deadline){correct=false;response=null;}if(g.feedback||g.done)return;if(g.end&&Date.now()>=g.end){await finish('timeout');return;}const q=current();if(g.items.some(x=>x.id===q.id&&(g.game!==2||x.correct)))return;if(g.online){const game=g,scope=token,payload={answer:response,spun:!!g.open,clues:g.ids.slice(0,Math.min(3,g.ids.length)),sequence:g.recalled||[],pipes:g.rotations||[],word:g.game===7?g.picks.map(id=>g.letters.find(x=>x.id===id).text).join(''):undefined};game.pending=true;try{const room=await Online.submitActivity(game.online,q.id,payload);if(g!==game||token!==scope||!scopeIsCurrent(scope))return;onlineView(room);const receipt=room.me?.receipts?.find(x=>x.id===q.id);if(receipt)game.feedback={correct:receipt.correct};}finally{game.pending=false;if(S.page==='online')render();}return;}if(g.cloud){const round=g,t=token;g.pending=true;try{const receipt=await Auth.millionRpc('million_answer',{p_session:g.cloud.id,p_question:q.id,p_answer:response});if(g!==round||t!==storageScope())return;g.cloud=receipt;setWallet(receipt);if(receipt.status==='timeout'||receipt.status==='exit'){g.pending=false;await finish(receipt.status);return;}correct=receipt.receipts.find(x=>x.id===q.id)?.correct===true;}finally{if(g===round)g.pending=false;}if(g.done)return;}const points=correct?(g.game===0?Math.round(1000000*(g.index+1)/g.ids.length)-g.score:g.game===5?{easy:100,medium:300,hard:500}[q.difficulty]:g.game===7?100+Math.max(0,60-Math.floor((Date.now()-g.startedQuestion)/1000)):100):0;const skillBonus=correct&&!g.online?(g.game===10&&g.placement==='center'?40:g.game===2&&g.keyChoice==='fit'?25:0):0;g.score+=points+skillBonus;if(correct)g.floors++;g.items.push({id:q.id,lesson_id:q.lesson_id,correct,response,points:points+skillBonus,elapsed:(Date.now()-g.startedQuestion)/1000});g.feedback={correct};g.combo=correct?(g.combo||0)+1:0;g.bestCombo=Math.max(g.bestCombo||0,g.combo);playSound(correct?(g.game===2?'unlock':g.game===10?'build':g.combo>=3?'combo':'correct'):'wrong');g.used.push(g.index);if(g.game===0&&!correct){await finish('loss');return;}if(g.cloud?.status==='won'){await finish('complete');return;}persist();render();}
+ async function finish(reason='complete'){if(g?.pausedAt)pauseGame();if(g?.cloud&&!g.done){const round=g,t=token;const receipt=await Auth.millionRpc('million_finish',{p_session:g.cloud.id});if(g!==round||t!==storageScope())return;g.cloud=receipt;setWallet(receipt);}if(g?.online){if(g.pending||g.finishing||g.done)return;g.finishing=true;try{const room=await Online.finishActivity(g.online);onlineView(room);}finally{if(g)g.finishing=false;if(S.page==='online')render();}return;}if(!g||g.done||token!==storageScope()||S.writerSuspended||S.writerBlocked)return;const finishingGame=g,finishingToken=token;const oldProfile=clone(S.profile),oldResults=clone(S.results);g.done=true;g.endReason=reason;g.won=g.game===0?(g.cloud?g.cloud.status==='won':MillionRules.won(g,reason)):null;const correct=g.items.filter(x=>x.correct).length;const result={id:g.id,mode:'training',educationalGame:g.game,lessonId:g.lesson==='all'?null:g.lesson,lessonIds:[...new Set(g.ids.map(id=>S.byId.get(id).lesson_id))],scope:g.unit,difficulty:'mixed',at:new Date().toISOString(),answered:g.items.length,correct,wrong:g.items.length-correct,accuracy:g.items.length?Math.round(100*correct/g.items.length):0,totalScore:g.score,bestStreak:g.bestCombo||0,duration:(Date.now()-g.started)/1000,items:clone(g.items),serverAward:g.cloud?.awardCoins||0,reward:g.game===0?(g.cloud||g.practice||authState().mode==='account'?{xp:0,coins:0}:MillionRules.reward(g,reason)):{xp:correct*10,coins:Math.floor(correct/2)}};if(!S.results.some(r=>r.id===g.id)){S.results.push(result);S.profile.xp=(S.profile.xp||0)+result.reward.xp;S.profile.coins=(S.profile.coins||0)+result.reward.coins;S.profile.level=levelFromXp(S.profile.xp);}S.profile.educationalActive=clone(g);await write.catch(()=>{});if(finishingToken!==storageScope())return;try{await db.batch({results:clone(S.results),profile:clone(S.profile)},[],scopeOptions(token));}catch(error){if(finishingToken===storageScope()){finishingGame.done=false;S.results=oldResults;S.profile=oldProfile;S.profile.educationalActive=clone(finishingGame);}throw error;}if(finishingToken===storageScope()){if(typeof persistAchievements==='function')await persistAchievements().catch(()=>notify('حُفظت النتيجة، وتعذر حفظ تاريخ الإنجاز الآن.'));playSound(g.game===0&&!g.won?'defeat':S.profile.level>(oldProfile.level||1)?'level':correct?'win':'defeat');}render();}
+ async function action(a,v){if(a==='entry'){if(g&&!g.done){go('educational');return;}unit=unitFor(v)?v:unitOfLesson(v)?.id||'all';lesson=byLesson(v)?v:'all';g=null;go('educational');return;}if(a==='online'){if(firstScope(unit)){notify('مواجهات السنة الأولى على الخادم غير مفعّلة بعد.');return;}await Online.createActivity({p_game:Number(v),p_unit:unit,p_lesson:lesson,p_seconds:duration()||180});return;}if(a==='start'){if(startPending)return;startPending=true;try{const t=Number(document.getElementById('edu-timer').value);await start(Number(v),Number(v)===4?([5,10].includes(t)?t:0):Number(v)===10?([90,120].includes(t)?t:60):0);}finally{startPending=false;}return;}if(!g||token!==storageScope())return;if(a==='catalog'&&g.online){if(!g.done){notify('أنهِ لعبك أو انسحب من الغرفة أولًا.');return;}g=null;go('educational');return;}if(a==='catalog'||a==='replay'){const game=g.game,t=g.timer,seconds=g.roundSeconds||0;g=null;delete S.profile.educationalActive;await db.put('profile',clone(S.profile),scopeOptions(token));if(a==='replay')await start(game,t,seconds);else render();return;}if(a==='finish'){if(!window.confirm(g.game===0?'الخروج قبل الفوز يمنح صفر عملات وصفر مكافأة فوز. هل تنهي الجولة؟':'إنهاء الجولة وحفظ النتيجة الحالية؟'))return;await finish('exit');return;}if(a==='pause'){pauseGame();persist();render();return;}
+ if(g.done||g.pending||g.finishing||g.pausedAt)return;const q=current();if(g.feedback&&a!=='next')return;
  if((a==='answer'&&g.game===4)||(a==='board'&&g.game===5&&!g.open))EducationalScenes.select([...document.querySelectorAll('[data-edu]')].find(b=>b.dataset.edu===a&&b.dataset.value===v));
- if(a==='next'){if(!g.feedback)return;if(g.online){g.seenFeedback??=[];if(!g.seenFeedback.includes(current().id))g.seenFeedback.push(current().id);}if(g.game===2&&!g.feedback.correct){g.items.pop();g.used.pop();resetQuestion();}else if(g.game===5){if(g.used.length===g.ids.length){await finish();return;}g.feedback=null;g.open=false;}else if(g.index+1>=g.ids.length){await finish();return;}else{g.index++;resetQuestion();}}
- if(a==='inspect'){g.inspected=!g.inspected;playSound('inspect');}if(a==='hint'&&g.game!==0)g.hint=true;if(['half','audience','friend'].includes(a)){g.aids??={};if(g.aids[a])return;const before=clone(g);g.aids[a]=true;if(a==='half')g.half=true;if(a==='audience')g.audience=MillionRules.audience(q.payload.options,q.answer.option_id);if(a==='friend')g.friend=(Math.random()<.7?q.answer.option_id:q.payload.options[Math.floor(Math.random()*q.payload.options.length)].id);try{await persist();}catch(err){g=before;S.profile.educationalActive=clone(g);throw err;}}
+ if(a==='next'){if(!g.feedback)return;if(g.online){g.seenFeedback??=[];if(!g.seenFeedback.includes(current().id))g.seenFeedback.push(current().id);}if(g.game===2&&!g.feedback.correct){g.items.pop();g.used.pop();resetQuestion();}else if(g.game===3&&!g.online){
+  const unseen=g.ids.map((_,i)=>i).filter(i=>!g.used.includes(i));
+  if(!unseen.length){await finish();return;}
+  g.index=shuffle(unseen)[0];resetQuestion();
+ }else if(g.game===5){if(g.used.length===g.ids.length){await finish();return;}g.feedback=null;g.open=false;}else if(g.index+1>=g.ids.length){await finish();return;}else{g.index++;resetQuestion();}}
+ if(a==='choose-key'&&g.game===2&&!g.online&&g.inspected&&g.keyChoice!=='fit'){
+  g.keyChoice=v===keyMark()?'fit':'miss';playSound(g.keyChoice==='fit'?'unlock':'wrong');
+ }
+ if(a==='place'&&g.game===10&&!g.online&&!g.feedback)placeFloor();
+ if(a==='peek'&&g.game===12){g.peeked=g.peeked===v?null:v;playSound('inspect');}
+ if(a==='inspect'){g.inspected=!g.inspected;playSound('inspect');}if(a==='hint'&&g.game!==0)g.hint=true;if(['half','audience','friend'].includes(a)){g.aids??={};if(g.aids[a])return;const before=clone(g);g.aids[a]=true;if(a==='half'){g.half=true;g.halfDistractor=shuffle(q.payload.options.filter(o=>o.id!==q.answer.option_id))[0].id;}const options=remainingOptions(q);if(a==='audience')g.audience=MillionRules.audience(options,q.answer.option_id);if(a==='friend')g.friend=Math.random()<.7?q.answer.option_id:shuffle(options)[0].id;playSound('studioAid');try{await persist();}catch(err){g=before;S.profile.educationalActive=clone(g);throw err;}}
  if(a==='answer'){if(g.game===0&&!g.online){g.pending=true;playSound('suspense');render();const round=g,roundToken=token;await new Promise(resolve=>setTimeout(resolve,350));if(g!==round||roundToken!==storageScope())return;g.pending=false;}const r=q.type==='true_false'?v==='true':v;if(g.game===11&&checkAnswer(q,r)){g.unlocked=true;g.pendingResponse=r;playSound('unlock');}else await record(checkAnswer(q,r),r);}
- if(a==='left')g.left=v;if(a==='right'&&g.left){g.response??={};g.response[g.left]=v;g.left=null;playSound('connect');}if(a==='order'){g.response??=[];if(!g.response.includes(v))g.response.push(v);}if(a==='remove')g.response=(g.response||[]).filter(x=>x!==v);if(a==='submit')await record(checkAnswer(q,g.response),g.response);
+ if(a==='left')g.left=v;if(a==='right'&&g.left){g.response??={};for(const [id,target] of Object.entries(g.response))if(target===v)delete g.response[id];g.response[g.left]=v;g.left=null;g.peeked=null;playSound('connect');}if(a==='order'){g.response??=[];if(!g.response.includes(v))g.response.push(v);}if(a==='remove')g.response=(g.response||[]).filter(x=>x!==v);if(a==='submit')await record(checkAnswer(q,g.response),g.response);
  if(a==='letter'&&!g.picks.includes(v))g.picks.push(v);if(a==='unletter')g.picks=g.picks.filter(id=>id!==v);if(a==='undo')g.picks.pop();if(a==='clear')g.picks=[];if(a==='spell')await record(g.picks.map(id=>g.letters.find(x=>x.id===id).text).join('')===C.normalize(g.terms[g.index]));
- if(a==='spin'&&!g.spinning){g.spinning=true;playSound('spin');g.angle=(g.angle||0)+1080-((g.angle||0)%360)-g.index*360/g.ids.length;const id=g.id;persist();render();setTimeout(()=>{if(g?.id!==id||token!==storageScope())return;g.spinning=false;g.open=true;playSound('stop');persist();if(S.page==='educational'||S.page==='online')render();},1200);return;}
+ if(a==='spin'&&!g.spinning&&!g.open){g.angleFrom=g.angle||0;g.spinning=true;playSound('spin');g.angle=(g.angle||0)+1080-((g.angle||0)%360)-g.index*360/g.ids.length;const id=g.id;persist();render();setTimeout(()=>{if(g?.id!==id||token!==storageScope())return;g.spinning=false;g.open=true;playSound('stop');persist();if(S.page==='educational'||S.page==='online')render();},1200);return;}
  if(a==='board'&&!g.open&&!g.used.includes(Number(v))){g.index=Number(v);resetQuestion();g.open=true;}
- if(a==='clue'){playSound('inspect');const i=Number(v);if(!g.clues.includes(i))g.clues.push(i);g.notice=source(S.byId.get(g.ids[i]));}if(a==='open')g.open=true;
+ if(a==='clue'){playSound('inspect');const i=Number(v);if(!g.clues.includes(i))g.clues.push(i);g.notice=source(S.byId.get(g.ids[shelfIndices()[i]]));}if(a==='open')g.open=true;
  if(a==='rotate'){g.rotations[Number(v)]=(g.rotations[Number(v)]+1)%4;playSound('connect');}if(a==='connect'){if(g.rotations.every(r=>r%2===0))await record(true,g.pendingResponse);else notify('المسار غير متصل؛ راجع منافذ القطع.');}
  if(a==='recall'){g.recalled.push(v);if(v!==g.sequence[g.recalled.length-1]){g.recalled=[];g.previewUntil=Date.now()+2500;notify('راجع التسلسل ثم حاول مجددًا.');}}
- if(a==='cell'){if(!g.anchor)g.anchor=v;else{const [r,c]=g.anchor.split(',').map(Number),[rr,cc]=v.split(',').map(Number);g.anchor=null;if(r===rr&&!g.found.includes(r)&&Math.min(c,cc)===0&&Math.max(c,cc)===g.words[r].length-1){if(g.online){g.pending=true;try{const room=await Online.submitActivity(g.online,g.ids[r],{word:g.words[r],start:[r,0],end:[r,g.words[r].length-1]});onlineView(room);}finally{g.pending=false;}g.notice=source(S.byId.get(g.ids[r]));}else{g.found.push(r);g.notice=source(S.byId.get(g.ids[r]));g.items.push({id:g.ids[r],lesson_id:S.byId.get(g.ids[r]).lesson_id,correct:true,response:null,points:100,elapsed:0});g.score+=100;}if(g.found.length===g.words.length){await finish();return;}}else g.notice='لم تتطابق الحدود مع كلمة مطلوبة؛ حاول مجددًا.';}}
+ if(a==='cell'){if(!g.anchor)g.anchor=v;else{const [r,c]=g.anchor.split(',').map(Number),[rr,cc]=v.split(',').map(Number);g.anchor=null;if(r===rr&&!g.found.includes(r)&&Math.min(c,cc)===(g.offsets?.[r]||0)&&Math.max(c,cc)===(g.offsets?.[r]||0)+g.words[r].length-1){if(g.online){g.pending=true;try{const room=await Online.submitActivity(g.online,g.ids[r],{word:g.words[r],start:[r,0],end:[r,g.words[r].length-1]});onlineView(room);}finally{g.pending=false;}g.notice=source(S.byId.get(g.ids[r]));}else{g.found.push(r);g.notice=source(S.byId.get(g.ids[r]));g.items.push({id:g.ids[r],lesson_id:S.byId.get(g.ids[r]).lesson_id,correct:true,response:null,points:100,elapsed:0});g.score+=100;g.combo=(g.combo||0)+1;g.bestCombo=Math.max(g.bestCombo||0,g.combo);playSound('connect');}if(g.found.length===g.words.length){await finish();return;}}else {g.combo=0;g.notice='لم تتطابق الحدود مع كلمة مطلوبة؛ حاول مجددًا.';playSound('wrong');}}}
  persist();render();}
  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-edu]');if(b&&!b.disabled){const a=b.dataset.edu,v=b.dataset.value;void action(a,v).then(()=>{if(document.activeElement===document.body){const target=a==='left'?'right':a==='right'?'left':a;const buttons=[...document.querySelectorAll('[data-edu]')];(buttons.find(x=>x.dataset.edu===target&&x.dataset.value===v&&!x.disabled)||buttons.find(x=>x.dataset.edu===target&&!x.disabled)||document.querySelector('.edu-play button:not(:disabled)'))?.focus({preventScroll:true});}}).catch(error=>{console.error(error);if(S.page==='educational'||S.page==='online')render();notify(error.message||'تعذر حفظ العملية. راجع حالة الحفظ وحاول مجددًا.');});}});
+ document.addEventListener('keydown',ev=>{
+  if(!g||g.game!==7||g.feedback||g.done||g.pausedAt||S.page!=='educational'||ev.isComposing||ev.repeat||ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.closest?.('input,select,textarea,dialog'))return;
+  if(ev.key==='Backspace'){ev.preventDefault();document.querySelector('[data-edu=undo]')?.click();return;}
+  const normalized=C.normalize(ev.key);if(!/^[ء-ي]$/.test(normalized))return;
+  const button=[...document.querySelectorAll('[data-edu=letter]')].find(b=>b.textContent===normalized);
+  if(button){ev.preventDefault();button.click();}
+ });
  document.addEventListener('input',ev=>{if(ev.target.id==='edu-custom-duration')customSeconds=ev.target.value;});
  document.addEventListener('change',ev=>{if(ev.target.id==='edu-duration'){durationChoice=ev.target.value;document.getElementById('edu-custom-label').hidden=ev.target.value!=='custom';}if(ev.target.id==='edu-timer')questionTimer=ev.target.value;if(ev.target.id==='edu-unit'){unit=ev.target.value;lesson='all';render();}if(ev.target.id==='edu-lesson'){lesson=ev.target.value;render();}});
- setInterval(()=>{if(!g||g.done||token!==storageScope())return;if(g.end&&Date.now()>=g.end){void finish('timeout').catch(error=>notify(error.message));return;}if(g.deadline&&!g.feedback&&Date.now()>=g.deadline){void record(false,null).catch(error=>notify(error.message));return;}if(S.page!=='educational'&&S.page!=='online')return;const clock=document.getElementById('edu-clock');if(clock)clock.textContent=g.end?`وقت الجولة: ${Math.max(0,Math.ceil((g.end-Date.now())/1000))}${g.deadline&&!g.feedback?' • العبارة: '+Math.max(0,Math.ceil((g.deadline-Date.now())/1000)):''}`:g.deadline&&!g.feedback?`الوقت: ${Math.max(0,Math.ceil((g.deadline-Date.now())/1000))}`:'دون مؤقت للجولة';if(g.game===12&&!g.feedback&&g.previewUntil&&Date.now()>=g.previewUntil){g.previewUntil=0;persist();render();}},250);
+ setInterval(()=>{if(!g||g.done||g.pausedAt||token!==storageScope())return;if(g.end&&Date.now()>=g.end){void finish('timeout').catch(error=>notify(error.message));return;}if(g.deadline&&!g.feedback&&Date.now()>=g.deadline){void record(false,null).catch(error=>notify(error.message));return;}if(S.page!=='educational'&&S.page!=='online')return;const clock=document.getElementById('edu-clock');if(clock)clock.textContent=g.end?`وقت الجولة: ${Math.max(0,Math.ceil((g.end-Date.now())/1000))}${g.deadline&&!g.feedback?' • العبارة: '+Math.max(0,Math.ceil((g.deadline-Date.now())/1000)):''}`:g.deadline&&!g.feedback?`الوقت: ${Math.max(0,Math.ceil((g.deadline-Date.now())/1000))}`:'دون مؤقت للجولة';if(g.game===12&&!g.feedback&&g.previewUntil&&Date.now()>=g.previewUntil){g.previewUntil=0;persist();render();}},250);
  function onlineView(room){
   const a=room.activity;if(!a||!Array.isArray(a.ids)||!a.ids.every(id=>S.byId.has(id)))return '<p role="alert">محتوى الغرفة غير متوافق مع هذه النسخة؛ حدّث الصفحة.</p>';
   const receipts=room.me?.receipts||[],usable=receipts.filter(x=>a.game!==2||x.correct);
@@ -5351,7 +5741,7 @@ async function finishSession(){
   const existing=S.results.find(r=>r.id===s.id);
   if(existing){S.finished=existing;S.session=null;await db.remove('active');go('result');return;}
   const t=sessionStats(s);if(s.mode==='exam')t.duration=Math.min(2700,Math.max(0,(Date.now()-s.startedAt)/1000));
-  const items=s.questions.map((q,i)=>({id:q.id,lesson_id:q.lesson_id,difficulty:q.difficulty,correct:!!s.answers[i]?.correct,response:s.answers[i]?.response??null,points:s.answers[i]?.points||0,elapsed:s.answers[i]?.elapsed||0,timedOut:!!s.answers[i]?.timedOut,player:s.mode==='duel'?i%2:null}));
+  const items=s.questions.map((q,i)=>({id:q.id,lesson_id:q.lesson_id,difficulty:q.difficulty,correct:!!s.answers[i]?.correct,response:s.answers[i]?.response??null,points:s.answers[i]?.points||0,elapsed:s.answers[i]?.elapsed||0,timedOut:!!s.answers[i]?.timedOut,...(s.reviewFlags?.includes(q.id)?{flagged:true}:{}),player:s.mode==='duel'?i%2:null}));
   const duelStats=[0,1].map(p=>sessionStats({questions:s.questions.filter((_,i)=>i%2===p),answers:s.answers.filter((_,i)=>i%2===p)})),duelScores=duelStats.map(p=>p.totalScore),winner=duelScores[0]===duelScores[1]?null:duelScores[0]>duelScores[1]?0:1;
   const periodKey=s.mode==='daily'?s.day:s.mode==='weekly'?s.week:null,previouslyRewarded=periodKey&&S.results.some(r=>r.mode===s.mode&&r.periodKey===periodKey);
   // Shared-device duel scores belong to named competitors, not the signed-in student's XP.
@@ -5479,6 +5869,24 @@ async function onAction(btn){const action=btn.dataset.action;if(action==='writer
  case 'select-level':S.level=btn.dataset.level;document.querySelectorAll('.segmented [data-action="select-level"]').forEach(el=>{el.classList.toggle('selected',el.dataset.level===S.level);el.setAttribute('aria-pressed',String(el.dataset.level===S.level));});break;
  case 'level':S.level=btn.dataset.level;document.querySelectorAll('[data-action="level"]').forEach(el=>el.classList.toggle('on',el.dataset.level===S.level));break;
  case 'start':S.level=btn.dataset.level||S.level;await createSession(btn.dataset.mode||'training',btn.dataset.lesson||S.lessonId,S.level,S.scope);break;
+ case 'review-flag':{
+  const s=S.session;
+  if(S.busy||s?.phase!=='question'||!['exam','training','mistakes'].includes(s.mode))break;
+  const id=s.questions[s.current].id,flags=new Set(s.reviewFlags);
+  if(flags.has(id))flags.delete(id);else flags.add(id);
+  s.reviewFlags=[...flags];await saveSession();render();
+  document.querySelector('[data-action="review-flag"]')?.focus({preventScroll:true});
+  break;
+ }
+ case 'next-lesson-route':{
+  const s=S.session;
+  if(S.busy||s?.phase!=='question'||!['random','boss'].includes(s.mode))break;
+  const next=s.current+1,index=s.questions.findIndex((q,i)=>i>=next&&q.lesson_id===btn.dataset.lesson);
+  if(index<next)break;
+  [s.questions[next],s.questions[index]]=[s.questions[index],s.questions[next]];
+  await saveSession();render();document.querySelector('[data-action="next-lesson-route"][aria-pressed="true"]')?.focus({preventScroll:true});
+  break;
+ }
  case 'choose':await autoAnswer(btn.dataset.bool!==undefined?btn.dataset.bool==='true':btn.dataset.option);break;
  case 'toggle-option':{let arr=Array.isArray(responseFor(S.session))?[...responseFor(S.session)]:[];if(arr.includes(btn.dataset.option))arr=arr.filter(x=>x!==btn.dataset.option);else arr.push(btn.dataset.option);S.selected=arr;captureDraft().catch(console.warn);render();break;}
  case 'order-add':{const arr=[...(Array.isArray(responseFor(S.session))?responseFor(S.session):[]),btn.dataset.option];if(isAnswered(S.session.questions[S.session.current],arr))await autoAnswer(arr);else {S.selected=arr;captureDraft().catch(console.warn);render();}break;}
@@ -5528,6 +5936,7 @@ async function clockTick(){
  if(s.mode!=='exam'&&(S.page!=='game'||s.pausedAt||s.phase!=='question'))return;
  const remaining=timeRemaining(s);
  if(S.page==='game'&&remaining>0&&remaining<=3&&s.phase==='question'){const key=s.id+':'+s.current+':'+Math.ceil(remaining);if(key!==lastCountdownKey){lastCountdownKey=key;playSound('tick');}}
+ const meter=document.getElementById('speed-meter');if(meter)meter.value=remaining;
  const timer=document.getElementById('timer-text');
  if(timer){timer.textContent=remaining===Infinity?'∞':fmt(remaining);timer.closest('.timer-box')?.classList.toggle('urgent',remaining<=5);}
  if(remaining<=0&&!S.busy){tickBusy=true;try{if(s.mode==='exam')await submitExam(true);else await autoAnswer(null,true);}finally{tickBusy=false;}}
