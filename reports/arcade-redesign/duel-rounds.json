@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "name": "Game 1: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 17029
+    },
+    {
+      "name": "Game 2: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 19547
+    },
+    {
+      "name": "Game 3: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 14063
+    },
+    {
+      "name": "Game 4: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 26612
+    },
+    {
+      "name": "Game 5: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 10773
+    },
+    {
+      "name": "Game 6: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 17496
+    },
+    {
+      "name": "Game 7: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 21765
+    },
+    {
+      "name": "Game 8: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 17760
+    },
+    {
+      "name": "Game 9: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 17844
+    },
+    {
+      "name": "Game 10: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 12797
+    },
+    {
+      "name": "Game 11: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 11423
+    },
+    {
+      "name": "Game 12: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 12271
+    },
+    {
+      "name": "Game 13: two clients complete the actual activity with server-scored results",
+      "status": "passed",
+      "milliseconds": 36611
+    }
+  ],
+  "browserErrors": [],
+  "externalRequests": [],
+  "sqlBackend": true,
+  "authTransport": "simulated",
+  "liveSupabase": false,
+  "testedBuildSha256": "a7455b3f7ac93a2430a235dee33d2b9337882c6d8586377500431169ab3e9d8d"
+}
