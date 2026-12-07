@@ -76,7 +76,7 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
   const rows=room.players.map(p=>({...p,correct:Object.values(p.answers).filter(a=>a.correct).length})).map(p=>({...p,total:p.left?0:p.skill+room.knowledgePoints*p.correct})).sort((a,b)=>b.total-a.total);
   const winners=rows.filter(p=>!p.left&&p.total===Math.max(...rows.filter(x=>!x.left).map(x=>x.total)));
   const myAnswers=room.players[room.slot].answers;
-  body.innerHTML=`<h3>${esc(labels[room.status]||room.status)}</h3>${room.status==='finished'?`<p>${room.mode==='coop'?'نتيجة الفريق '+rows.reduce((n,p)=>n+p.total,0):winners.length>1?'تعادل':winners[0]?'الفائز '+esc(winners[0].name):'غادر اللاعبون'}</p><ol>${rows.map(p=>`<li>${esc(p.name)} · ${p.total} نقطة · ${p.correct} إجابات صحيحة</li>`).join('')}</ol>${room.review.map((q,i)=>`<details><summary>${myAnswers[i]?.correct?'✓':'✗'} ${esc(q.prompt)}</summary><p>${esc(q.options[q.correct])} · ${esc(q.explanation)} · ص ${esc(q.pages.join('، '))}</p></details>`).join('')}`:''}<div class="net-row">${button('again','مباراة جديدة')}</div>`;
+  body.innerHTML=`<h3>${esc(labels[room.status]||room.status)}</h3>${room.status==='finished'?`<p>${room.mode==='coop'?'نتيجة الفريق '+rows.reduce((n,p)=>n+p.total,0):winners.length>1?'تعادل':winners[0]?'الفائز '+esc(winners[0].name):'غادر اللاعبون'}</p><ol>${rows.map(p=>`<li>${esc(p.name)} · ${p.total} نقطة · ${p.correct} إجابات صحيحة</li>`).join('')}</ol>${room.review.map((q,i)=>`<details><summary>${myAnswers[i]?.correct?'✓':'✗'} ${esc(q.prompt)}</summary><p>${esc(q.options[q.correct])} · ${esc(q.explanation)} · ص ${esc(q.pages.join('، '))}</p></details>`).join('')}`:''}<div class="net-row">${room.status==='finished'?button('rematch','إعادة المواجهة مع اللاعبين أنفسهم'):''}${button('again','مباراة جديدة')}</div>`;
  }
  function sendInput(action,value){
   const tick=nowTick();
@@ -145,7 +145,7 @@ export async function openLobby({container,rpc,verify,userId,settings,onExit}){
    if(a==='history'||a==='ranking'){
     const rows=await call(a,{period:body.querySelector('[data-period]').value});
     body.querySelector('[data-list]').innerHTML='<ol>'+rows.map(row=>a==='history'?`<li>${esc(games[row.game]?.title)} · ${esc(labels[row.status])} · ${row.skill}</li>`:`<li>${esc(row.name)} · ${row.points}</li>`).join('')+'</ol>'+(rows.length?'':'لا توجد نتائج بعد.');
-   }else if(a==='create'||a==='random'){
+   }else if(a==='rematch'){const sent=Date.now(),state=await rpc('arcade_rematch',{p_previous:room.id});if(!disposed){ingest(state,sent);render();}}else if(a==='create'||a==='random'){
     const mode=body.querySelector('[data-mode]').value;
     await update(a,{...settings,mode,capacity:mode==='coop'?2:Number(body.querySelector('[data-cap]').value)});
    }else if(a==='join')await update(a,{code:body.querySelector('[data-code]').value});

@@ -9,6 +9,13 @@ export async function mount(panel,host){
  const bank=host.bank||await fetch(new URL('bank.json',import.meta.url)).then(r=>{if(!r.ok)throw Error();return r.json();});
  const id=host.id,game=games[id];
  let semester=1,unit='*',level='easy',duration=90,scope='term',selected=new Set(),mode='solo';
+ if(host.initial?.mode==='online'){
+  const initial=host.initial;
+  mode='online';semester=initial.unit.startsWith('s1')?1:2;
+  if(initial.unit!=='all'&&initial.unit!=='s1_all'){unit=initial.unit;scope='unit';}
+  if(initial.lesson&&initial.lesson!=='all'){scope='lessons';unit=bank.lessons.find(l=>l.id===initial.lesson)?.unit||unit;selected.add(initial.lesson);}
+  level=initial.level;
+ }
  const filtered=()=>bank.lessons.filter(l=>Number(l.semester)===semester&&(scope==='term'||l.unit===unit));
  const lessonIds=()=>filtered().filter(l=>scope!=='lessons'||selected.has(l.id)).map(l=>l.id);
  const count=()=>mode==='online'?Math.max(1,Math.floor(duration/30)):Math.ceil(duration/45)+1;
@@ -34,7 +41,7 @@ export async function mount(panel,host){
   for(const [k,v] of Object.entries({semester,unit,level,duration,mode,scope}))if(f.elements[k])f.elements[k].value=v;
   const n=available(),need=count();
   f.querySelector('.inventory').textContent=`المتاح ${n} سؤالًا، ${mode==="solo"?"":"وتحتاج الجولة إلى "+need}. `+(mode==='solo'?'تبدأ اللعبة مباشرة، وتظهر مكافآت الأسئلة المتاحة أثناء اللعب.' : n<need?'اختر نطاقًا أوسع أو مستوى آخر.':mode==='online'&&!host.userId?'سجّل الدخول إلى حساب المنصة للعب مع الآخرين.':'');
-  const submit=f.querySelector('[type=submit]');submit.textContent=mode==='solo'?'ابدأ الجولة':'فتح ردهة المواجهات';submit.disabled=mode==='online'?!host.userId:lessonIds().length===0;
+  const submit=f.querySelector('[type=submit]');submit.textContent=mode==='solo'?'ابدأ الجولة':'فتح ردهة المواجهات';submit.disabled=!lessonIds().length||(mode==='solo'?n===0:!host.userId);
  }
  panel.addEventListener('change',e=>{
   if(screen!=='setup')return;
@@ -52,7 +59,7 @@ export async function mount(panel,host){
   }
  },listen);
  panel.addEventListener('submit',async e=>{
-  if(screen!=='setup')return;e.preventDefault();if(busy||mode==='solo'&&!lessonIds().length)return;busy=true;
+  if(screen!=='setup')return;e.preventDefault();if(busy||!lessonIds().length||mode==='solo'&&available()===0)return;busy=true;
   const settings={game:id,level,duration,lessons:lessonIds()};
   try{
    if(mode==='online'){
