@@ -33,8 +33,8 @@ export async function mount(panel,host){
   const f=panel.querySelector('form');
   for(const [k,v] of Object.entries({semester,unit,level,duration,mode,scope}))if(f.elements[k])f.elements[k].value=v;
   const n=available(),need=count();
-  f.querySelector('.inventory').textContent=`المتاح ${n} سؤالًا، وتحتاج الجولة إلى ${need}. `+(n<need?'اختر نطاقًا أوسع أو مستوى آخر.':mode==='online'&&!host.userId?'سجّل الدخول إلى حساب المنصة للعب مع الآخرين.':'');
-  const submit=f.querySelector('[type=submit]');submit.textContent=mode==='solo'?'ابدأ الجولة':'فتح ردهة المواجهات';submit.disabled=mode==='online'?!host.userId:n<need;
+  f.querySelector('.inventory').textContent=`المتاح ${n} سؤالًا، ${mode==="solo"?"":"وتحتاج الجولة إلى "+need}. `+(mode==='solo'?'تبدأ اللعبة مباشرة، وتظهر مكافآت الأسئلة المتاحة أثناء اللعب.' : n<need?'اختر نطاقًا أوسع أو مستوى آخر.':mode==='online'&&!host.userId?'سجّل الدخول إلى حساب المنصة للعب مع الآخرين.':'');
+  const submit=f.querySelector('[type=submit]');submit.textContent=mode==='solo'?'ابدأ الجولة':'فتح ردهة المواجهات';submit.disabled=mode==='online'?!host.userId:lessonIds().length===0;
  }
  panel.addEventListener('change',e=>{
   if(screen!=='setup')return;
@@ -52,7 +52,7 @@ export async function mount(panel,host){
   }
  },listen);
  panel.addEventListener('submit',async e=>{
-  if(screen!=='setup')return;e.preventDefault();if(busy||mode==='solo'&&available()<count())return;busy=true;
+  if(screen!=='setup')return;e.preventDefault();if(busy||mode==='solo'&&!lessonIds().length)return;busy=true;
   const settings={game:id,level,duration,lessons:lessonIds()};
   try{
    if(mode==='online'){
@@ -62,7 +62,7 @@ export async function mount(panel,host){
     if(destroyed)dispose?.();else cleanRoom=dispose;return;
    }
    const module=await (host.loadGame?host.loadGame(id):({blocks:()=>import('./blocks.mjs'),space:()=>import('./space.mjs'),tiles:()=>import('./tiles.mjs'),bubbles:()=>import('./bubbles.mjs')})[id]());if(destroyed)return;
-   const seed=crypto.getRandomValues(new Uint32Array(1))[0],questions=deck(bank.questions,settings.lessons,level,count(),random(seed^0x68bc21eb));
+   const seed=crypto.getRandomValues(new Uint32Array(1))[0],questions=deck(bank.questions,settings.lessons,level,Math.min(available(),count()),random(seed^0x68bc21eb));
    screen='playing';cleanRound=runSolo(panel,{...host,settings,module,questions,rng:random(seed),onReplay:reset,onFriend:()=>{mode='online';reset();},lessons:bank.lessons});
   }catch(error){if(!destroyed){reset();panel.querySelector('.inventory').textContent='تعذر بدء الجولة. '+(mode==='online'?'تحقق من اتصال الحساب وتفعيل خدمة الغرف.':error.message);}}
   finally{busy=false;}
