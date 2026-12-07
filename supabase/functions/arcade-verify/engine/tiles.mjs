@@ -20,6 +20,7 @@ export function createGame({ rng = Math.random, level = 'medium', sound = () => 
   const counts = { perfect: 0, good: 0, miss: 0 };
   let notes = [], time = 0, segment = 0, points = 0, lives = rules.lives;
   let combo = 0, bestCombo = 0, shield = false, checkpoint = 0, waiting = false;
+  let doubleHits=0;
   let strayBeat = -1, perfectRun = 0;
   let feedback = '', feedbackTime = 0, rewarded = 0;
 
@@ -51,7 +52,7 @@ export function createGame({ rng = Math.random, level = 'medium', sound = () => 
 
   function mistake(message) {
     counts.miss++;perfectRun=0;
-    combo = 0;
+    if(!soloTools||!shield)combo = 0;
     feedback = shield ? 'حماية' : message;
     feedbackTime = .5;
     if (shield) shield = false;
@@ -66,7 +67,8 @@ export function createGame({ rng = Math.random, level = 'medium', sound = () => 
     feedbackTime = .5;
     combo++;
     bestCombo = Math.max(bestCombo, combo);
-    points += (grade === 'perfect' ? 100 : 65) * (1 + Math.min(3, Math.floor((combo - 1) / 8))) + (note.hold ? 35 : 0);
+    points += ((grade === 'perfect' ? 100 : 65) * (1 + Math.min(3, Math.floor((combo - 1) / 8))) + (note.hold ? 35 : 0))*(doubleHits?2:1);
+    if(doubleHits)doubleHits--;
     feedback = grade === 'perfect' ? 'ممتاز' : 'جيّد';
     if(soloTools){
       perfectRun=grade==='perfect'?perfectRun+1:0;
@@ -130,6 +132,7 @@ export function createGame({ rng = Math.random, level = 'medium', sound = () => 
   function reward(questionNumber = checkpoint) {
     if (!lives || questionNumber <= 0 || rewarded >= questionNumber) return;
     rewarded = questionNumber;
+    if(soloTools){doubleHits=3;shield=true;}
     if (lives < rules.lives) lives++;
     else shield = true;
     sound('reward');

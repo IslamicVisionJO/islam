@@ -14,6 +14,8 @@ const backend=await createDuelServer({educationalFiles:[
  'migrations/009_exclude_unverified_million_seed.sql','migrations/010_standalone_game_questions.sql',
  'migrations/017_educational_live_scores.sql'
 ]}),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+const matchmaking=process.argv.includes('--random'),yearScope=process.argv.includes('--first')?'s1_all':'all';
+if(matchmaking){await backend.db.exec('create role service_role');for(const file of ['011_wall_challenge','012_wall_matches','014_arcade_rooms','018_game_matchmaking','020_first_activity_content','021_first_activity_rooms'])await backend.db.exec(await readFile(new URL('supabase/migrations/'+file+'.sql',root),'utf8'));}
 const contexts=[],results=[],browserErrors=[],externalRequests=[];
 let host,guest,admin,roomID,invite,progressBefore;
 async function newClient(viewport){
@@ -56,9 +58,10 @@ try{
  host=await newClient({width:390,height:844});guest=await newClient({width:1280,height:900});await login(host,'host@example.test');await login(guest,'guest@example.test');
  for(let game=0;game<13;game++)await step(`Game ${game+1}: two clients complete the actual activity with server-scored results`,async()=>{
   await host.evaluate(()=>go('educational'));assert.equal(await host.locator('.edu-catalog .game-cover img').count(),18);assert.equal(await host.locator('.edu-number').count(),0);
-  await host.selectOption('#edu-unit','all');await host.selectOption('#edu-lesson','all');await host.selectOption('#edu-duration','custom');await host.locator('#edu-custom-duration').fill('137');await click(host,'online',game);await host.waitForSelector('[data-testid="online-room-code"]');invite=(await host.locator('[data-testid="online-room-code"]').textContent()).trim();
+  await host.selectOption('#edu-unit',yearScope);await host.selectOption('#edu-lesson','all');await host.selectOption('#edu-duration','custom');await host.locator('#edu-custom-duration').fill('137');await click(host,matchmaking?'random':'online',game);await host.waitForSelector('[data-testid="online-room-code"]');invite=(await host.locator('[data-testid="online-room-code"]').textContent()).trim();
   const recent=await backend.call({name:'duel_recent',user:user(ids.host)});roomID=recent.data.find(r=>r.status==='waiting').id;
-  await guest.evaluate(()=>go('online'));await guest.waitForTimeout(300);if(await guest.locator('[data-action="online-new"]').count())await guest.locator('[data-action="online-new"]').click();await guest.waitForSelector('#online-code');await guest.locator('#online-code').fill(invite);await guest.locator('#online-join-form button[type=submit]').click();await guest.waitForSelector('[data-testid=duel-countdown]');assert.equal(await guest.locator('.edu-play').count(),0);await guest.waitForSelector('.edu-play');await host.waitForSelector('.edu-play');
+  if(matchmaking){await guest.evaluate(()=>go('educational'));await guest.selectOption('#edu-unit',yearScope);await guest.selectOption('#edu-duration','custom');await guest.locator('#edu-custom-duration').fill('137');await click(guest,'random',game);}
+  else{await guest.evaluate(()=>go('online'));await guest.waitForTimeout(300);if(await guest.locator('[data-action="online-new"]').count())await guest.locator('[data-action="online-new"]').click();await guest.waitForSelector('#online-code');await guest.locator('#online-code').fill(invite);await guest.locator('#online-join-form button[type=submit]').click();}await guest.waitForSelector('[data-testid=duel-countdown]');assert.equal(await guest.locator('.edu-play').count(),0);await guest.waitForSelector('.edu-play');await host.waitForSelector('.edu-play');
   const initial=await snapshot(ids.host);assert.equal(initial.activity.seconds,137);assert.equal(Date.parse(initial.deadline)-Date.parse(initial.started_at),137000);
   assert.equal(await host.locator('.online-player b').count(),2,'both active score totals are visible');
   assert.ok(initial.players.every(p=>p.score===0),'new room score totals');
@@ -75,7 +78,7 @@ try{
      for(let i=0;i<await tiles.count();i+=2){for(const j of [i,i+1]){await tiles.nth(j).click();if(!await tiles.count())break;seen.set(await tiles.nth(j).textContent(),j);}await page.waitForTimeout(900);}
      for(const pair of q.answer.pairs){const left=seen.get(q.payload.left.find(x=>x.id===pair.left_id).text),right=seen.get(q.payload.right.find(x=>x.id===pair.right_id).text);if(!await tiles.count())break;if(await tiles.nth(left).isEnabled()){await tiles.nth(left).click();await tiles.nth(right).click();}}}
     else{if(game===2){await click(page,'inspect');await click(page,'choose-key',await page.locator('.edu-keyrack strong').textContent());await click(page,'door');}
-    if(game===10){await page.waitForFunction(()=>{const rail=document.querySelector('.edu-crane'),a=rail.querySelector('i').getBoundingClientRect(),b=rail.querySelector('b').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2)<5;});await page.locator('[data-edu=place]').dispatchEvent('click');}
+    if(game===10){await page.waitForFunction(()=>{const rail=document.querySelector('.edu-crane'),stone=rail?.querySelector('i'),base=rail?.querySelector('b');if(!stone||!base)return false;const a=stone.getBoundingClientRect(),b=base.getBoundingClientRect();if(Math.abs(a.x+a.width/2-b.x-b.width/2)>=4)return false;document.querySelector('[data-edu=place]').click();return true;});}
     if(game===11){for(const tile of await page.locator('[data-edu=rotate]').all()){if((await tile.getAttribute('aria-label')).includes('رأسية'))await tile.click();}await click(page,'connect');}await solve(page,q);}
     await page.waitForFunction(()=>!document.querySelector('.edu-online-shell[disabled]'));
     const state=await snapshot(id),receipt=state.me.receipts.find(x=>x.id===q.id);assert.ok(receipt,`receipt ${game}/${pos}`);assert.equal(receipt.correct,true,`correct ${game}/${pos}`);

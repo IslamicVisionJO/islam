@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 
 // Play every animation frame on a virtual clock, through the shipped guest UI.
 const base=process.env.ARCADE_TEST_URL||'http://127.0.0.1:4173/islam/';
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:process.env.ARCADE_TEST_URL?process.env.CHROMIUM_PATH:'/usr/bin/chromium',args:['--no-sandbox']});
 async function round(kind){
  const page=await browser.newPage({viewport:{width:800,height:900}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -15,9 +15,10 @@ async function round(kind){
   const d=page.locator('.arcade-dialog'),question=d.locator('[data-question]'),result=d.locator('[data-result]');
   await page.clock.install({time:new Date('2026-01-01T12:00:00Z')});await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
   await d.locator('[data-ac=start]').click();
-  await d.locator('canvas').press('ArrowRight');await page.keyboard.press(kind===3?'KeyF':'Space');
-  await d.locator('canvas').click({position:{x:100,y:110}});
+  await d.locator('canvas').focus();if(kind!==3)await page.keyboard.press('ArrowRight');
+  if(kind!==3)await d.locator('canvas').click({position:{x:100,y:110}});
   if(process.env.GAME_SCREENSHOTS){await page.clock.runFor(100);const png=await d.locator('canvas').evaluate(canvas=>canvas.toDataURL());await writeFile('reports/gameplay-first/practice-'+kind+'.png',Buffer.from(png.split(',')[1],'base64'));}
+  for(let t=0;t<8&&!await question.isVisible();t++)await page.clock.runFor(600);assert.ok(await question.isVisible(),'Expected checkpoint in practice game '+kind);await question.getByRole('button').first().dispatchEvent('click');assert.ok(await question.isHidden());
   for(let i=0;i<50&&!await result.isVisible();i++){
    if(await question.isVisible()){
     const buttons=question.getByRole('button');

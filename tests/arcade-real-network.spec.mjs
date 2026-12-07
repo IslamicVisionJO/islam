@@ -249,6 +249,9 @@ async function practice(browser, i) {
     await p.locator('[data-arcade="' + i + '"]').first().click();
     await p.locator('.arcade-dialog [data-mode]').waitFor();
   }
+  if(process.argv.includes('--random')){
+   for(const p of [a,b]){await p.locator('.arcade-dialog [data-mode]').selectOption('random');await p.locator('.arcade-dialog [data-ac=start]').click();}
+  }else{
   await a.locator('.arcade-dialog [data-mode]').selectOption('host');
   await a.locator('.arcade-dialog [data-ac=start]').click();
   await a.waitForFunction(
@@ -260,6 +263,7 @@ async function practice(browser, i) {
   await b.locator('.arcade-dialog [data-mode]').selectOption('join');
   await b.locator('.arcade-dialog [data-code]').fill(code);
   await b.locator('.arcade-dialog [data-ac=start]').click();
+  }
   for (const p of [a, b]) await p.locator('.arcade-dialog [data-ac=pause]').waitFor({ timeout: 14000 });
   await a.waitForTimeout(2000);
   await a.waitForFunction(

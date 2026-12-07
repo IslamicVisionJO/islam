@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import { build as bundle } from 'esbuild';
 import { validateFirstBtec } from './first-btec.mjs';
 import { revisionData } from './revision-data.mjs';
+import {writeGameUpdateGuide} from './game-update-guide.mjs';
 import { buildSiteShare } from './site-qr.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,7 +45,7 @@ if(homeHero.src){
  if(!/^assets\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(homeHero.src)||![homeHero.width,homeHero.height].every(n=>Number.isInteger(n)&&n>0))throw Error('Invalid original home banner configuration');
  await access(path.join(root,'public',homeHero.src));
 }
-const sources = await Promise.all(['core', 'storage', 'auth', 'sound', 'wall-core', 'wall-runner', 'wall', 'wall-match', 'wall-admin', 'home-hero', 'qr', 'ui', 'online', 'educational-core', 'arcade', 'arcade-games', 'educational-boards', 'educational-scenes', 'educational', 'study', 'revision', 'ministerial', 'steam-calculators', 'enrichment', 'book-solutions', 'learning', 'knowledge-api', 'knowledge', 'knowledge-admin', 'academic-semester', 'academic-admin', 'controller'].map(name => read(`src/${name}.js`)));
+const sources = await Promise.all(['core', 'storage', 'auth', 'sound', 'wall-core', 'wall-runner', 'wall', 'wall-match', 'wall-admin', 'home-hero', 'qr', 'ui', 'online', 'educational-core', 'year-one-game-content', 'arcade', 'arcade-games', 'educational-boards', 'educational-scenes', 'educational', 'study', 'revision', 'ministerial', 'steam-calculators', 'enrichment', 'book-solutions', 'learning', 'knowledge-api', 'knowledge', 'knowledge-admin', 'academic-semester', 'academic-admin', 'controller'].map(name => read(`src/${name}.js`)));
 // Canonical editorial metadata stays in data/questions.json. Embed only fields used by the offline runtime.
 const runtimeRecord = q => ({
   id:q.id,unit_id:q.unit_id,lesson_id:q.lesson_id,difficulty:q.difficulty,type:q.type,topic:q.topic,
@@ -105,7 +106,7 @@ const currentFiles=new Set(Object.values(lessonFiles).flatMap(Object.values));
 for(const name of await readdir(outputDir)){
   if(/^(?:s1_)?u\d{2}_l\d{2}-(?:(?:rows|levels)-)?[0-9a-f]{12}\.json$/.test(name)&&!currentFiles.has(name))await rm(path.join(outputDir,name));
 }
-const code = `const REVISION_CATALOG=${JSON.stringify(revision.catalog)}; const LESSON_FILES=${JSON.stringify(lessonFiles)}; const OFFLINE_REVISION=null; const ACADEMIC_MEMORIZATION=${JSON.stringify(academicMemorization)}; const ACADEMIC_RESOURCES=${JSON.stringify(academicResources)}; const ACADEMIC_SEMESTER=${JSON.stringify(academicSemester)}; const ACADEMIC_STUDY=${JSON.stringify(academicStudy)};\nconst WALL_QUESTION_IDS=${JSON.stringify(wallIds)}; const KNOWLEDGE_TOPICS=${JSON.stringify(knowledgeTopics)};\nconst SITE_SHARE=${JSON.stringify(await buildSiteShare(root))};\n${vendor.outputFiles[0].text}\nconst REFINED_BANK_RELEASE=${Boolean(release)}; const MINISTERIAL_REVIEW=${JSON.stringify(ministerialQuestions ? {} : null)}; const BOOK_SOLUTIONS=${JSON.stringify(bookSolutions.lessons)}; const HOME_HERO=${JSON.stringify(homeHero)}; const COMPENDIUM_EXAM=${JSON.stringify(compendiumExam)}; const LEARNING_DATA=${JSON.stringify(learning,(key,value)=>['questionImages','answerImages'].includes(key)?undefined:value)}; const FIRST_BTEC_LESSONS=${JSON.stringify(firstBtecLessons)}; const LOCAL_REVIEW=${reviewPreview}; const MEDIA_CONFIG=${JSON.stringify(media)}; const LESSON_SUMMARIES=${JSON.stringify(summaries)}; const LESSON_GUIDES=${JSON.stringify(guides)};\nconst AUTH_CONFIG=${JSON.stringify(authConfig)};\nconst EMBEDDED_LESSONS=${JSON.stringify(lessons)};\nconst EMBEDDED_QUESTIONS=${JSON.stringify(runtimeQuestions)};\n${sources.join('\n')}`;
+const code = `const REVISION_CATALOG=${JSON.stringify(revision.catalog)}; const LESSON_FILES=${JSON.stringify(lessonFiles)}; const OFFLINE_REVISION=null; const ACADEMIC_MEMORIZATION=${JSON.stringify(academicMemorization)}; const ACADEMIC_RESOURCES=${JSON.stringify(academicResources)}; const ACADEMIC_SEMESTER=${JSON.stringify(academicSemester)}; const ACADEMIC_STUDY=${JSON.stringify(academicStudy)};\nconst ARCADE_QUESTIONS=${JSON.stringify(JSON.parse(await read("public/arcade/bank.json")).questions)}; const WALL_QUESTION_IDS=${JSON.stringify(wallIds)}; const KNOWLEDGE_TOPICS=${JSON.stringify(knowledgeTopics)};\nconst SITE_SHARE=${JSON.stringify(await buildSiteShare(root))};\n${vendor.outputFiles[0].text}\nconst REFINED_BANK_RELEASE=${Boolean(release)}; const MINISTERIAL_REVIEW=${JSON.stringify(ministerialQuestions ? {} : null)}; const BOOK_SOLUTIONS=${JSON.stringify(bookSolutions.lessons)}; const HOME_HERO=${JSON.stringify(homeHero)}; const COMPENDIUM_EXAM=${JSON.stringify(compendiumExam)}; const LEARNING_DATA=${JSON.stringify(learning,(key,value)=>['questionImages','answerImages'].includes(key)?undefined:value)}; const FIRST_BTEC_LESSONS=${JSON.stringify(firstBtecLessons)}; const LOCAL_REVIEW=${reviewPreview}; const MEDIA_CONFIG=${JSON.stringify(media)}; const LESSON_SUMMARIES=${JSON.stringify(summaries)}; const LESSON_GUIDES=${JSON.stringify(guides)};\nconst AUTH_CONFIG=${JSON.stringify(authConfig)};\nconst EMBEDDED_LESSONS=${JSON.stringify(lessons)};\nconst EMBEDDED_QUESTIONS=${JSON.stringify(runtimeQuestions)};\n${sources.join('\n')}`;
 new vm.Script(code, { filename: 'app.bundle.js' });
 const css = (await Promise.all(['styles','educational-boards','educational-scenes','learning','qr','knowledge','knowledge-admin','wall','academic-semester'].map(name=>read(`src/${name}.css`)))).join('\n');
 // Inline the canonical brand icon so Pages and the standalone HTML need no asset request.
@@ -168,6 +169,7 @@ if (reviewPreview) {
   await import('./build-wall-setup.mjs');
 
   await cp(path.join(root,'public'),path.join(root,'dist'),{recursive:true});
+  await writeGameUpdateGuide(root);
   await rm(path.join(root,'dist/vendor/pdfjs'),{recursive:true,force:true});
 }
 await (await import('./build-offline-arcade.mjs')).offlineArcade(root,path.join(root,reviewPreview?'.review-dist':'dist'));

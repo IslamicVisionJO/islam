@@ -31,8 +31,8 @@ const Wall=(()=>{
    <div class="wall-settings">${select('wall-unit','الوحدة',[['all','جميع وحدات السنة الثانية'],['s1_all','جميع وحدات السنة الأولى'],...S.units.map(u=>[u.id,unitLabel(u)])],unit)}
    ${select('wall-lesson','الدرس',[['all',unit==='all'?'جميع الدروس':'جميع دروس الوحدة'],...S.units.filter(u=>unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit).flatMap(u=>u.lessons.map(l=>[l.id,l.name]))],lesson)}
    ${select('wall-level','المستوى',Object.entries(levels),level)}</div>
-   <p class="muted">تعطى الأولوية لأسئلة المستوى المختار، ثم تُستخدم الأسئلة المتاحة في النطاق نفسه.</p>${firstScope(unit)?'<p class="source-warning">'+FIRST_DRAFT_NOTE+' تدريب محلي فقط.</p>':''}
-   <div class="wall-actions">${firstScope(unit)?'':onlineMatchButton}${online()&&!firstScope(unit)?btn('ranked','ابدأ التحدي وحفظ النتيجة',pending||board===null||Boolean(boardError)):''}${btn('practice','ابدأ تدريبًا محليًا',pending)}</div>
+   <p class="muted">تعطى الأولوية لأسئلة المستوى المختار، ثم تُستخدم الأسئلة المتاحة في النطاق نفسه.</p>${firstScope(unit)?'<p class="source-warning">'+FIRST_DRAFT_NOTE+'</p>':''}
+   <div class="wall-actions">${onlineMatchButton}${online()&&!firstScope(unit)?btn('ranked','ابدأ التحدي وحفظ النتيجة',pending||board===null||Boolean(boardError)):''}${btn('practice','ابدأ تدريبًا محليًا',pending)}</div>
    ${authState().isAdmin?'<button class="btn btn-outline" data-action="navigate" data-page="wall-admin">إدارة سباق الجدار</button>':''}
    ${online()?'<p class="muted">تحفظ الجولات المكتملة أو المنتهية بخط الخطر في حسابك.</p>':'<p class="muted">سجّل الدخول للمشاركة في لوحة المتصدرين.</p>'}
   </section>${ranks()}`;

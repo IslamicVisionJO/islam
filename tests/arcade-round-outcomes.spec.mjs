@@ -3,7 +3,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const base=process.env.ARCADE_TEST_URL||'http://127.0.0.1:4173/islam/';
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:process.env.ARCADE_TEST_URL?process.env.CHROMIUM_PATH:'/usr/bin/chromium',args:['--no-sandbox']});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));

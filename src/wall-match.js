@@ -13,10 +13,10 @@ const WallMatch=(()=>{
   if(checking)return '<p role="status">جارٍ التحقق من اتصال الأونلاين…</p>';
   if(blocked)return button('retry','إعادة المحاولة');
   return `<section class="surface panel"><h2>أنشئ مواجهة</h2><p>يلعب كلاكما ترتيب الأسئلة نفسه. يبدأ عدّ مشترك مدته 90 ثانية بعد انضمام صديقك.</p>
-   <div class="wall-settings">${select('wall-match-unit','الوحدة',[['all','جميع الوحدات'],...S.units.filter(u=>!firstScope(u.id)).map(u=>[u.id,u.name])],unit)}
-   ${select('wall-match-lesson','الدرس',[['all','جميع الدروس'],...S.units.filter(u=>!firstScope(u.id)&&(unit==='all'||u.id===unit)).flatMap(u=>u.lessons.map(l=>[l.id,l.name]))],lesson)}
+   <div class="wall-settings">${select('wall-match-unit','الوحدة',[['all','جميع وحدات السنة الثانية'],['s1_all','جميع وحدات السنة الأولى'],...S.units.map(u=>[u.id,u.name])],unit)}
+   ${select('wall-match-lesson','الدرس',[['all','جميع الدروس'],...S.units.filter(u=>(unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit)).flatMap(u=>u.lessons.map(l=>[l.id,l.name]))],lesson)}
    ${select('wall-match-level','المستوى',Object.entries(DIFF_NAMES),level)}</div>
-   ${button('create','إنشاء مواجهة')}</section>
+   ${button('create','إنشاء مواجهة')} ${button('random','ابحث عن منافس')} <button class="btn btn-outline" data-game-ranking="13">ترتيب المواجهات</button><div data-game-standings aria-live="polite"></div></section>
    <form class="surface panel wall-join" id="wall-join"><h2>انضم إلى صديقك</h2><label>رمز الدعوة<input dir="ltr" name="code" value="${e(code)}" required maxlength="8" autocomplete="off" autocapitalize="characters"></label>
    <button type="submit" class="btn btn-gold" ${pending?'disabled':''}>انضمام</button></form>`;
  }
@@ -35,7 +35,7 @@ const WallMatch=(()=>{
   const reason=room.reason==='forfeit'?'حُسمت المواجهة بالانسحاب.':room.reason==='timeout'?'انتهى الوقت المشترك.':'انتهت جولة اللاعبين.';
   return summary+`<section class="surface panel wall-result"><h2>${title}</h2><p>${reason}</p>
    ${r.receipts.filter(a=>!a.correct).map(a=>`<details><summary>${e(a.prompt)}</summary><p>${e(a.answer)}<br>${e(a.explanation)}</p></details>`).join('')}
-   ${button('new','مواجهة جديدة')}</section>`;
+   ${button('rematch','إعادة المواجهة مع المنافس نفسه')} ${button('new','مواجهة جديدة')}</section>`;
  }
  const secondsLeft=()=>room?.deadline?Math.max(0,(Date.parse(room.deadline)-Date.parse(room.serverNow))/1000-elapsed()):0;
  function view(){
@@ -66,7 +66,7 @@ const WallMatch=(()=>{
   const previous=room?.round?.phase,previousStatus=room?.status,previousQuestion=room?.round?.question?.id;
   pending=true;
   try{
-   const next=await Auth.wallRpc('wall_match',{p_action:action,p_id:room?.id??null,...extra});
+   const next=['random','rematch'].includes(action)?await Auth.wallRpc('game_matchmake',{p_game:13,p_unit:unit,p_lesson:lesson,p_level:level,p_previous:action==='rematch'?room.id:null}):await Auth.wallRpc('wall_match',{p_action:action,p_id:room?.id??null,...extra});
    if(request!==generation||token!==db.scopeToken())return;
    room=next;mark=performance.now();blocked=false;message='';
    if(action==='play'&&previous!=='feedback'&&room?.round?.phase==='feedback'){
@@ -113,6 +113,7 @@ const WallMatch=(()=>{
   const action=control.dataset.wallMatch||control.dataset.wall;
   if(action==='retry'){await enter();return;}
   if(action==='new'){room=null;message='';code='';ui();return;}
+  if(action==='random'||action==='rematch'){await send(action);return;}
   if(action==='create'){await send('create',{p_level:level,p_unit:unit,p_lesson:lesson});return;}
   if(action==='copy'){try{await navigator.clipboard.writeText(room.code);notify('نُسخ رمز الدعوة.');}catch{notify('حدد الرمز الظاهر وانسخه.');}return;}
   if(action==='leave'||action==='exit'){if(confirm(room.status==='waiting'?'إلغاء المواجهة؟':'الانسحاب يمنح الفوز لصديقك. هل تريد المتابعة؟'))await send('leave');return;}

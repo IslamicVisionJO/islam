@@ -15,7 +15,7 @@ const Arcade = (() => {
   return '<section class="arcade-shelf"><h2>صالة الألعاب التفاعلية</h2><div>'+games.map(([id,name,desc,modes])=>
    `<article>${cover(id)}<div><small>${modes}</small><h3>${name}</h3><p>${desc}</p><button class="btn btn-gold" data-arcade-game="${id}">العب ${name}</button></div></article>`).join('')+'</div></section>';
  }
- async function open(id){
+ async function open(id,initial={}){
   if(dialog||!games.some(g=>g[0]===id))return;
   const scope=db.scopeToken(),identity=Auth.current();
   const modal=document.createElement('dialog');
@@ -34,7 +34,7 @@ const Arcade = (() => {
    if(!modal.isConnected)return;
    const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('arcade.css',url).href;shadow.prepend(css);
    cleanup=await app.mount(panel,{
-    id, close, userId:identity.user?.id, isAdmin:identity.isAdmin===true,
+    id, initial, close, userId:identity.user?.id, isAdmin:identity.isAdmin===true,
     rpc:(name,args)=>Auth.arcadeRpc(name,args),verify:room=>Auth.arcadeVerify(room),
     history:()=>S.profile.arcade?.history||[], lowQuality:S.settings.lowEffects, muted:!S.settings.sounds, volume:S.settings.volume??.5,
     record:async result=>{

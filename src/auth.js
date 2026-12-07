@@ -213,7 +213,7 @@ const Auth=(()=>{
  async function adminAllowAccount(email,name){requireAdmin();await checkSession(state.user.id);const {data,error}=await client.rpc('admin_allow_account',{p_email:email,p_display_name:name});if(error)fail('تعذر تحديث بيانات الحساب أو تفعيله.');return data;}
  async function adminDisableAccount(email,disabled){requireAdmin();await checkSession(state.user.id);const {data,error}=await client.rpc('admin_disable_account',{p_email:email,p_disabled:!!disabled});if(error)fail('تعذر تغيير حالة الحساب. لا يمكن تعطيل آخر مدير.');return data;}
  async function duelRpc(name,args={}){
-  const allowed=['educational_duel_create','educational_duel_finish','duel_create','duel_join','duel_state','duel_answer','duel_leave','duel_recent','platform_admin_duels'];
+  const allowed=['game_standings','game_matchmake','educational_duel_create','educational_duel_finish','duel_create','duel_join','duel_state','duel_answer','duel_leave','duel_recent','platform_admin_duels'];
   if(!allowed.includes(name))fail('طلب مواجهة غير صالح.');
   requireAccount();if(name==='platform_admin_duels')requireAdmin();
   const id=state.user.id;await checkSession(id);
@@ -265,7 +265,7 @@ const Auth=(()=>{
   return data;
  }
  async function wallRpc(name,args={}){
-  if(!['wall_start','wall_act','wall_board','wall_admin','wall_match'].includes(name))fail('طلب غير صالح.');
+  if(!['game_matchmake','wall_start','wall_act','wall_board','wall_admin','wall_match'].includes(name))fail('طلب غير صالح.');
   await init();
   if(!client)fail('لوحة المتصدرين غير متصلة. التدريب المحلي متاح.');
   if(name==='wall_admin')requireAdmin();
@@ -287,7 +287,7 @@ const Auth=(()=>{
   return data;
  }
  async function arcadeRpc(name,args){
-  if(!['arcade_room','arcade_social'].includes(name))throw Error('طلب غير صالح.');
+  if(!['arcade_room','arcade_social','practice_opponent','arcade_rematch'].includes(name))throw Error('طلب غير صالح.');
   requireAccount();const id=state.user.id;await checkSession(id);
   const {data,error}=await client.rpc(name,args);await checkSession(id);
   if(error)throw Error(error.message);return data;

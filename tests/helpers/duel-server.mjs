@@ -33,6 +33,7 @@ export async function createDuelServer({educationalFiles=['migrations/005_educat
   read_progress:['select row_to_json(p) as value from public.user_progress p where user_id=$1',a=>[a.user_id]],
   save_user_progress:['select public.save_user_progress($1::jsonb,$2::bigint,$3::uuid) as value',a=>[JSON.stringify(a.p_records),a.p_expected_revision,a.p_user_id]],
   platform_admin_roster:['select public.platform_admin_roster() as value',()=>[]],
+  game_matchmake:['select public.game_matchmake($1,$2,$3,$4,$5,$6) as value',a=>[a.p_game,a.p_unit,a.p_lesson,a.p_seconds||180,a.p_level||'medium',a.p_previous||null]],
   educational_duel_create:['select public.educational_duel_create($1::int,$2::text,$3::text,$4::int) as value',a=>[a.p_game,a.p_unit,a.p_lesson,a.p_seconds]],
   educational_duel_finish:['select public.educational_duel_finish($1::uuid) as value',a=>[a.p_room_id]],
   duel_create:['select public.duel_create() as value',()=>[]],

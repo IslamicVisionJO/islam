@@ -5,7 +5,7 @@ const missions={
  blocks:{title:'ورشة أبراج النور',objective:'أكمل صفوفًا متصلة',targets:[1,2,4],unit:'صفوف',reward:'تتباطأ القطع لتمنحك وقتًا إضافيًا.',tactic:'استخدم Z للتدوير العكسي و C للاحتفاظ بقطعة.'},
  space:{title:'قيادة الأسطول',objective:'أسقط سفن الأسطول',targets:[3,6,10],unit:'سفن',reward:'تتقوى أسلحتك وتحصل على حماية مؤقتة.',tactic:'تمحو نبضة الدفاع مقذوفات الخصم. تستعيد نبضة كل أربع سفن.'},
  bubbles:{title:'أعماق مدار اللآلئ',objective:'حرّر اللآلئ المتصلة',targets:[8,15,24],unit:'لآلئ',reward:'تجهز لؤلؤة شُعاعية ويعود عدّاد النزول إلى بدايته.',tactic:'يمكنك تبديل اللؤلؤة الحالية بالتالية مرة قبل كل طلقة.'},
- tiles:{title:'مسرح نبض المسارات',objective:'اضرب بلاطات متتالية',targets:[4,8,12],unit:'بلاطات',reward:'تستعيد حياة أو تحصل على درع حماية.',tactic:'أربع إصابات ممتازة متتالية تمنحك درعًا يمتص خطأ واحدًا.'}
+ tiles:{title:'مسرح نبض المسارات',objective:'اضرب بلاطات متتالية',targets:[4,8,12],unit:'بلاطات',reward:'تتضاعف نقاط الإصابات الثلاث التالية وتحصل على درع للسلسلة.',tactic:'أربع إصابات ممتازة متتالية تمنحك درعًا يمتص خطأ واحدًا.'}
 };
 const keyLabels={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'مسافة'};
 export function runSolo(panel,host){
@@ -100,7 +100,7 @@ export function runSolo(panel,host){
       if(value===target&&!completedMission){completedMission=true;progress.closest('section').classList.add('complete');audio.play('level');}
     }
     if(engine.over||elapsed>=duration){finish(engine.over?'loss':'time');return;}
-    if(elapsed-lastAsk>=8&&(engine.checkpoint>lastCheckpoint||elapsed-lastAsk>=22)){
+    if((index===0&&elapsed>=2.5||elapsed-lastAsk>=8&&(engine.checkpoint>lastCheckpoint||elapsed-lastAsk>=22))){
      lastCheckpoint=engine.checkpoint;lastAsk=elapsed;if(index<questions.length)ask();
     }
    }

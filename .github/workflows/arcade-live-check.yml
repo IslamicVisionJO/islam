@@ -31,3 +31,36 @@ jobs:
           done
           exit 1
       - run: node tests/arcade-pages.spec.mjs
+  rounds:
+    needs: guest
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Complete public solo rounds as a guest
+        env:
+          ARCADE_TEST_URL: https://islamicvisionjo.github.io/islam/
+          GAME_YEAR: ${{ matrix.year }}
+        run: |
+          if [ "$GAME_YEAR" = 1 ]; then node tests/arcade-round-outcomes.spec.mjs; fi
+          node tests/arcade-practice-results.spec.mjs
+          node tests/educational-ui.spec.mjs
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tests/arcade-public-health.mjs
