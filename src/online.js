@@ -62,7 +62,7 @@ const Online=(()=>{
    const current=recent.find(active);if(current)adopt(await rpc('duel_state',{p_room_id:current.id}));
    else if(active(state.room))adopt(null);
   }catch(error){if(error.stale)return;state.error=error.message;}
-  finally{if(token===generation){state.loading=false;if(visible()){paint();schedule();if(state.activityRequest){const request=state.activityRequest;state.activityRequest=null;if(!state.error&&!active(state.room))void command(request.random?'game_matchmake':'educational_duel_create',request.settings);else if(active(state.room)){state.notice='لديك غرفة لم تنتهِ بعد؛ أكملها أو انسحب قبل إنشاء غرفة أخرى.';paint();}}}}}
+  finally{if(token===generation){state.loading=false;if(visible()){paint();schedule();if(state.activityRequest){const request=state.activityRequest;state.activityRequest=null;if(!state.error&&!active(state.room))void command(request.random?'game_matchmake':request.settings.p_level?'educational_room':'educational_duel_create',request.settings);else if(active(state.room)){state.notice='لديك غرفة لم تنتهِ بعد؛ أكملها أو انسحب قبل إنشاء غرفة أخرى.';paint();}}}}}
  }
  async function command(name,args){
   if(state.busy||state.loading)return;const token=generation;state.busy=true;state.error='';state.notice='';clearTimeout(timer);paint();
@@ -125,7 +125,7 @@ const Online=(()=>{
  async function copy(value,message){try{await navigator.clipboard.writeText(value);state.notice=message;}catch{state.notice='تعذّر النسخ التلقائي. انسخ رمز الغرفة الظاهر يدويًا: '+(state.room?.code||'');}paint();}
  async function action(button){
   switch(button.dataset.action){
-   case 'online-rematch':{const room=state.room,a=room?.activity;if(a&&room.status==='completed')return command('game_matchmake',{p_game:a.game,p_unit:a.unit,p_lesson:a.lesson,p_seconds:a.seconds,p_previous:room.id});return;}
+   case 'online-rematch':{const room=state.room,a=room?.activity;if(a&&room.status==='completed')return command('game_matchmake',{p_game:a.game,p_unit:a.unit,p_lesson:a.lesson,p_seconds:a.seconds,p_previous:room.id,p_level:a.level||'all'});return;}
    case 'online-create':return command('duel_create',{});
    case 'online-answer':if(state.room?.status==='active'&&state.room.question?.id===button.dataset.questionId)return command('duel_answer',{p_room_id:state.room.id,p_question_id:button.dataset.questionId,p_answer:button.dataset.option});return;
    case 'online-refresh':return refresh();

@@ -4,7 +4,12 @@ on:
     branches: [digital-platform]
     paths:
       - 'public/arcade/**'
-      - 'src/arcade.js'
+      - 'src/arcade*.js'
+      - 'src/educational*.js'
+      - 'src/online.js'
+      - 'src/wall*.js'
+      - 'supabase/migrations/**'
+      - 'tests/arcade-public-health.mjs'
       - 'tests/arcade-pages.spec.mjs'
       - '.github/workflows/arcade-live-check.yml'
   workflow_dispatch:

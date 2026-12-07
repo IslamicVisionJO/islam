@@ -6,7 +6,7 @@ create index if not exists duel_waiting_pool on school_private.duel_rooms(match_
 create index if not exists wall_waiting_pool on school_private.wall_matches(match_pool,created_at) where status='waiting' and match_pool is not null;
 
 create or replace function public.game_matchmake(
- p_game integer,p_unit text,p_lesson text,p_seconds integer default 180,p_level text default 'medium',p_previous uuid default null
+ p_game integer,p_unit text,p_lesson text,p_seconds integer default 180,p_level text default 'all',p_previous uuid default null
 ) returns jsonb language plpgsql security definer set search_path='' as $$
 declare
  player uuid:=school_private.duel_identity();
@@ -16,17 +16,17 @@ declare
  duel school_private.duel_rooms;
  wall school_private.wall_matches;
 begin
- if p_game is null or p_game not between 0 and 13 or p_unit is null or length(p_unit)>24 or p_lesson is null or length(p_lesson)>32 or p_seconds is null or p_seconds not between 15 and 1800 or p_level is null or p_level not in ('easy','medium','hard') then raise exception 'invalid_activity_settings'; end if;
+ if p_game is null or p_game not between 0 and 13 or p_unit is null or length(p_unit)>24 or p_lesson is null or length(p_lesson)>32 or p_seconds is null or p_seconds not between 15 and 1800 or p_level is null or p_level not in ('all','easy','medium','hard') or (p_game=13 and p_level='all') then raise exception 'invalid_activity_settings'; end if;
  if p_previous is not null then
   if p_game=13 then
    select * into strict wall from school_private.wall_matches where id=p_previous and status='completed' and player in(host_id,guest_id);
    p_unit:=wall.unit_id;p_lesson:=wall.lesson_id;p_level:=wall.level;
   else
    select * into strict duel from school_private.duel_rooms where id=p_previous and status='completed' and player in(host_id,guest_id) and activity is not null;
-   p_game:=(duel.activity->>'game')::integer;p_unit:=duel.activity->>'unit';p_lesson:=duel.activity->>'lesson';p_seconds:=(duel.activity->>'seconds')::integer;
+   p_game:=(duel.activity->>'game')::integer;p_unit:=duel.activity->>'unit';p_lesson:=duel.activity->>'lesson';p_seconds:=(duel.activity->>'seconds')::integer;p_level:=coalesce(duel.activity->>'level','all');
   end if;
  end if;
- pool:=case when p_previous is not null then 'rematch/'||p_previous::text else jsonb_build_array(p_game,p_unit,p_lesson,case when p_game=13 then p_level else p_seconds::text end)::text end;
+ pool:=case when p_previous is not null then 'rematch/'||p_previous::text else jsonb_build_array(p_game,p_unit,p_lesson,p_level,case when p_game=13 then 90 else p_seconds end)::text end;
  perform pg_advisory_xact_lock(hashtextextended(pool,1805));
  if p_game=13 then
   perform pg_advisory_xact_lock(hashtextextended(player::text,811));
@@ -44,7 +44,7 @@ begin
   if found then return school_private.duel_snapshot(duel.id,player);end if;
   select code into invitation from school_private.duel_rooms where match_pool=pool and host_id<>player and status='waiting' and guest_id is null and expires_at>clock_timestamp() order by created_at limit 1 for update;
   if invitation is not null then return public.duel_join(invitation);end if;
-  snapshot:=public.educational_duel_create(p_game,p_unit,p_lesson,p_seconds);
+  if p_level='all' then snapshot:=public.educational_duel_create(p_game,p_unit,p_lesson,p_seconds);else snapshot:=public.educational_room(p_game,p_unit,p_lesson,p_seconds,p_level);end if;
   update school_private.duel_rooms set match_pool=pool where id=(snapshot->>'id')::uuid and host_id=player and status='waiting';
  end if;
  return snapshot;

@@ -213,7 +213,7 @@ const Auth=(()=>{
  async function adminAllowAccount(email,name){requireAdmin();await checkSession(state.user.id);const {data,error}=await client.rpc('admin_allow_account',{p_email:email,p_display_name:name});if(error)fail('تعذر تحديث بيانات الحساب أو تفعيله.');return data;}
  async function adminDisableAccount(email,disabled){requireAdmin();await checkSession(state.user.id);const {data,error}=await client.rpc('admin_disable_account',{p_email:email,p_disabled:!!disabled});if(error)fail('تعذر تغيير حالة الحساب. لا يمكن تعطيل آخر مدير.');return data;}
  async function duelRpc(name,args={}){
-  const allowed=['game_standings','game_matchmake','educational_duel_create','educational_duel_finish','duel_create','duel_join','duel_state','duel_answer','duel_leave','duel_recent','platform_admin_duels'];
+  const allowed=['educational_room','game_standings','game_matchmake','educational_duel_create','educational_duel_finish','duel_create','duel_join','duel_state','duel_answer','duel_leave','duel_recent','platform_admin_duels'];
   if(!allowed.includes(name))fail('طلب مواجهة غير صالح.');
   requireAccount();if(name==='platform_admin_duels')requireAdmin();
   const id=state.user.id;await checkSession(id);
