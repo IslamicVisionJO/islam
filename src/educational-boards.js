@@ -2,6 +2,11 @@
 const EducationalBoards=(()=>{
  function match(q,g,btn){
   const memory=g.game===12, pairs=g.response||{};
+  if(memory&&g.memoryDeck)return `<div class="edu-flipboard">${g.memoryDeck.map((card,i)=>{
+   const linked=card.side==='left'?pairs[card.id]:Object.values(pairs).includes(card.id);
+   const visible=linked||g.flipped.includes(String(i));
+   return btn(visible?q.payload[card.side].find(x=>x.id===card.id).text:'❖','flip',i,linked?'disabled':`aria-label="${visible?'بطاقة مكشوفة':'اقلب البطاقة '+(i+1)}"`);
+  }).join('')}</div>`;
   const cards=(side)=>q.payload[side].map((x,i)=>{
    const selected=side==='left'?g.left===x.id:Object.values(pairs).includes(x.id);
    const revealed=memory&&g.peeked===side+':'+x.id;

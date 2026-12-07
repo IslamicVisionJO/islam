@@ -16,12 +16,9 @@ try{
   const dialog=page.locator('dialog.arcade-modal');
   for(const winning of [true,false]){
    await dialog.locator('[name=duration]').selectOption('45');
-   await dialog.locator('[type=submit]').click();
-   await dialog.getByRole('button',{name:'ابدأ اللعب',exact:true}).waitFor();
-   assert.equal(await dialog.locator('.stage-poster').evaluate(async img=>{await img.decode();return img.naturalWidth;}),1920);
    const result=await dialog.evaluate(async(el,{game,winning,bank})=>{
     const panel=el.querySelector('div').shadowRoot.querySelector('main');
-    const canvas=panel.querySelector('canvas'),ctx=canvas.getContext('2d');
+    let canvas,ctx;
     const nowDescriptor=Object.getOwnPropertyDescriptor(performance,'now');
     const realRAF=window.requestAnimationFrame,realCancel=window.cancelAnimationFrame;
     let now=performance.now(),next=0;const frames=new Map();
@@ -35,16 +32,21 @@ try{
     const advance=()=>{now+=1000/60;const pending=[...frames.values()];frames.clear();for(const fn of pending)fn(now);};
     let playing=0,prev=[false,false,false,false];
     try{
-     pressText('ابدأ اللعب');
+     const randomBytes=crypto.getRandomValues.bind(crypto);
+     crypto.getRandomValues=array=>array instanceof Uint32Array&&array.length===1?(array[0]=1,array):randomBytes(array);
+     panel.querySelector('[type=submit]').click();
+     for(let i=0;i<100&&!panel.querySelector('canvas');i++)await new Promise(resolve=>setTimeout(resolve,20));
+     delete crypto.getRandomValues;canvas=panel.querySelector('canvas');ctx=canvas.getContext('2d');
+     if(!panel.querySelector('.veil').hidden)throw Error('Gameplay did not start immediately');
      for(let step=0;step<3300&&!panel.querySelector('.debrief');step++){
-      const answers=[...panel.querySelectorAll('.answers button')];
+      const answers=[...panel.querySelectorAll('.veil:not([hidden]) .answers button')];
       if(answers.length){
        const prompt=panel.querySelector('.veil p').textContent,q=bank.questions.find(row=>row.prompt===prompt&&row.level==='easy');
        if(!q)throw Error('Missing question: '+prompt);
        const correct=answers.findIndex(b=>b.textContent.slice(4)===q.options[q.correct]);
        if(correct<0)throw Error('Missing option: '+q.options[q.correct]);
        answers[winning?correct:(correct+1)%answers.length].click();
-       stats.answers.push(winning);pressText('متابعة اللعب');prev.fill(false);
+       stats.answers.push(winning);prev.fill(false);
       }
       if(!panel.querySelector('.veil')?.hidden)throw Error('Unrecognized round screen');
       if(playing===5){
@@ -85,7 +87,7 @@ try{
    },{game,winning,bank});
    await dialog.getByText('حُفظت نتيجة الجولة.').waitFor();
    assert.equal(result.heading,winning?'فزت بالجولة':'انتهت الجولة',JSON.stringify({game,winning,result}));
-   assert.ok(result.paused&&result.answers.length);
+   assert.ok(result.paused);if(winning)assert.ok(result.answers.length&&result.scored>0);
    assert.equal(await page.evaluate(()=>S.profile.arcade.history[0].win),winning);
    await dialog.getByRole('button',{name:winning?'إعادة اللعب':'العودة إلى الألعاب',exact:true}).click();
    console.log('PASS',game,winning?'win and replay':'loss and exit',result.scored,result.answers.length);

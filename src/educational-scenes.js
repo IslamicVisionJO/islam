@@ -11,9 +11,9 @@ const EducationalScenes=(()=>{
  'اضغط الحروف أو اكتبها بلوحة المفاتيح العربية لبناء المصطلح. يمكنك التراجع بزر الحذف.',
  'ركّب البلاطات بالترتيب أو صِل المفهوم بمعناه، ثم تحقق.',
  'ابحث عن المصطلحات في الشبكة وحدد أول حرف وآخر حرف في الصف.',
- 'أجب لبناء طابق. في الجولة الفردية، ثبّت الحجر عند مركز الرافعة قبل الإجابة لتحصل على ٤٠ نقطة دقة إضافية إذا أجبت بشكل صحيح.',
- 'اختر الحكم الموافق للدليل، ثم أدر الأنابيب حتى يمتد مسار متصل.',
- 'احفظ التسلسل، ثم استرجعه. بعد ذلك اقلب بطاقات المفاهيم والمعاني وصِل الأزواج.'
+ 'أسقط الحجر فوق الطابق السابق. في الجولة الفردية، ثبّت الحجر عند مركز الرافعة قبل الإجابة لتحصل على ٤٠ نقطة دقة إضافية إذا أجبت بشكل صحيح.',
+ 'أدر الأنابيب لإكمال المسار، ثم اختر الحكم الموافق للدليل.',
+ 'اقلب بطاقتين للعثور على المفهوم ومعناه. تبقى الأزواج المتطابقة مكشوفة.'
  ];
  function select(button){
   if(!button||S.settings.lowEffects||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -36,18 +36,22 @@ const EducationalScenes=(()=>{
    const board=`<div class="million-dais"><i aria-hidden="true"></i><div class="million-display"><small>قيمة السؤال</small><strong>${prize(g.index)}</strong><span>نقطة افتراضية</span></div><i aria-hidden="true"></i></div>`;
    scene=`${board}<details class="million-ladder"><summary>سلم الجوائز <b>${nf(completed)} / ${nf(g.ids.length)}</b></summary><ol class="edu-ladder">${steps.join('')}</ol></details>`;
   }
-  if(g.game===2)scene=`<div class="edu-room"><div class="edu-room-window">☀</div><div class="edu-room-desk">${btn('🗝 افحص الدرج','inspect')}${btn('📚 افحص الكتاب','hint')}</div><i class="edu-lantern" aria-hidden="true"></i><div class="edu-exit ${g.index===4&&g.feedback?.correct?'unlocked':''}"><span>باب المكتبة</span>${Array.from({length:5},(_,i)=>`<span class="edu-lock ${i<g.index+(g.feedback?.correct?1:0)?'unlocked':''}">${i<g.index+(g.feedback?.correct?1:0)?'🔓':'🔒'}</span>`).join('')}</div><div class="edu-room-note" role="status">${g.inspected?e(q.explanation):'درج مغلق على دليل • افحصه لتقرأ التلميح'}</div></div>`;
-  if(g.game===2&&g.inspected&&!g.online&&!g.feedback){
+  if(g.game===2)scene=`<div class="edu-room"><div class="edu-room-window">☀</div><div class="edu-room-desk">${btn('🗝 افحص الدرج','inspect')}${btn('📚 افحص الكتاب','hint')}</div><i class="edu-lantern" aria-hidden="true"></i><div class="edu-exit ${g.index===4&&g.feedback?.correct?'unlocked':''}">${btn('باب المكتبة','door','',g.keyChoice==='fit'?'':'disabled')}${Array.from({length:5},(_,i)=>`<span class="edu-lock ${i<g.index+(g.feedback?.correct?1:0)?'unlocked':''}">${i<g.index+(g.feedback?.correct?1:0)?'🔓':'🔒'}</span>`).join('')}</div><div class="edu-room-note" role="status">${g.inspected?e(q.explanation):'درج مغلق على دليل • افحصه لتقرأ التلميح'}</div></div>`;
+  if(g.game===2&&g.inspected&&!g.feedback){
    scene+=`<div class="edu-keyrack"><p>نقش القفل: <strong>${e(keyMark)}</strong> • اختر المفتاح المطابق قبل حل اللغز لكسب ٢٥ نقطة دقة.</p>${['هلال','شمس','نجمة'].map((mark,i)=>btn(['☾','☀','✦'][i]+' '+mark,'choose-key',mark,g.keyChoice==='fit'?'disabled':'')).join('')}<span role="status">${g.keyChoice==='fit'?'المفتاح مناسب':g.keyChoice==='miss'?'تفحّص النقش مجددًا':''}</span></div>`;
   }
   if(g.game===3&&g.open)scene=wheel(g);
   if(g.game===4){scene='<div class="edu-garden" aria-hidden="true"><i></i><i></i><i></i></div>';body=body.replace(/data-edu="answer" data-value="(true|false)"/g,(_,v)=>`data-edu="answer" data-value="${v}" data-gate="${v}"`);}
   if(g.game===6)scene='<div class="edu-library-sign">📖 مكتبة الأدلة • ابحث واقرأ واستنتج</div>';
-  if(g.game===10)scene=`<div class="edu-sky" aria-label="منارة من ${g.floors} طوابق"><div class="edu-beacon" style="--light:${Math.min(1,.2+g.floors/8)}">✦</div>${Array.from({length:g.floors},(_,i)=>`<div class="edu-floor" style="--floor:${i}"><i></i><span>${nf(i+1)}</span><i></i></div>`).reverse().join('')}<div class="edu-foundation">قاعدة العلم</div></div>`;
-  if(g.game===10&&!g.online&&!g.feedback)scene+=`<div class="edu-rig"><div class="edu-crane ${g.placement?'is-set':''}" aria-hidden="true" style="--period:${Math.max(.9,2.6-g.index*.16)}s"><b></b><i></i></div>${g.placement?`<p role="status">${g.placement==='center'?'تثبيت مركزي • أجب لتحصل على مكافأة الدقة':'ثُبّت الحجر • أجب لبناء الطابق'}</p>`:btn('ثبّت الحجر في المركز','place')}</div>`;
-  if(g.game===11&&g.unlocked)body=body.replace('<div class="edu-pipes" dir="ltr">',`<div class="edu-flow ${g.rotations.every(r=>r%2===0)?'connected':''}" dir="ltr"><span class="edu-source">●</span><div class="edu-pipes" dir="ltr">`).replace('</div>'+btn('اختبر اتصال المسار','connect'),'</div><span class="edu-sink">◉</span></div>'+btn('اختبر اتصال المسار','connect'));
+  if(g.game===2&&!g.doorOpen&&!g.feedback)body=g.hint?e(q.explanation):'افحص الدرج، ثم جرّب المفتاح على الباب.';
+  if(g.game===10){
+   const stack=g.stack||[],top=stack.at(-1)||{left:.25,width:.5},width=Math.min(.3,top.width);
+   scene=`<div class="edu-rig"><div class="edu-crane ${g.placement?'is-set':''}" style="--period:${Math.max(.8,({easy:3.3,medium:2.5,hard:1.8}[g.difficulty]||2.5)-g.index*.16)}s;--stone:${width*100}%"><b style="left:${top.left*100}%;width:${top.width*100}%"></b><i></i></div><div class="edu-buildsite">${stack.slice(-8).reverse().map(block=>`<i style="left:${block.left*100}%;width:${block.width*100}%"></i>`).join('')}<b></b></div>${!g.placement&&!g.feedback?btn('أسقط الحجر','place'):''}<span role="status">${e(g.notice||'')}</span></div>`;
+   if(!g.placement&&!g.feedback)body='أسقط الحجر فوق القاعدة. يبقى الجزء المتداخل حاملًا للطابق التالي.';
+  }
+  if(g.game===11&&!g.unlocked)body=body.replace('<div class="edu-pipes" dir="ltr">',`<div class="edu-flow ${g.rotations.every(r=>r%2===0)?'connected':''}" dir="ltr"><span class="edu-source">●</span><div class="edu-pipes" dir="ltr">`).replace('</div>'+btn('اختبر اتصال المسار','connect'),'</div><span class="edu-sink">◉</span></div>'+btn('اختبر اتصال المسار','connect'));
   if(g.game===7)body=body.replace(/<p class="edu-spelling"[^>]*>.*?<\/p>/,`<div class="edu-spelling" aria-label="المصطلح المركب" aria-live="polite">${g.picks.map(id=>btn(g.letters.find(l=>l.id===id).text,'unletter',id)).join('')}${Array.from({length:g.letters.length-g.picks.length},()=>'<span class="edu-letter-slot">ـ</span>').join('')}</div>`);
-  if(g.game===11&&g.unlocked)body=body.replace(/>(│|─)<\/button>/g,'><svg class="edu-pipe-art" viewBox="0 0 80 80" aria-hidden="true"><path class="edu-pipe-shell" d="M0 40H80"/><path class="edu-water" d="M0 40H80"/><path class="edu-collars" d="M8 24V56M72 24V56"/></svg></button>');
+  if(g.game===11&&!g.unlocked)body=body.replace(/>(│|─)<\/button>/g,'><svg class="edu-pipe-art" viewBox="0 0 80 80" aria-hidden="true"><path class="edu-pipe-shell" d="M0 40H80"/><path class="edu-water" d="M0 40H80"/><path class="edu-collars" d="M8 24V56M72 24V56"/></svg></button>');
   return `<details class="edu-instructions" open><summary>طريقة اللعب</summary><p>${instructions[g.game]}</p></details>${scene}<div class="edu-task ${g.feedback?(g.feedback.correct?'scene-correct':'scene-wrong'):''}">${g.feedback?.correct?'<div class="edu-sparks" aria-hidden="true">'+Array.from({length:12},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div>':''}${body}</div>`;
  }
  function brief(i){return `<details class="edu-card-brief"><summary>طريقة اللعب</summary><p>${instructions[i]}</p></details>`;}

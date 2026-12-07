@@ -38,7 +38,9 @@ test('responsive practice: moving wall, pause on hiding, four Arabic options and
    await page.locator('[data-wall=practice]').click();
    await page.locator('#wall-countdown').waitFor();
    const choices=page.locator('.wall-choice');
+   await page.locator('[data-runner]').first().press('ArrowRight');
    await choices.first().waitFor();
+   if(process.env.GAME_SCREENSHOTS)await page.locator('[data-runner]').screenshot({path:'reports/gameplay-first/wall.png'});
    assert.deepEqual(await choices.locator('b').allTextContents(),['أ','ب','ج','د']);
    assert.ok((await page.locator('#wall-clearance').textContent()).includes('٪'));
    assert.equal(await page.locator('.wall-vault i').count(),3);

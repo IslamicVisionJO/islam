@@ -48,3 +48,4 @@
 @keyframes wall-repel{0%{box-shadow:0 -55px 45px 25px #82fdd0c9}100%{box-shadow:0 0 18px 5px var(--danger)}}
 
 @media(prefers-reduced-motion:reduce){.wall-arena[data-response],.wall-arena[data-response] .wall-danger-line{animation:none}}
+.runner-track{max-width:780px;margin:.8rem auto;background:#172832;border:1px solid #809489;border-radius:14px;overflow:hidden;color:#ffe6bc}.runner-track canvas{width:100%;display:block;touch-action:manipulation}.runner-input{display:flex;justify-content:space-between;align-items:center;padding:.3rem .8rem}.runner-input button{border:1px solid #90baaa;border-radius:8px;min-width:56px;min-height:42px;background:#24434b;color:white}.runner-track~.wall-arena{height:28px;min-height:0}.wall-question[hidden]{display:none}

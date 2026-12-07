@@ -16,9 +16,9 @@ try{for(const width of [390,1280]){
   if(game===2){await click('inspect');assert.ok((await page.locator('.edu-room-note').textContent()).length>20);}
   if(game===3){await click('spin');assert.equal(await page.locator('.is-spinning').count(),1);const before=await page.locator('.edu-wheel').evaluate(el=>getComputedStyle(el).transform);await page.waitForTimeout(300);assert.notEqual(await page.locator('.edu-wheel').evaluate(el=>getComputedStyle(el).transform),before);}
   if(game===7){const id=await page.locator('[data-edu=letter]').first().getAttribute('data-value');await click('letter',id);assert.equal(await page.locator('[data-edu=unletter]').count(),1);await click('unletter',id);assert.equal(await page.locator('[data-edu=unletter]').count(),0);}
-  if(game===10){const q=await page.evaluate(()=>S.byId.get(S.profile.educationalActive.ids[0]));await click('answer',q.answer.option_id);assert.equal(await page.locator('.edu-floor').count(),1);}
-  if(game===11){const q=await page.evaluate(()=>S.byId.get(S.profile.educationalActive.ids[0]));await click('answer',q.answer.option_id);assert.equal(await page.locator('.edu-pipe-art').count(),4);}
-  if(game===12){await page.waitForTimeout(2700);const seq=await page.evaluate(()=>S.profile.educationalActive.sequence);for(const id of seq)await click('recall',id);assert.ok(await page.locator('.edu-memory').count());const card=page.locator('.edu-node').first();await card.locator('[data-edu=peek]').click();assert.notEqual(await card.locator('button').first().textContent(),'❖');await page.waitForTimeout(350);}
+  if(game===10){await page.waitForFunction(()=>{const rail=document.querySelector('.edu-crane'),a=rail.querySelector('i').getBoundingClientRect(),b=rail.querySelector('b').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2)<5;});await page.locator('[data-edu=place]').dispatchEvent('click');assert.equal(await page.locator('.edu-buildsite i').count(),1);}
+  if(game===11){assert.equal(await page.locator('.edu-pipe-art').count(),4);await click('rotate',0);}
+  if(game===12){const card=page.locator('[data-edu=flip]').first();await card.click();assert.notEqual(await card.textContent(),'❖');}
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow ${width}/${game}`);
   await page.waitForTimeout(600);await page.screenshot({path:`artifacts/scenes/${width}-${game}.png`,fullPage:true});results.push({width,game,passed:true});
   if(game===3)await page.waitForTimeout(1000);

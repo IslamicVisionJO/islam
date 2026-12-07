@@ -25,11 +25,7 @@ try {
    assert.equal(await dialog.isVisible(),true);
    await dialog.locator('[data-ac=start]').click();
    const question=dialog.locator('[data-question]');
-   await question.waitFor({state:'visible'});
-   assert.equal(await question.locator('button').count(),4);
-   await question.locator('button').filter({hasText:/\. a$/}).click();
-   assert.match(await question.innerText(),/إجابة صحيحة/);
-   await question.getByRole('button',{name:'متابعة اللعب'}).click();
+   assert.ok(await question.isHidden());
    const canvas=dialog.locator('canvas');
    await canvas.waitFor({state:'visible'});
    await page.waitForFunction(()=>{const c=document.querySelector('dialog canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=4;i<d.length;i+=4){if(d[i]!==d[0]||d[i+1]!==d[1]||d[i+2]!==d[2])return true;}return false;});

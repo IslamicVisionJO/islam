@@ -70,8 +70,13 @@ try{
     const q=questions[pos];if(game===3){await click(page,'spin');assert.equal(await page.locator('.edu-wheel').count(),1);await page.waitForTimeout(400);assert.equal(await page.locator('.edu-wheel').count(),1);await page.waitForTimeout(900);}if(game===5)await click(page,'board',pos);if(game===6&&pos===0){for(let i=0;i<Math.min(3,questions.length);i++)await click(page,'clue',i);await click(page,'open');}else if(game===6){await click(page,'open');}
     if(game===7){const target=q.term.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640\s]/g,'');for(const ch of target){const matches=page.locator('[data-edu=letter]').filter({hasText:new RegExp('^'+ch+'$')});await matches.first().click();}await click(page,'spell');}
     else if(game===9){const word=q.term.normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640\s]/g,'');await click(page,'cell',`${pos},0`);await click(page,'cell',`${pos},${word.length-1}`);}
-    else if(game===12){await page.waitForTimeout(2700);for(const id of q.sequence)await click(page,'recall',id);await solve(page,q);}
-    else{await solve(page,q);if(game===11){for(const tile of await page.locator('[data-edu=rotate]').all()){if((await tile.getAttribute('aria-label')).includes('رأسية'))await tile.click();}await click(page,'connect');}}
+    else if(game===12){await page.waitForTimeout(2700);for(const id of q.sequence)await click(page,'recall',id);
+     const tiles=page.locator('[data-edu=flip]'),seen=new Map();
+     for(let i=0;i<await tiles.count();i+=2){for(const j of [i,i+1]){await tiles.nth(j).click();if(!await tiles.count())break;seen.set(await tiles.nth(j).textContent(),j);}await page.waitForTimeout(900);}
+     for(const pair of q.answer.pairs){const left=seen.get(q.payload.left.find(x=>x.id===pair.left_id).text),right=seen.get(q.payload.right.find(x=>x.id===pair.right_id).text);if(!await tiles.count())break;if(await tiles.nth(left).isEnabled()){await tiles.nth(left).click();await tiles.nth(right).click();}}}
+    else{if(game===2){await click(page,'inspect');await click(page,'choose-key',await page.locator('.edu-keyrack strong').textContent());await click(page,'door');}
+    if(game===10){await page.waitForFunction(()=>{const rail=document.querySelector('.edu-crane'),a=rail.querySelector('i').getBoundingClientRect(),b=rail.querySelector('b').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2)<5;});await page.locator('[data-edu=place]').dispatchEvent('click');}
+    if(game===11){for(const tile of await page.locator('[data-edu=rotate]').all()){if((await tile.getAttribute('aria-label')).includes('رأسية'))await tile.click();}await click(page,'connect');}await solve(page,q);}
     await page.waitForFunction(()=>!document.querySelector('.edu-online-shell[disabled]'));
     const state=await snapshot(id),receipt=state.me.receipts.find(x=>x.id===q.id);assert.ok(receipt,`receipt ${game}/${pos}`);assert.equal(receipt.correct,true,`correct ${game}/${pos}`);
     if(pos+1<questions.length&&game!==9)await click(page,'next');

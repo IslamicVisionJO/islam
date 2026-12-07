@@ -15,8 +15,8 @@ try{
   await page.locator('[data-arcade-game='+id+']').click();
   const modal=page.locator('dialog.arcade-modal');
   await modal.locator('[name=level]').selectOption(level);
-  await modal.locator('[type=submit]').click();await modal.getByRole('button',{name:'ابدأ اللعب',exact:true}).click();
-  await modal.locator('.answers button').first().click();await modal.getByRole('button',{name:'متابعة اللعب'}).click();
+  await modal.locator('[type=submit]').click();await modal.locator('canvas').waitFor();
+  assert.ok(await modal.locator('.veil').isHidden());
   await modal.locator('.pad button').first().click();await modal.locator('[data-action=pause]').click();
   await modal.getByRole('button',{name:'إنهاء الجولة',exact:true}).click();await modal.getByText('حُفظت نتيجة الجولة.').waitFor();
   assert.ok(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
@@ -27,6 +27,6 @@ try{
  await page.setViewportSize({width:1280,height:800});
  await page.goto(base+'arcade/offline.html');await page.context().setOffline(true);
  await page.getByRole('button',{name:'حُرّاس المدار'}).click();await page.locator('[type=submit]').click();
- await page.getByRole('button',{name:'ابدأ اللعب',exact:true}).click();assert.equal(await page.locator('.answers button').count(),4);
+ await page.locator('canvas').waitFor();assert.ok(await page.locator('.veil').isHidden());
  assert.deepEqual(errors,[]);console.log('PASS 12 game/level rounds, mobile controls, educational feedback, account history after reload, standalone offline play');
 }finally{await browser.close();}

@@ -26,8 +26,8 @@ const Wall=(()=>{
  const onlineMatchButton='<button type="button" class="btn btn-outline" data-action="navigate" data-page="wall-online">تحدّ صديقك أونلاين</button>';
  function setup(){
   return `<section class="wall-lobby surface panel"><div class="wall-lobby-title"><span aria-hidden="true">▦</span>
-   <h2>كم سؤالًا تجيب قبل أن يصل الجدار؟</h2></div>
-   <p>كل إجابة صحيحة تكسبك 100 نقطة وتدفع الجدار إلى الأعلى. عند الخطأ يتسارع، وتتوقف حركته أثناء قراءة التفسير.</p>
+   <h2>هل تتجاوز الحواجز قبل وصول الجدار؟</h2></div>
+   <p>اختر مسارك بالسهمين أو اللمس لتتفادى الحاجز وتصل إلى بوابة السؤال. كل إجابة صحيحة تكسبك 100 نقطة وتدفع الجدار إلى الأعلى. عند الخطأ يتسارع، وتتوقف حركته أثناء قراءة التفسير.</p>
    <div class="wall-settings">${select('wall-unit','الوحدة',[['all','جميع وحدات السنة الثانية'],['s1_all','جميع وحدات السنة الأولى'],...S.units.map(u=>[u.id,unitLabel(u)])],unit)}
    ${select('wall-lesson','الدرس',[['all',unit==='all'?'جميع الدروس':'جميع دروس الوحدة'],...S.units.filter(u=>unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit).flatMap(u=>u.lessons.map(l=>[l.id,l.name]))],lesson)}
    ${select('wall-level','المستوى',Object.entries(levels),level)}</div>
@@ -65,10 +65,10 @@ const Wall=(()=>{
    ${r.streak===3?'<p>سلسلة 3 • +50 نقطة</p>':r.streak===5?'<p>سلسلة 5 • +100 نقطة وتراجع إضافي للجدار</p>':r.streak===10?'<p>سلسلة 10 • تجميد الجدار 3 ثوانٍ بعد المتابعة</p>':''}
    <div>${btn('next','متابعة',busy)}</div></div>`;
   }else if(countdown)body='<p class="wall-countdown" aria-live="polite" id="wall-countdown"></p>';
-  else body=q?`<div class="wall-question"><p>ضع دائرة حول رمز الإجابة الصحيحة${context?' · '+e(context):''}</p><h3>${e(q.prompt)}</h3><div class="wall-answers">${q.options.map((o,i)=>`<button type="button" class="wall-choice" data-wall="answer" data-value="${e(o.id)}" ${busy?'disabled':''}><b>${letters[i]}</b><span>${e(o.text)}</span></button>`).join('')}</div></div>`:'';
+  else body=q?`<div class="wall-question" ${WallRunner.stage(r).gate?'':'hidden'}><p>ضع دائرة حول رمز الإجابة الصحيحة${context?' · '+e(context):''}</p><h3>${e(q.prompt)}</h3><div class="wall-answers">${q.options.map((o,i)=>`<button type="button" class="wall-choice" data-wall="answer" data-value="${e(o.id)}" ${busy?'disabled':''}><b>${letters[i]}</b><span>${e(o.text)}</span></button>`).join('')}</div></div>`:'';
   return `<section class="wall-play">
    <div class="wall-hud"><span>النقاط <b>${nf(r.score)}</b></span><span>السلسلة <b>${nf(r.streak)}</b></span><span>السرعة <b>${nf(Math.round(r.speed*100))}٪/ث</b></span><span>السؤال <b>${nf(r.index+1)} من ${nf(r.total)}</b></span></div>
-   <div class="wall-arena" data-danger="green" data-response="${r.phase==='feedback'?(r.feedback.correct?'push':'hit'):''}" aria-hidden="true">
+   ${WallRunner.markup(r)}<div class="wall-arena" data-danger="green" data-response="${r.phase==='feedback'?(r.feedback.correct?'push':'hit'):''}" aria-hidden="true">
     <div class="wall-vault"><i></i><i></i><i></i></div>
     <div class="wall-stones"><i></i><i></i><i></i></div><div class="wall-line-guide"></div><div class="wall-danger-line"></div>
    </div>
@@ -87,11 +87,11 @@ const Wall=(()=>{
   if(!arena||!r)return;
   const stone=arena.querySelector('.wall-stones'),label=document.getElementById('wall-danger-label'),time=document.getElementById('wall-time');
   const counter=document.getElementById('wall-countdown'),clearance=document.getElementById('wall-clearance');
-  let lastPercent=-1,lastSecond=-1;
+  const run=WallRunner.bind(r);let lastPercent=-1,lastSecond=-1;
   function tick(){
    if(!isCurrent()||!arena.isConnected)return;
    const seconds=clock(),p=WallRules.project(r,seconds);
-   stone.style.transform=`translateY(${p.height*100}cqh)`;
+   run(p,seconds);stone.style.transform=`translateY(${p.height*100}cqh)`;
    const band=p.height<.42?'green':p.height<.65?'yellow':p.height<.84?'orange':'red';
    if(arena.dataset.danger!==band)arena.dataset.danger=band;
    const text=r.phase==='playing'&&r.freeze>seconds&&r.delay<=seconds?'الجدار مجمّد':p.height<.42?'الخطورة منخفضة':p.height<.65?'الخطورة متوسطة':p.height<.84?'اقترب الجدار':'خطر وشيك';
@@ -137,7 +137,7 @@ const Wall=(()=>{
  }
  async function start(server){
   if(pending||round)return;
-  const token=scope;pending=true;message='';
+  WallRunner.reset();const token=scope;pending=true;message='';
   try{
    if(server&&firstScope(unit))throw Error('السنة الأولى متاحة للتدريب المحلي فقط.');
    if(server){

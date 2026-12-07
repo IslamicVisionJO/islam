@@ -23,7 +23,7 @@ export function runSolo(panel,host){
  panel.innerHTML=`<header class="toolbar"><button data-action="pause">إيقاف مؤقت</button><h1>${games[game].title}</h1><b data-clock></b></header>
  <div class="arena"><div class="stage"><canvas width="360" height="480" tabindex="0" aria-label="لوحة اللعب"></canvas><div class="veil"></div></div>
  <aside class="cockpit"><div class="scoreline"><span>النقاط <strong data-score>0</strong></span><span>${levels[level]}</span></div>
- <section class="mission"><h2>${mission.objective}</h2><div><progress data-mission max="${target}" value="0"></progress><b data-progress>0 / ${target}</b></div></section><p class="tip"></p><div class="pad"></div><details><summary>الصوت</summary><label>مستوى الصوت<input data-volume type="range" min="0" max="100" value="${Math.round(initialVolume*100)}"></label><label ${game==='tiles'?'':'hidden'}><input type="checkbox" data-notes ${host.muted?'':'checked'}> نغمات البلاطات</label><label><input type="checkbox" data-fx ${host.muted?'':'checked'}> مؤثرات اللعب</label></details></aside></div>`;
+ <section class="mission"><h2>${mission.objective}</h2><div><progress data-mission max="${target}" value="0"></progress><b data-progress>0 / ${target}</b></div></section><p class="tip"></p><output data-reward aria-live="polite"></output><div class="pad"></div><details><summary>الصوت</summary><label>مستوى الصوت<input data-volume type="range" min="0" max="100" value="${Math.round(initialVolume*100)}"></label><label ${game==='tiles'?'':'hidden'}><input type="checkbox" data-notes ${host.muted?'':'checked'}> نغمات البلاطات</label><label><input type="checkbox" data-fx ${host.muted?'':'checked'}> مؤثرات اللعب</label></details></aside></div>`;
  const $=s=>panel.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),veil=$('.veil');
  const clock=$('[data-clock]'),scoreNode=$('[data-score]'),progress=$('[data-mission]'),progressText=$('[data-progress]');
  const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
@@ -41,21 +41,26 @@ export function runSolo(panel,host){
   last=performance.now();wake();
   timeLeft={easy:35,medium:28,hard:22}[level];lastAsk=elapsed;
   overlay('تحدّي المعرفة',q.prompt);const options=document.createElement('div');options.className='answers';
-  q.options.forEach((t,i)=>options.append(button('أبجد'[i]+' · '+t,()=>answer(i))));veil.append(options);
+  q.options.forEach((t,i)=>options.append(button('أبجد'[i]+' · '+t,()=>answer(i))));veil.append(options,button('تجاوز ومتابعة اللعب',()=>answer(null)));
  }
  function answer(choice){
   if(phase!=='question')return;phase='feedback';const q=questions[index++],correct=choice===q.correct;
   records.push({q,choice,correct});streak=correct?streak+1:0;best=Math.max(best,streak);
   if(correct){correctCount++;engine.reward(game==='space'?0:index);}audio.play(correct?'correct':'wrong');
-  overlay(correct?'✓ إجابة صحيحة':choice===null?'انتهى وقت السؤال':'✕ الإجابة الصحيحة',q.options[q.correct]);
-  if(correct){const reward=document.createElement('strong');reward.className='reward';reward.textContent=mission.reward;veil.append(reward);}
-  const reason=document.createElement('p');reason.textContent=q.explanation+' · ص '+q.pages.join('، ');veil.append(reason,button('متابعة اللعب',resumePlay));
-  if(host.userId)veil.append(button('الإبلاغ عن السؤال',()=>{
-   const input=document.createElement('textarea');input.maxLength=400;input.placeholder='ما الذي يحتاج إلى تصحيح؟';input.setAttribute('aria-label',input.placeholder);
-   const status=document.createElement('small');const send=document.createElement('button');send.textContent='إرسال البلاغ';
-   send.onclick=async()=>{if(input.value.trim().length<3){status.textContent='أضف وصفًا للمشكلة.';return;}send.disabled=true;try{await host.rpc('arcade_social',{p_action:'report',p_data:{question:q.id,note:input.value.trim()}});input.remove();send.remove();status.textContent='استُلم البلاغ.';}catch{status.textContent='تعذّر إرسال البلاغ.';send.disabled=false;}};
-   veil.append(input,send,status);
-  }));
+  const note=$('[data-reward]');
+  note.replaceChildren(document.createTextNode(correct?mission.reward:'الإجابة الصحيحة: '+q.options[q.correct]));
+  note.title=q.explanation+' · ص '+q.pages.join('، ');
+  if(host.userId){
+   const report=button('الإبلاغ عن السؤال',()=>{
+    pause();
+    const input=document.createElement('textarea');input.maxLength=400;input.placeholder='سبب البلاغ';veil.append(input);
+    veil.append(button('إرسال البلاغ',async()=>{
+     if(input.value.trim().length<3)return;
+     try{await host.rpc('arcade_social',{p_action:'report',p_data:{question:q.id,note:input.value.trim()}});note.textContent='استُلم البلاغ.';}catch{note.textContent='تعذر إرسال البلاغ.';}
+    }));
+   });note.append(report);
+  }
+  resumePlay();
  }
  function pause(){
   if(!['play','question'].includes(phase))return;prior=phase;phase='paused';release();
@@ -64,7 +69,7 @@ export function runSolo(panel,host){
  }
  function finish(reason){
   if(phase==='result'||closed)return;phase='result';release();cancelAnimationFrame(raf);
-  const correct=records.filter(r=>r.correct).length,score=engine.score+correct*100,win=reason==='time'&&correct>0&&engine.score>0;
+  const correct=records.filter(r=>r.correct).length,score=engine.score+correct*100,win=reason==='time'&&(completedMission||engine.score>0);
   const xp=reason==='exit'?0:Math.min(30,correct*3+Math.min(correct,Math.floor(engine.score/100)));
   const result={id,at:new Date().toISOString(),game,score,correct,answered:records.length,best,win,xp,mission:completedMission};
   audio.play(win?'win':'end');
@@ -95,7 +100,7 @@ export function runSolo(panel,host){
       if(value===target&&!completedMission){completedMission=true;progress.closest('section').classList.add('complete');audio.play('level');}
     }
     if(engine.over||elapsed>=duration){finish(engine.over?'loss':'time');return;}
-    if(engine.checkpoint>lastCheckpoint||(game!=='tiles'&&elapsed-lastAsk>=35)){
+    if(elapsed-lastAsk>=8&&(engine.checkpoint>lastCheckpoint||elapsed-lastAsk>=22)){
      lastCheckpoint=engine.checkpoint;lastAsk=elapsed;if(index<questions.length)ask();
     }
    }
@@ -130,11 +135,8 @@ export function runSolo(panel,host){
  window.addEventListener('blur',pause,listeners);
  $('[data-action=pause]').onclick=pause;
  panel.addEventListener('input',()=>{if($('[data-volume]'))audio.set(+$('[data-volume]').value/100,$('[data-notes]').checked,$('[data-fx]').checked);},listeners);
- engine.draw(ctx,canvas.width,canvas.height);overlay(mission.title,games[game].tip);
- const art=document.createElement('img');art.src=cover;art.alt='';art.className='stage-poster';veil.prepend(art);
- const goal=document.createElement('strong');goal.textContent=mission.objective+' · '+target+' '+mission.unit;veil.append(goal);
- const briefing=document.createElement('p');briefing.textContent=mission.tactic+' للفوز، اصمد حتى النهاية واجمع نقاط لعب وأجب إجابة صحيحة.';veil.append(briefing);
- veil.append(button('ابدأ اللعب',()=>{audio.unlock();audio.play('start');ask();}));
+ engine.draw(ctx,canvas.width,canvas.height);
+ audio.unlock();audio.play('start');resumePlay();
  setText(clock,duration+' ث');
  return ()=>{closed=true;life.abort();release();cancelAnimationFrame(raf);audio.close();};
 }

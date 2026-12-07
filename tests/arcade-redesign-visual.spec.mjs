@@ -81,17 +81,7 @@ async function check(width,height){
    const id='practice-'+name,selector='[data-arcade="'+n+'"]',row=await card(id,selector);
    await tap(selector);await tap('[data-ac=start]');
    const question=page.locator('.arcade-dialog [data-question]');
-   const prompt=await question.locator('h3').innerText();
-   const correct=await page.evaluate(prompt=>{
-    const q=S.valid.find(q=>q.type==='multiple_choice'&&q.prompt===prompt);
-    return q.payload.options.find(o=>o.id===q.answer.option_id).text;
-   },prompt);
-   const opts=question.getByRole('button'),texts=await opts.allTextContents();
-   const correctIndex=texts.findIndex(t=>t.slice(3)===correct);assert.notEqual(correctIndex,-1);
-   const chooseCorrect=width===390;
-   await opts.nth(chooseCorrect?correctIndex:(correctIndex+1)%4).click();
-   await question.locator(chooseCorrect?'.correct':'.wrong').waitFor();row.answer=chooseCorrect?'correct':'incorrect';
-   await page.getByRole('button',{name:'متابعة اللعب'}).click();
+   assert.ok(await question.isHidden());
    await tap('[data-ac=up]');await page.waitForTimeout(320);
    await capture(id,'dialog.arcade-dialog');
    await tap('[data-ac=pause]');await tap('[data-ac=pause]');await tap('[data-ac=close]');
@@ -100,15 +90,7 @@ async function check(width,height){
   for(const name of kindNames){
    const id='ranked-'+name,selector='[data-arcade-game="'+name+'"]',row=await card(id,selector);
    await tap(selector);await tap('.arcade-modal [type=submit]');
-   await page.locator('dialog.arcade-modal').getByRole('button',{name:'ابدأ اللعب',exact:true}).click();
-   const prompt=await page.locator('.veil p').first().innerText();
-   const q=bank.questions.find(q=>q.prompt===prompt);
-   const choices=page.locator('.answers button'),txt=await choices.allTextContents();
-   const correctIndex=txt.findIndex(t=>t.split(' · ').slice(1).join(' · ')===q.options[q.correct]);
-   assert.notEqual(correctIndex,-1);const chooseCorrect=width===390;
-   await choices.nth(chooseCorrect?correctIndex:(correctIndex+1)%4).click();
-   assert.ok((await page.locator('.veil h2').innerText()).startsWith(chooseCorrect?'✓':'✕'));
-   row.answer=chooseCorrect?'correct':'incorrect';await page.locator('dialog.arcade-modal').getByRole('button',{name:'متابعة اللعب'}).click();
+   assert.ok(await page.locator('.veil').isHidden());
    await tap('.pad button');await page.waitForTimeout(320);
    await capture(id,'dialog.arcade-modal');await tap('[data-action=pause]');
    await page.locator('dialog.arcade-modal').getByRole('button',{name:'إنهاء الجولة',exact:true}).click();await page.getByText('حُفظت نتيجة الجولة.').waitFor();
