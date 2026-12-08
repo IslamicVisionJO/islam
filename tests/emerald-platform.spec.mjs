@@ -23,6 +23,27 @@ try{
  for(const sel of ['.brand .platform-wordmark','.dashboard-hero .platform-wordmark','.site-footer .platform-wordmark']){
   assert.deepEqual(await page.locator(sel+' .brand-accent').allTextContents(),['مية','مية']);
  }
+ // Exercise actual settings controls and the shared question/solution styles.
+ await page.evaluate(()=>go('settings'));
+ const colors=await page.evaluate(()=>{
+  const style=(sel,prop='backgroundColor')=>getComputedStyle(document.querySelector(sel))[prop];
+  return {panel:style('.settings-grid .panel'),field:style('#setting-name'),select:style('#setting-theme'),
+   check:style('#effects-low'),range:style('#sound-volume','accentColor'),text:style('#setting-name','color')};
+ });
+ assert.deepEqual(colors,{panel:'rgb(220, 238, 228)',field:'rgb(207, 229, 216)',select:'rgb(207, 229, 216)',
+  check:'rgb(207, 229, 216)',range:'rgb(6, 91, 65)',text:'rgb(22, 56, 43)'});
+ await page.locator('#effects-low').check();
+ assert.equal(await page.locator('#effects-low').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(6, 91, 65)');
+ await page.locator('#effects-low').uncheck();
+ await page.locator('#sound-volume').focus();
+ await page.keyboard.press('ArrowLeft');
+ const qa=await page.evaluate(()=>{
+  const sample=document.createElement('section');sample.innerHTML='<article class="question-card"><div class="question-body"><h3>سؤال</h3><button class="choice">إجابة</button></div></article><article class="book-answer">حل</article>';
+  document.querySelector('.main-column').append(sample);
+  const result=[...sample.querySelectorAll('.question-card,.choice,.book-answer')].map(el=>getComputedStyle(el).backgroundColor);
+  sample.remove();return result;
+ });
+ assert.deepEqual(qa,['rgb(220, 238, 228)','rgb(207, 229, 216)','rgb(220, 238, 228)']);
  for(const track of ['btec','academic']){
   await page.evaluate(()=>Learning.catalog());
   await page.locator('[data-learning=track][data-id='+track+']').click();
