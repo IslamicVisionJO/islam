@@ -251,7 +251,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
 .arcade-dialog .game-scope-picker select{width:100%;max-width:100%}
 
 /* Uniform dark emerald actions, matching the reference ranking button.
-   Leave noninteractive surfaces, palette swatches and semantic game states intact. */
+   Leave navigation (including mobile and scrim), noninteractive surfaces, palette swatches and semantic game states intact. */
 @media screen {
  :root[data-emerald=true] {--action-bg:#075c43;--action-fg:#ffffff;--action-hover:#064b36;--action-border:#064b36}
  :root[data-emerald=true] :is(button,a.btn,a.text-link,a[data-action],[role=button],summary,select,input[type=button],input[type=submit],input[type=reset]):not(:where(.sidebar,.sidebar *, .mobile-bottom,.mobile-bottom *, .menu-scrim)):not(.color-swatch,.btn-danger,.correct,.incorrect,.wrong,.is-correct,.is-wrong,.is-incorrect,[data-gate=false],[data-gate=true]) {
