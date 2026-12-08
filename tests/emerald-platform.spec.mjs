@@ -59,6 +59,8 @@ try{
  // Every game card offers a lesson picker, including the three physical games and wall.
  await page.evaluate(()=>go('educational'));
  assert.equal(await page.locator('.edu-catalog [data-game-scope]').count(),17);
+ await page.locator('#edu-lesson').selectOption('u01_l01');
+ assert.equal(await page.locator('[data-game-scope="edu-0"]').inputValue(),'u01|u01_l01');
  await page.locator('[data-game-scope="arcade-0"]').selectOption('s1_u01|s1_u01_l01');
  assert.equal(await page.locator('#edu-unit').inputValue(),'s1_u01');
  assert.equal(await page.locator('#edu-lesson').inputValue(),'s1_u01_l01');
