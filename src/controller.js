@@ -301,6 +301,7 @@ async function onAction(btn){const action=btn.dataset.action;if(action==='writer
  case 'colors-close':closeHeaderColors(true);break;
  case 'colors-reset':await saveHeaderColor(btn.dataset.target,'');break;
  case 'navigate':
+  if(btn.dataset.gameUnit&&btn.dataset.gameLesson){if(btn.dataset.page==='wall')Wall.setScope(btn.dataset.gameUnit,btn.dataset.gameLesson);if(btn.dataset.page==='wall-online')WallMatch.setScope(btn.dataset.gameUnit,btn.dataset.gameLesson);}
   if(btn.dataset.page==='academic-semester')AcademicSemester.open();
   else if(btn.dataset.page==='learning')Learning.catalog();
   else if(btn.dataset.page==='units')Learning.questionsCatalog();

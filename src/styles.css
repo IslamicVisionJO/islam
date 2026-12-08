@@ -244,3 +244,8 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
  :root[data-emerald=true] :is(.main-column,.modal,.public-section) :is(input[type=checkbox],input[type=radio],input[type=range]) {appearance:auto;-webkit-appearance:auto;forced-color-adjust:auto}
  :root[data-emerald=true] :is(.main-column,.modal,.public-section) :is(input[type=checkbox],input[type=radio])::before {content:none}
 }
+
+/* Shared lesson source picker on every game card, and in arcade setup. */
+.game-scope-picker{display:grid;gap:5px;font-weight:750;font-size:.85rem;min-width:0;margin-block:6px}
+.game-scope-picker select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.arcade-dialog .game-scope-picker select{width:100%;max-width:100%}
