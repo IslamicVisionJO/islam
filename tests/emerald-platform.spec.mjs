@@ -18,6 +18,8 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base);
  await page.waitForFunction(()=>S.ready);
+ // Keep all historical exact-color checks for the selectable legacy emerald palette.
+ await page.evaluate(()=>{S.settings.theme='light';S.settings.backgroundColor='#10b982';S.settings.sidebarColor='#102a24';render();});
  assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(16, 185, 130)');
  assert.equal(await page.locator('.sidebar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 42, 36)');
  for(const sel of ['.brand .platform-wordmark','.dashboard-hero .platform-wordmark','.site-footer .platform-wordmark']){

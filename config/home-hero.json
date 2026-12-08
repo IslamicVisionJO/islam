@@ -1,11 +1,11 @@
 {
-  "src": "assets/home-hero-v2.webp",
-  "width": 2172,
-  "height": 501,
+  "src": "assets/home-hero-v3.webp",
+  "width": 2048,
+  "height": 684,
   "pending": {
-    "src": "assets/home-hero-v3.webp",
-    "width": 2048,
-    "height": 684,
-    "sha256": "50b2ee858132d70fc18c5e032bebca2ae54c652c59e08e742acf1ee658e65cab"
+    "src": "assets/home-hero-v4.webp",
+    "width": 1600,
+    "height": 533,
+    "sha256": "8e2d62539aadf267afef7664c27cbd927c3677c057e026d3269e81d960a6e329"
   }
 }

@@ -292,7 +292,7 @@ async function saveHeaderColor(key,color){
  try{await saveState();}catch(error){S.settings[key]=previous;throw error;}
  finally{render();if(S.colorsOpen)document.querySelector('#header-colors .color-swatch[aria-pressed="true"]')?.focus({preventScroll:true});}
 }
-async function saveSettings(){S.profile.name=document.getElementById('setting-name')?.value.trim().slice(0,32)||'طالب';S.settings.theme=document.getElementById('setting-theme')?.value||'dark';S.settings.sounds=!!document.getElementById('setting-sounds')?.checked;for(const d of DIFFICULTIES)S.settings.timers[d]=document.getElementById(`timer-${d}`)?.value||'default';await saveState();render();notify('تم حفظ الإعدادات.');}
+async function saveSettings(){S.profile.name=document.getElementById('setting-name')?.value.trim().slice(0,32)||'طالب';const nextTheme=document.getElementById('setting-theme')?.value||'heritage';if(nextTheme==='heritage'&&S.settings.theme!==nextTheme)S.settings.backgroundColor='';S.settings.theme=nextTheme;S.settings.sounds=!!document.getElementById('setting-sounds')?.checked;for(const d of DIFFICULTIES)S.settings.timers[d]=document.getElementById(`timer-${d}`)?.value||'default';await saveState();render();notify('تم حفظ الإعدادات.');}
 async function replay(){const r=S.finished||S.results.at(-1);if(!r)return go('challenges');if(r.mode==='exam')return setup('exam');if(r.mode==='mistakes')return setup('mistakes');if(r.mode==='daily'||r.mode==='weekly')return setup(r.mode);await createSession(r.mode,r.lessonId||S.lessonId,r.difficulty,r.scope||'all',r.requestedCount||10,r.players||S.players,r.timerSeconds??S.roundTimer);}
 async function onAction(btn){const action=btn.dataset.action;if(action==='writer-retry'){location.reload();return;}if(S.writerBlocked||S.writerSuspended)return;if(action.startsWith('online-')){await Online.action(btn);return;}switch(action){
  case 'colors-toggle':S.colorsOpen=!S.colorsOpen;render();if(S.colorsOpen)document.querySelector('#header-colors .color-swatch[tabindex="0"]')?.focus({preventScroll:true});break;
@@ -369,7 +369,7 @@ async function onAction(btn){const action=btn.dataset.action;if(action==='writer
 document.addEventListener('click',event=>{if(S.colorsOpen&&!event.target.closest('.appearance-picker'))closeHeaderColors();const b=event.target.closest('[data-action]');if(!b||b.disabled)return;if(b.classList.contains('modal-backdrop')&&event.target.closest('.modal'))return;event.preventDefault();onAction(b).catch(error=>{console.warn(error.message);notify('تعذر تنفيذ الإجراء: '+error.message);});});
 
 document.addEventListener('input',event=>{
- if(event.target?.id==='setting-theme')applyAppearance({...S.settings,theme:event.target.value});
+ if(event.target?.id==='setting-theme')applyAppearance({...S.settings,theme:event.target.value,backgroundColor:event.target.value==='heritage'&&S.settings.theme!=='heritage'?'':S.settings.backgroundColor});
 });
 document.addEventListener('submit',event=>{if(event.target?.id!=='setup-form')return;event.preventDefault();startForm().catch(error=>notify('تعذر بدء الجولة: '+error.message));});
 document.addEventListener('change',async event=>{try{const t=event.target;

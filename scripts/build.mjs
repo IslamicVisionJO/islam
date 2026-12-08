@@ -121,15 +121,15 @@ for(const name of await readdir(outputDir)){
 const brandWordmark='<span class="platform-wordmark">التربية الإسلا<span class="brand-accent">مية</span> برؤية رق<span class="brand-accent">مية</span></span>';
 const code = `const BRAND_WORDMARK=${JSON.stringify(brandWordmark)}; const REVISION_CATALOG=${JSON.stringify(revision.catalog)}; const LESSON_FILES=${JSON.stringify(lessonFiles)}; const OFFLINE_REVISION=null; const ACADEMIC_MEMORIZATION=${JSON.stringify(academicMemorization)}; const ACADEMIC_RESOURCES=${JSON.stringify(academicResources)}; const ACADEMIC_SEMESTER=${JSON.stringify(academicSemester)}; const ACADEMIC_STUDY=${JSON.stringify(academicStudy)};\nconst ARCADE_QUESTIONS=${JSON.stringify(JSON.parse(await read("public/arcade/bank.json")).questions)}; const WALL_QUESTION_IDS=${JSON.stringify(wallIds)}; const KNOWLEDGE_TOPICS=${JSON.stringify(knowledgeTopics)};\nconst SITE_SHARE=${JSON.stringify(await buildSiteShare(root))};\n${vendor.outputFiles[0].text}\nconst REFINED_BANK_RELEASE=${Boolean(release)}; const MINISTERIAL_REVIEW=${JSON.stringify(ministerialQuestions ? {} : null)}; const BOOK_SOLUTIONS=${JSON.stringify(bookSolutions.lessons)}; const HOME_HERO=${JSON.stringify(homeHero)}; const COMPENDIUM_EXAM=${JSON.stringify(compendiumExam)}; const LEARNING_DATA=${JSON.stringify(learning,(key,value)=>['questionImages','answerImages'].includes(key)?undefined:value)}; const FIRST_BTEC_LESSONS=${JSON.stringify(firstBtecLessons)}; const LOCAL_REVIEW=${reviewPreview}; const MEDIA_CONFIG=${JSON.stringify(media)}; const LESSON_SUMMARIES=${JSON.stringify(summaries)}; const LESSON_GUIDES=${JSON.stringify(guides)};\nconst AUTH_CONFIG=${JSON.stringify(authConfig)};\nconst EMBEDDED_LESSONS=${JSON.stringify(lessons)};\nconst EMBEDDED_QUESTIONS=${JSON.stringify(runtimeQuestions)};\n${sources.join('\n')}`;
 new vm.Script(code, { filename: 'app.bundle.js' });
-const css = (await Promise.all(['styles','educational-boards','educational-scenes','learning','qr','knowledge','knowledge-admin','wall','academic-semester'].map(name=>read(`src/${name}.css`)))).join('\n');
+const css = (await Promise.all(['styles','educational-boards','educational-scenes','learning','qr','knowledge','knowledge-admin','wall','academic-semester','heritage'].map(name=>read(`src/${name}.css`)))).join('\n');
 // Inline the canonical brand icon so Pages and the standalone HTML need no asset request.
 const favicon = 'data:image/svg+xml,' + encodeURIComponent(await read('assets/favicon.svg'));
 const html = `<!doctype html>
-<html lang="ar" dir="rtl" data-theme="light" data-emerald="true">
+<html lang="ar" dir="rtl" data-theme="dark" data-emerald="false" data-heritage="true">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10b982">
+<meta name="theme-color" content="#0a211b">
 <meta name="description" content="التربية الإسلامية برؤية رقمية، بإشراف الأستاذ محمد الطميزي. مادة التربية الإسلامية | الثاني ثانوي BTEC. إنشاء الطالب أيوب محمد البطوش.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" sizes="any" href="${favicon}">
@@ -137,7 +137,7 @@ const html = `<!doctype html>
 <style>${css.replace(/<\/style/gi, '<\\/style')}</style>
 </head>
 <body>${reviewPreview ? '<aside class="review-preview-banner" role="note">نسخة مراجعة محلية · أسئلة مرشحة بانتظار اعتماد المعلم</aside>' : ''}
-<div id="app"><div class="fatal"><h1>${brandWordmark}</h1><p>جارٍ تحميل المنصة…</p></div></div>
+<div id="app"><div class="fatal platform-loading" role="status" aria-live="polite"><div class="heritage-loader" aria-hidden="true"></div><h1>${brandWordmark}</h1><p>جارٍ تحميل المنصة…</p></div></div>
 <noscript>يرجى تفعيل JavaScript لتشغيل التحديات وتسجيل الدخول.</noscript>
 <script>${code.replace(/<\/script/gi, '<\\/script')}</script>
 </body>
@@ -182,6 +182,9 @@ if (reviewPreview) {
   await import('./build-wall-setup.mjs');
 
   await cp(path.join(root,'public'),path.join(root,'dist'),{recursive:true});
+  // A public, non-secret marker lets live checks identify the exact deployed revision.
+  const sourceCommit=/^[0-9a-f]{40}$/i.test(process.env.GITHUB_SHA||'')?process.env.GITHUB_SHA:null;
+  await writeFile(path.join(root,'dist','release.json'),JSON.stringify({sourceCommit,theme:'heritage',banner:homeHero.src||null})+'\n');
   await writeGameUpdateGuide(root);
   await rm(path.join(root,'dist/vendor/pdfjs'),{recursive:true,force:true});
 }
