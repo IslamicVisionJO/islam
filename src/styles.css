@@ -180,7 +180,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
 /* Platform identity: emerald is the new-account palette, independent from saved light/dark choices. */
 :root{--brand-accent:#ff9ba7;--sidebar-brand-accent:#ff9ba7}
 :root[data-theme=light]{--brand-accent:#870b22}
-:root[data-emerald=true]{--bg:#10b982;--side:#102a24;--panel:#dceee4;--panel2:#cfe5d8;--fg:#16382b;--sub:#244b3a;--muted:#3f6151;--line:#2f7f5d;--green:#065b41;--green2:#075c43;--gold:#654000;--gold2:#754b00;--red:#870b22;--brand-accent:#79091e;--shadow:0 12px 34px #102a2426}
+:root[data-emerald=true]{--bg:#10b982;--side:#102a24;--panel:var(--bg);--panel2:var(--bg);--fg:#102a24;--sub:#102a24;--muted:#143d30;--line:#064b36;--green:#065b41;--green2:#075c43;--gold:#432b00;--gold2:#432b00;--red:#5c0718;--brand-accent:#5c0718;--shadow:0 12px 34px #102a2426}
 .platform-wordmark,.platform-wordmark .brand-accent{display:inline;font:inherit;line-height:inherit;letter-spacing:normal}
 .platform-wordmark .brand-accent{color:var(--brand-accent)}
 .sidebar .platform-wordmark,.auth-story .platform-wordmark{color:inherit;font:inherit;display:inline}
@@ -200,7 +200,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
 /* Emerald screen surfaces: keep authored game art, print and QR contrast intact. */
 @media screen {
  :root[data-emerald=true] {
-  --surface-hover:#c4dfd0;--field-bg:var(--panel2);--field-border:var(--line);
+  --surface-hover:var(--bg);--field-bg:var(--bg);--field-border:var(--line);
   --focus-ring:#075c43;
  }
  :root[data-emerald=true] :is(.main-column,.modal,.header-colors,.public-section) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden]),select,textarea) {
@@ -215,7 +215,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}button,inpu
  :root[data-emerald=true] :is(.main-column,.modal,.header-colors,.public-section) :is(.btn-outline,.btn-secondary,.btn-light,.icon-btn) {
   background:var(--panel2);color:var(--fg);border-color:var(--line);
  }
- :root[data-emerald=true] :is(.main-column,.modal,.header-colors,.public-section) :is(.btn-outline,.btn-secondary,.btn-light,.icon-btn):hover:not(:disabled) {background:var(--surface-hover)}
+ :root[data-emerald=true] :is(.main-column,.modal,.header-colors,.public-section) :is(.btn-outline,.btn-secondary,.btn-light,.icon-btn):hover:not(:disabled) {background:var(--surface-hover);box-shadow:inset 0 0 0 1px var(--focus-ring)}
  :root[data-emerald=true] :is(.main-column,.modal,.public-section) :is(input[type=checkbox],input[type=radio]) {
   appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;
   flex:0 0 auto;width:21px;height:21px;min-height:21px;padding:0;
