@@ -24,6 +24,7 @@ try{
   assert.deepEqual(await page.locator(sel+' .brand-accent').allTextContents(),['مية','مية']);
  }
  // The uniform action theme must never recolor navigation or override its active state.
+ const savedSidebar=await page.evaluate(()=>{const old=S.settings.sidebarColor;S.settings.sidebarColor='';render();return old;});
  await page.locator('.sidebar .nav-item.active').waitFor({state:'visible'});
  const navColors=await page.evaluate(()=>{
   const style=sel=>getComputedStyle(document.querySelector(sel));
@@ -42,7 +43,14 @@ try{
  assert.equal(mobileColors.active,'rgba(0, 0, 0, 0)');
  assert.equal(mobileColors.inactive,'rgba(0, 0, 0, 0)');
  assert.notEqual(mobileColors.activeColor,mobileColors.inactiveColor);
+ // Also check the independent custom sidebar palette, which has its own active background.
+ await page.evaluate(()=>{S.settings.sidebarColor='#ffffff';render();});
+ const customMobile=await page.evaluate(()=>{const s=getComputedStyle(document.querySelector('.mobile-bottom button.active'));return [s.backgroundColor,s.color];});
+ assert.deepEqual(customMobile,['rgb(224, 224, 224)','rgb(0, 0, 0)']);
  await page.setViewportSize({width:1366,height:900});
+ const customDesktop=await page.locator('.sidebar .nav-item.active').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color];});
+ assert.deepEqual(customDesktop,['rgb(224, 224, 224)','rgb(0, 0, 0)']);
+ await page.evaluate(value=>{S.settings.sidebarColor=value;render();},savedSidebar??'');
  // Exercise actual settings controls and the shared question/solution styles.
  await page.evaluate(()=>go('settings'));
  const colors=await page.evaluate(()=>{
