@@ -7,6 +7,7 @@ on:
       - src/arcade-games.js
       - 'src/**.css'
       - '.github/workflows/pages.yml'
+      - 'tests/emerald-platform.spec.mjs'
 permissions:
   actions: read
   contents: read
