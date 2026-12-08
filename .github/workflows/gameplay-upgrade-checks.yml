@@ -26,3 +26,6 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://localhost:4173/islam/ -o /dev/null && break; sleep 1; done
           node tests/emerald-platform.spec.mjs
           node tests/lesson-video-ranking.spec.mjs
+          for year in 1 2; do
+            ARCADE_TEST_URL=http://127.0.0.1:4173/islam/ GAME_YEAR=$year node tests/arcade-practice-results.spec.mjs
+          done

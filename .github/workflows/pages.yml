@@ -9,6 +9,8 @@ on:
       - '.github/workflows/pages.yml'
       - 'tests/emerald-platform.spec.mjs'
       - 'tests/heritage-platform.spec.mjs'
+      - 'tests/arcade-practice-results.spec.mjs'
+      - '.github/workflows/arcade-live-check.yml'
       - 'scripts/build.mjs'
       - 'config/home-hero.json'
       - 'public/assets/home-hero*'
