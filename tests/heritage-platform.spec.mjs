@@ -28,6 +28,8 @@ try{
  assert.ok(contrast(colors['heritage-action'],colors.fg)>=4.5);
  assert.ok(contrast(colors.gold2,colors['heritage-ink'])>=4.5);
  for(const sel of ['.brand .platform-wordmark','.dashboard-hero .platform-wordmark','.site-footer .platform-wordmark'])assert.deepEqual(await page.locator(sel+' .brand-accent').allTextContents(),['مية','مية']);
+ const primary=await page.locator('.dashboard-hero .btn-gold').first().evaluate(el=>{const s=getComputedStyle(el);return {bg:s.backgroundImage,fg:s.color};});
+ assert.match(primary.bg,/linear-gradient/);assert.equal(primary.fg,'rgb(23, 40, 30)');
  await page.locator('.home-hero-banner img').evaluate(img=>img.decode());
  assert.ok(await page.locator('.home-hero-banner img').evaluate(img=>img.naturalWidth===Number(img.getAttribute('width'))&&img.naturalHeight===Number(img.getAttribute('height'))));
  for(const width of [360,768,1366]){

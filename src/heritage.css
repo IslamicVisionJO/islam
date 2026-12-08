@@ -69,8 +69,8 @@
  :root[data-heritage=true] :is(.btn,.icon-btn,.text-link,.learning-tabs button,.auth-tabs button,.segmented button,.study-actions button,.color-targets button,.question-jump button):not(.btn-danger,.correct,.wrong,.incorrect,.is-correct,.is-wrong,.color-swatch):hover:not(:disabled){
   background:var(--heritage-hover);color:var(--fg);border-color:var(--gold2);box-shadow:0 0 16px #e9c47725
  }
- :root[data-heritage=true] :is(.btn-gold,.btn-primary,.auth-submit){background:linear-gradient(125deg,var(--gold2),var(--gold));color:var(--heritage-ink);border-color:var(--gold2)}
- :root[data-heritage=true] :is(.btn-gold,.btn-primary,.auth-submit):hover:not(:disabled){background:var(--gold2);color:var(--heritage-ink)}
+ :root[data-heritage=true] :is(.btn-gold,.btn-primary,.auth-submit){background:linear-gradient(125deg,var(--gold2),var(--gold))!important;color:var(--heritage-ink)!important;border-color:var(--gold2)!important}
+ :root[data-heritage=true] :is(.btn-gold,.btn-primary,.auth-submit):hover:not(:disabled){background:var(--gold2)!important;color:var(--heritage-ink)!important}
  :root[data-heritage=true] :is(.btn,.icon-btn,.learning-tabs button,.auth-tabs button,.segmented button,.study-actions button,.color-targets button,.question-jump button):is([aria-pressed=true],[aria-selected=true],.selected,.current):not(.correct,.wrong,.incorrect,.is-correct,.is-wrong,.color-swatch){outline:2px solid var(--gold2);outline-offset:2px}
  :root[data-heritage=true] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
  :root[data-heritage=true] :is(button,input,select,textarea):disabled{opacity:.68;cursor:not-allowed}
