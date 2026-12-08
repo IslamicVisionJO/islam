@@ -25,3 +25,4 @@ jobs:
           npm start > /tmp/islam-server.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://localhost:4173/islam/ -o /dev/null && break; sleep 1; done
           node tests/emerald-platform.spec.mjs
+          node tests/lesson-video-ranking.spec.mjs

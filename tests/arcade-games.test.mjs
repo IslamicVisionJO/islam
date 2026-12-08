@@ -32,7 +32,7 @@ function run(source){
    const aim=s.aim;h.input("up");check("bubble shot waits for answer",!!h.get().current&&!s.ball);
    h.answer("a");h.answer("a");check("bubble correct shoots chosen direction once",h.get().correct===1&&h.get().score===150&&!!s.ball&&Math.abs(s.ball.vx-Math.cos(aim)*365)<.01);
    s.ball=null;s.grid=Array.from({length:11},()=>Array(8).fill(-1));s.grid[0][0]=s.grid[0][1]=0;h.bubbleSet({x:96,y:25,c:0});check("bubble match",h.get().score>=240);
-   const before=s.grid[0].slice();h.input("down");h.answer("b");check("bubble wrong blocks launch and adds whole row",h.get().wrong===1&&!s.ball&&s.grid[0].every(v=>v>=0)&&JSON.stringify(s.grid[1])===JSON.stringify(before));
+   const current=h.get().state,before=current.grid[0].slice();h.input("down");h.answer("b");check("bubble wrong blocks launch and adds whole row",h.get().wrong===1&&!current.ball&&current.grid[0].every(v=>v>=0)&&JSON.stringify(current.grid[1])===JSON.stringify(before));
   }
   check(i+" resume",h.get().current===null);h.draw();check(i+" canvas draw calls",true);h.finish("done");check(i+" finish",h.get().ended&&!h.get().active);h.close();
  }catch(err){results.push({name:i+" runtime",pass:false,error:String(err)});try{h?.close()}catch{}}}
