@@ -1,6 +1,27 @@
 /* Islamic heritage identity. Visual layer only. No game, account or data changes.
    Central tokens; old emerald, light, dark and user-selected colors remain independent. */
 @media screen {
+ /* Geometry is a permanent identity layer; the heritage flag controls only the default palette. */
+ :root {
+  --heritage-pattern-gold:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c477%22%20stroke-width%3D%22.7%22%20opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M40%201%2051%2029%2079%2040%2051%2051%2040%2079%2029%2051%201%2040%2029%2029Z%22%2F%3E%3Cpath%20d%3D%22M12%2012H68V68H12Z%20M40%2012%2068%2040%2040%2068%2012%2040Z%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heritage-corner-gold:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c477%22%20stroke-width%3D%221.1%22%20opacity%3D%22.6%22%3E%3Cpath%20d%3D%22M1%2079V28Q1%201%2028%201H79%20M8%2058V28Q8%208%2028%208H58%20M0%2035%2035%200%20M8%2043%2043%208%22%2F%3E%3Cpath%20d%3D%22M24%2012%2029%2024%2041%2029%2029%2034%2024%2046%2019%2034%207%2029%2019%2024Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heritage-pattern-ink:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23704b12%22%20stroke-width%3D%22.7%22%20opacity%3D%22.32%22%3E%3Cpath%20d%3D%22M40%201%2051%2029%2079%2040%2051%2051%2040%2079%2029%2051%201%2040%2029%2029Z%22%2F%3E%3Cpath%20d%3D%22M12%2012H68V68H12Z%20M40%2012%2068%2040%2040%2068%2012%2040Z%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heritage-corner-ink:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23704b12%22%20stroke-width%3D%221.1%22%20opacity%3D%22.72%22%3E%3Cpath%20d%3D%22M1%2079V28Q1%201%2028%201H79%20M8%2058V28Q8%208%2028%208H58%20M0%2035%2035%200%20M8%2043%2043%208%22%2F%3E%3Cpath%20d%3D%22M24%2012%2029%2024%2041%2029%2029%2034%2024%2046%2019%2034%207%2029%2019%2024Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heritage-pattern:var(--heritage-pattern-gold);
+  --heritage-corner:var(--heritage-corner-gold);
+  --heritage-ornament:#dfbd78;
+  --heritage-sidebar-corner:var(--heritage-corner-gold);
+  --heritage-sidebar-ornament:#dfbd78;
+ }
+ :root[data-theme=light] {
+  --heritage-pattern:var(--heritage-pattern-ink);
+  --heritage-corner:var(--heritage-corner-ink);
+  --heritage-ornament:#704b12;
+ }
+ :root[data-sidebar-tone=light] {
+  --heritage-sidebar-corner:var(--heritage-corner-ink);
+  --heritage-sidebar-ornament:#704b12;
+ }
  :root[data-heritage=true] {
   color-scheme:dark;
   --bg:#0a211b;--panel:#12352b;--panel2:#1b4437;--side:#0b2921;
@@ -12,8 +33,6 @@
   --heritage-edge:#dfbd78;--heritage-selected:#275943;--heritage-success:#164d34;--heritage-error:#682936;
   --qa-ink:var(--fg);--qa-paper:var(--panel);--qa-option:var(--panel2);
   --qa-border:var(--line);--qa-accent:var(--gold2);--qa-selected:var(--heritage-selected);--qa-selected-ink:var(--fg);
-  --heritage-pattern:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c477%22%20stroke-width%3D%22.7%22%20opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M40%201%2051%2029%2079%2040%2051%2051%2040%2079%2029%2051%201%2040%2029%2029Z%22%2F%3E%3Cpath%20d%3D%22M12%2012H68V68H12Z%20M40%2012%2068%2040%2040%2068%2012%2040Z%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --heritage-corner:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c477%22%20stroke-width%3D%221.1%22%20opacity%3D%22.6%22%3E%3Cpath%20d%3D%22M1%2079V28Q1%201%2028%201H79%20M8%2058V28Q8%208%2028%208H58%20M0%2035%2035%200%20M8%2043%2043%208%22%2F%3E%3Cpath%20d%3D%22M24%2012%2029%2024%2041%2029%2029%2034%2024%2046%2019%2034%207%2029%2019%2024Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
  }
  :root[data-heritage=true] body {
   background-color:var(--bg);background-image:radial-gradient(ellipse at 100% 0,#16423380,transparent 42rem),radial-gradient(ellipse at 0 55%,#173d2c55,transparent 36rem);
@@ -105,4 +124,60 @@
  @media(max-width:760px){:root[data-heritage=true] :is(.heading,.section-header){padding-block-end:10px}:root[data-heritage=true] .auth-panel{padding:18px}:root[data-heritage=true] .home-hero-banner{border-radius:10px}}
  @media(prefers-reduced-motion:reduce){:root[data-heritage=true] .heritage-loader{animation:none}:root[data-heritage=true] :is(.btn,.mode-card,.learning-tracks .panel){transition:none;transform:none}}
  :root[data-heritage=true].effects-low .heritage-loader{animation:none}
+}
+
+/* Permanent Islamic visual motifs, independent of user-selected colors.
+   No palette overrides, no changes to game art, semantic states or print. */
+@media screen {
+ :root:not([data-heritage=true]) :is(.heading,.section-header){
+  padding-block-end:12px;border-block-end:1px solid var(--heritage-ornament);position:relative;
+ }
+ :root:not([data-heritage=true]) :is(.heading,.section-header)::after{
+  content:"";position:absolute;width:9px;height:9px;inset-block-end:-5px;inset-inline-start:22px;background:var(--heritage-ornament);transform:rotate(45deg);pointer-events:none;
+ }
+ :root .sidebar .brand {
+  background-image:var(--heritage-sidebar-corner);background-repeat:no-repeat;background-position:left top;background-size:54px;
+  border-block-end:1px solid var(--heritage-sidebar-ornament);
+ }
+ :root .sidebar .student-credit {
+  border-block-start:1px solid var(--heritage-sidebar-ornament);
+  background-image:var(--heritage-sidebar-corner);background-repeat:no-repeat;background-position:left bottom;background-size:32px;
+ }
+ :root .sidebar .nav-group {border-color:var(--heritage-sidebar-ornament)}
+ :root .sidebar .nav-item.active {box-shadow:inset -2px 0 0 var(--heritage-sidebar-ornament)}
+ :root .mobile-bottom {border-block-start:1px solid var(--heritage-sidebar-ornament)}
+ :root .mobile-bottom button.active {box-shadow:inset 0 2px 0 var(--heritage-sidebar-ornament)}
+ :root:not([data-heritage=true]) :is(.dashboard-hero,.auth-story,.lesson-hero,.result-hero,.home-hero-banner) {
+  border:1px solid var(--heritage-ornament);border-radius:18px;
+ }
+ :root:not([data-heritage=true]) :is(.dashboard-hero,.auth-story)::before {
+  background-image:var(--heritage-pattern);background-size:80px;opacity:.4;pointer-events:none;
+ }
+ :root:not([data-heritage=true]) .home-hero-banner img{width:100%;height:auto;object-fit:contain;max-height:none}
+ :root:not([data-heritage=true]) :is(.surface,.panel,.form-card,.question-card,.difficulty-card,.metric-card,.mini-stat,.journey-panel,.learning-trail,.knowledge-card,.knowledge-topic,.wall-question,.wall-feedback,.online-lobby,.online-question,.curriculum-context,.header-colors,.auth-panel,.modal,.arcade-dialog,.knowledge-dialog,.book-answer,.revision-entry,.answer-box,.review-item,.learning-card,.fatal) {
+  border-radius:16px;
+ }
+ :root:not([data-heritage=true]) :is(.learning-tracks>.panel,.learning-units>.panel,.edu-catalog>article,.arcade-shelf>article,.knowledge-card,.feature-card,.mode-card,.unit-map-card,.direct-lesson-card) {
+  border:1px solid var(--heritage-ornament);border-radius:18px 18px 12px 12px;
+  background-image:var(--heritage-corner),var(--heritage-corner);background-size:48px;background-position:left top,right bottom;background-repeat:no-repeat;
+ }
+ :root:not([data-heritage=true]) :is(.learning-tracks>.panel,.learning-units>.panel,.edu-catalog>article,.arcade-shelf>article,.knowledge-card,.feature-card,.mode-card,.unit-map-card,.direct-lesson-card):is(:hover,:focus-within) {
+  border-color:var(--heritage-ornament);box-shadow:0 8px 24px color-mix(in srgb,var(--heritage-ornament) 19%,transparent);
+ }
+ :root:not([data-heritage=true]) :is(.brand-mark,.track-icon,.unit-book,.feature-icon,.mode-card-icon,.difficulty-icon,.edu-game-icon,.rank-icon,.knowledge-section-icon,.result-medal){
+  border-radius:50% 50% 12px 12px;
+ }
+ :root[data-custom-sidebar=true] .sidebar .brand-mark {border-radius:50% 50% 12px 12px;border-color:var(--heritage-sidebar-ornament)}
+ :root:not([data-heritage=true]) :is(.btn,.icon-btn,.learning-tabs button,.auth-tabs button,.study-actions button,.game-scope-picker select):not(.color-swatch,.btn-danger,.correct,.wrong,.incorrect,.is-correct,.is-wrong,.is-incorrect){
+  border-radius:11px;
+ }
+ :root:not([data-heritage=true]) :is(.btn,.icon-btn):not(.color-swatch,.btn-danger,.correct,.wrong,.incorrect,.is-correct,.is-wrong,.is-incorrect):hover:not(:disabled){
+  box-shadow:0 0 12px color-mix(in srgb,var(--heritage-ornament) 25%,transparent);
+ }
+ :root:not([data-heritage=true]) :is(.steam-gallery img,.steam-video video,.steam-draft-item img,.steam-draft-item video,.lesson-extra-videos video,.knowledge-picture,.lesson-video video){border:1px solid var(--heritage-ornament);border-radius:12px}
+ :root:not([data-heritage=true]) .site-footer{border-block-start:1px solid var(--heritage-ornament)}
+ :root:not([data-heritage=true]) .platform-loading{background-image:var(--heritage-corner);background-position:left top;background-repeat:no-repeat;background-size:68px;border-color:var(--heritage-ornament)}
+ :root:not([data-heritage=true]) .heritage-loader{width:64px;height:64px;margin:0 auto 24px;background:var(--heritage-pattern) center/100%;border:1px solid var(--heritage-ornament);transform:rotate(45deg);animation:heritage-spin 2s linear infinite}
+ @media(prefers-reduced-motion:reduce){:root .heritage-loader{animation:none}}
+ :root.effects-low .heritage-loader{animation:none}
 }

@@ -59,6 +59,41 @@ try{
  await page.evaluate(()=>{S.settings.backgroundColor='';S.settings.sidebarColor='#ffffff';render();});
  assert.equal(await page.locator('.sidebar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
  await page.evaluate(()=>{S.settings.sidebarColor='';render();});
+ // Islamic geometry remains visible in every palette without changing the chosen background.
+ const cssRGB=hex=>'rgb('+hex.slice(1).match(/../g).map(n=>parseInt(n,16)).join(', ')+')';
+ for(const variant of [
+  {theme:'light',backgroundColor:'',sidebarColor:''},
+  {theme:'dark',backgroundColor:'',sidebarColor:''},
+  {theme:'heritage',backgroundColor:'#10b982',sidebarColor:'#102a24'},
+  {theme:'heritage',backgroundColor:'#ffffff',sidebarColor:'#ffffff'},
+  {theme:'heritage',backgroundColor:'#000000',sidebarColor:'#000000'},
+  {theme:'heritage',backgroundColor:'#0000ff',sidebarColor:'#ffffff'},
+  {theme:'heritage',backgroundColor:'#ff0000',sidebarColor:'#0000ff'}
+ ]){
+  await page.evaluate(v=>{Object.assign(S.settings,v);go('home');},variant);
+  const actual=await page.evaluate(()=>{
+   const style=sel=>getComputedStyle(document.querySelector(sel));
+   return {page:style('body').backgroundColor,menu:style('.sidebar').backgroundColor,
+    sidebarPattern:style('.sidebar .brand').backgroundImage,
+    heroPattern:getComputedStyle(document.querySelector('.dashboard-hero'),'::before').backgroundImage,
+    footerBorder:style('.site-footer').borderTopWidth};
+  });
+  if(variant.backgroundColor)assert.equal(actual.page,cssRGB(variant.backgroundColor));
+  if(variant.sidebarColor)assert.equal(actual.menu,cssRGB(variant.sidebarColor));
+  assert.match(actual.sidebarPattern,/data:image\/svg\+xml/);
+  assert.match(actual.heroPattern,/data:image\/svg\+xml/);
+  assert.notEqual(actual.footerBorder,'0px');
+  await page.evaluate(()=>Learning.questionsCatalog());
+  const tracks=page.locator('.learning-tracks .panel');
+  assert.equal(await tracks.count(),2);
+  assert.match(await tracks.first().evaluate(el=>getComputedStyle(el).backgroundImage),/data:image\/svg\+xml/);
+  await page.evaluate(()=>go('educational'));
+  assert.match(await page.locator('.edu-catalog>article').first().evaluate(el=>getComputedStyle(el).backgroundImage),/data:image\/svg\+xml/);
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.notEqual(await page.locator('.mobile-bottom').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+  await page.setViewportSize({width:1366,height:900});
+ }
  assert.deepEqual(errors,[]);
  console.log('PASS heritage default, token contrasts, banner proportions, wordmark, responsive pages, legacy and custom themes (synthetic account)');
 }finally{await browser.close();}
