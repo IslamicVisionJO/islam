@@ -28,7 +28,7 @@ const Wall=(()=>{
   return `<section class="wall-lobby surface panel"><div class="wall-lobby-title"><span aria-hidden="true">▦</span>
    <h2>هل تتجاوز الحواجز قبل وصول الجدار؟</h2></div>
    <p>اختر مسارك بالسهمين أو اللمس لتتفادى الحاجز وتصل إلى بوابة السؤال. كل إجابة صحيحة تكسبك 100 نقطة وتدفع الجدار إلى الأعلى. عند الخطأ يتسارع، وتتوقف حركته أثناء قراءة التفسير.</p>
-   <div class="wall-settings">${select('wall-unit','الوحدة',[['all','جميع وحدات السنة الثانية'],['s1_all','جميع وحدات السنة الأولى'],...S.units.map(u=>[u.id,unitLabel(u)])],unit)}
+   <div class="wall-settings">${select('wall-unit','الوحدة',[['all','جميع وحدات '+Learning.periodName(false)],['s1_all','جميع وحدات '+Learning.periodName(true)],...S.units.map(u=>[u.id,unitLabel(u)])],unit)}
    ${select('wall-lesson','الدرس',[['all',unit==='all'?'جميع الدروس':'جميع دروس الوحدة'],...S.units.filter(u=>unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit).flatMap(u=>u.lessons.map(l=>[l.id,l.name]))],lesson)}
    ${select('wall-level','المستوى',Object.entries(levels),level)}</div>
    <p class="muted">تعطى الأولوية لأسئلة المستوى المختار، ثم تُستخدم الأسئلة المتاحة في النطاق نفسه.</p>${firstScope(unit)?'<p class="source-warning">'+FIRST_DRAFT_NOTE+'</p>':''}

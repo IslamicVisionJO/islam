@@ -13,7 +13,7 @@ const WallMatch=(()=>{
   if(checking)return '<p role="status">جارٍ التحقق من اتصال الأونلاين…</p>';
   if(blocked)return button('retry','إعادة المحاولة');
   return `<section class="surface panel"><h2>أنشئ مواجهة</h2><p>يلعب كلاكما ترتيب الأسئلة نفسه. يبدأ عدّ مشترك مدته 90 ثانية بعد انضمام صديقك.</p>
-   <div class="wall-settings">${select('wall-match-unit','الوحدة',[['all','جميع وحدات السنة الثانية'],['s1_all','جميع وحدات السنة الأولى'],...S.units.map(u=>[u.id,u.name])],unit)}
+   <div class="wall-settings">${select('wall-match-unit','الوحدة',[['all','جميع وحدات '+Learning.periodName(false)],['s1_all','جميع وحدات '+Learning.periodName(true)],...S.units.map(u=>[u.id,u.name])],unit)}
    ${select('wall-match-lesson','الدرس',[['all','جميع الدروس'],...S.units.filter(u=>(unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit)).flatMap(u=>u.lessons.map(l=>[l.id,l.name]))],lesson)}
    ${select('wall-match-level','المستوى',Object.entries(DIFF_NAMES),level)}</div>
    ${button('create','إنشاء مواجهة')} ${button('random','ابحث عن منافس')} <button class="btn btn-outline" data-game-ranking="13">ترتيب المواجهات</button><div data-game-standings aria-live="polite"></div></section>

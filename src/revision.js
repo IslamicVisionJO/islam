@@ -86,16 +86,16 @@ const Revision=(()=>{
  function options(items,current){return items.map(([key,label])=>`<option value="${e(key)}" ${key===current?'selected':''}>${e(label)}</option>`).join('');}
  function view(){
   const l=selected,term=catalog.filter(x=>x.semester===l.semester),unit=term.filter(x=>x.unit===l.unit);
-  return `<section class="surface panel revision-reader">${heroTitle('المكثف الشامل',e(l.title))}
-   <div class="study-filters no-print"><label>الفصل<select id="rev-term">${options([[1,'الفصل الأول'],[2,'الفصل الثاني']],l.semester)}</select></label>
+  return `<section class="surface panel revision-reader">${heroTitle('المكثف الشامل',e(l.title))}${Learning.sharedTrackPicker()}
+   <div class="study-filters no-print"><label>${Learning.currentTrack()==='academic'?'الفصل':'السنة'}<select id="rev-term">${options([[1,Learning.periodName(true)],[2,Learning.periodName(false)]],l.semester)}</select></label>
    <label>الوحدة<select id="rev-unit">${options([...new Set(term.map(x=>x.unit))].map(n=>[n,'الوحدة '+nf(n)]),l.unit)}</select></label>
    <label>الدرس<select id="rev-lesson">${options(unit.map(x=>[x.id,x.title]),l.id)}</select></label></div>
    <p>مراجعة دراسية من الكتاب المدرسي وحلول الكتاب وتدريبات المنصة. الإجابات المقترحة أمثلة للأنشطة المفتوحة. يشير نطاق الدرس إلى الصفحات التي يشملها الدرس كاملًا.</p>
    <form id="revision-search" class="study-filters no-print"><label>بحث<input type="search" name="query" value="${e(query)}"></label>
-   <label>النطاق<select name="scope">${options([['lesson','داخل الدرس'],['all','الفصلان']],globalSearch?'all':'lesson')}</select></label>
+   <label>النطاق<select name="scope">${options([['lesson','داخل الدرس'],['all',Learning.currentTrack()==='academic'?'الفصلان':'السنتان']],globalSearch?'all':'lesson')}</select></label>
    <label>حالة السؤال<select name="filter">${options([['','الكل'],['saved','محفوظ'],['difficult','صعب'],['mastered','متقن']],filter)}</select></label><button class="btn">بحث وتصفية</button></form>
    <div class="study-actions no-print"><button class="btn" data-rev-mode>${single?'عرض جميع الأسئلة':'مراجعة سؤال واحد'}</button><button class="btn" data-rev-print>طباعة العرض</button>
-   <a href="revision-downloads/semester-${l.semester}.pdf" download>تحميل مكثف الفصل PDF</a><a href="revision-downloads/full.pdf" download>تحميل المكثف كاملًا PDF</a>
+   <a href="revision-downloads/semester-${l.semester}.pdf" download>تحميل مكثف ${Learning.currentTrack()==='academic'?'الفصل':'السنة'} PDF</a><a href="revision-downloads/full.pdf" download>تحميل المكثف كاملًا PDF</a>
    <a href="content/BTEC_Islamic_Education_Revision.pdf${(archivePage||Number(S.profile.revisionPage))>0?'#page='+(archivePage||Number(S.profile.revisionPage)):''}" data-revision-archive>النسخة السابقة</a></div>
    <div class="revision-list" id="rev-results">${loaded(l.id)?results():loading(l.id)}</div></section>`;
  }

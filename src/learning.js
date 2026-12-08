@@ -5,6 +5,7 @@ const Learning=(()=>{
   {id:'btec2',name:'السنة الثانية BTEC',units:LEARNING_DATA.units}
  ];
  const catalogLessons=years.flatMap(year=>year.units.flatMap(unit=>unit.lessons));
+ let preferredTrack='btec';
  let selectedTrack=null,selected=null,selectedYear=null,selectedUnit=null,tab='explanation',search='',saveQueue=Promise.resolve();
  let reviewLevel='easy',reviewIndex=0,reviewAnswer=null;
  const reviewBank=new Map(), reviewLoading=new Set();
@@ -38,24 +39,30 @@ const Learning=(()=>{
   if(location.hash!==hash)history.pushState(null,'',hash);
  }
  const learningBase=()=>selectedTrack==='academic'?'#learning/academic':'#learning';
- const yearTitle=year=>selectedTrack==='academic'?(year.id==='btec1'?'الفصل الدراسي الأول':'الفصل الدراسي الثاني'):year.name;
+ const trackTitle=track=>track==='academic'?'الأول الثانوي الأكاديمي':'توجيهي BTEC';
+ const periodName=(first,track=preferredTrack)=>track==='academic'?(first?'الفصل الدراسي الأول':'الفصل الدراسي الثاني'):(first?'السنة الأولى':'السنة الثانية');
+ const yearTitle=year=>periodName(year.id==='btec1',selectedTrack||preferredTrack)+((selectedTrack||preferredTrack)==='btec'?' BTEC':'');
+ const sharedTrackPicker=()=>`<section class="surface panel curriculum-context no-print" aria-label="المسار الدراسي"><h2>اختر مسارك الدراسي</h2><div class="study-actions">${['btec','academic'].map(track=>`<button type="button" class="btn btn-outline" data-curriculum-track="${track}" aria-pressed="${preferredTrack===track}">${trackTitle(track)}</button>`).join('')}</div><p class="muted">نفس كتابي التربية الإسلامية وبنك الأسئلة للمسارين؛ يختلف فقط اسم السنة أو الفصل.</p></section>`;
+ const setTrack=track=>{if(['btec','academic'].includes(track))preferredTrack=track;};
+
  function lessonHash(){return learningBase()+'/'+selectedYear.id+'/'+selectedUnit.id+'/'+selected+'/'+tab;}
- function show(year,unit,page='learning',track=year?(selectedTrack||'btec'):null){
-  selectedTrack=page==='learning'?track:null;
+ function show(year,unit,page='learning',track=year?(selectedTrack||preferredTrack):null){
+  selectedTrack=track;
+  if(track)setTrack(track);
   selected=null;
   selectedYear=year||null;
   selectedUnit=unit||null;
   search='';
-  route((page==='units'?'#questions':selectedTrack==='btec'&&!year?'#learning/btec':learningBase())+(year?'/'+year.id:'')+(unit?'/'+unit.id:''));
+  route((page==='units'?'#questions'+(selectedTrack?'/'+selectedTrack:''):selectedTrack==='btec'&&!year?'#learning/btec':learningBase())+(year?'/'+year.id:'')+(unit?'/'+unit.id:''));
   go(page);
  }
  function catalog(){show();}
  function questionsCatalog(){show(null,null,'units');}
  function questionsUnit(id){
   const year=years.find(year=>year.units.some(unit=>unit.id===id));
-  if(year)show(year,year.units.find(unit=>unit.id===id),'units');
+  if(year)show(year,year.units.find(unit=>unit.id===id),'units',preferredTrack);
  }
- function open(id,initialTab='explanation',track=S.page==='learning'?(selectedTrack||'btec'):'btec'){
+ function open(id,initialTab='explanation',track=S.page==='learning'?(selectedTrack||preferredTrack):preferredTrack){
   const lesson=catalogLessons.find(l=>l.id===id);
   if(!lesson)return;
   if(initialTab==='solutions'&&!id.startsWith('s1_')){BookSolutions.open(id,track);return;}
@@ -66,6 +73,7 @@ const Learning=(()=>{
    reviewAnswer=null;
   }
   selectedTrack=track;
+  setTrack(track);
   selected=id;
   selectedYear=years.find(year=>year.units.some(unit=>unit.id===lesson.unitId||unit.id===lesson.unit_id));
   selectedUnit=selectedYear.units.find(unit=>unit.lessons.includes(lesson));
@@ -75,7 +83,7 @@ const Learning=(()=>{
   if(S.profile.lastLearningLesson!==id)void updateProfile(next=>{next.lastLearningLesson=id;}).catch(()=>notify('تعذر حفظ آخر درس.'));
  }
  function openQuestions(id){
-  const year=years[0],unit=year.units.find(u=>u.lessons.some(l=>l.id===id));
+  const year=years.find(y=>y.units.some(u=>u.lessons.some(l=>l.id===id))),unit=year?.units.find(u=>u.lessons.some(l=>l.id===id));
   if(!unit)return;
   lesson(id);
  }
@@ -84,7 +92,7 @@ const Learning=(()=>{
   if(typeof AcademicSemester!=='undefined'&&AcademicSemester.restore())return;
   if(S.session)return;
   if(Revision.restore())return;
-  if(location.hash==='#learning/solutions'){BookSolutions.open();return;}
+  if(['#learning/solutions','#learning/academic/solutions'].includes(location.hash)){BookSolutions.open(undefined,location.hash.includes('/academic/')?'academic':'btec');return;}
   const solution=location.hash.match(/^#learning\/(?:(academic)\/)?(u\d\d_l\d\d)\/solutions$/);
   if(solution){BookSolutions.open(solution[2],solution[1]?'academic':'btec');return;}
   if(location.hash==='#compendium'){Revision.open();return;}
@@ -97,6 +105,11 @@ const Learning=(()=>{
   }
   const lesson=location.hash.match(/^#learning\/(?:btec[12]\/)?((?:s1_)?u\d\d_l\d\d)(?:\/([a-z]+))?$/);
   if(lesson){open(lesson[1],lesson[2]||'video');return;}
+  const questionsTrack=location.hash.match(/^#questions\/(btec|academic)(?:\/(btec[12])(?:\/((?:s1_)?u0[1-4]))?)?$/);
+  if(questionsTrack){
+   const year=years.find(y=>y.id===questionsTrack[2]),unit=year?.units.find(u=>u.id===questionsTrack[3]);
+   show(year,unit,'units',questionsTrack[1]);return;
+  }
   const firstQuestions=location.hash.match(/^#questions\/btec1\/(s1_u0[1-4])\/(s1_u0[1-4]_l\d\d)$/);
   if(firstQuestions&&firstQuestions[2].startsWith(firstQuestions[1]+'_')){openQuestions(firstQuestions[2]);return;}
   const directory=location.hash.match(/^#(learning|questions)(?:\/(?:(academic)\/)?(btec[12])(?:\/((?:s1_)?u0[1-4]))?)?$/);
@@ -125,7 +138,7 @@ const Learning=(()=>{
  function trail(lesson){
   const action=(kind,id,title)=>`<button class="text-link" data-learning="${kind}" data-id="${id}">${e(title)}</button>`;
   return `<nav class="learning-trail" aria-label="مسار الدرس">${action('catalog','',S.page==='units'?'الدروس والأسئلة':'شرح الدروس')}
-   ${S.page!=='units'&&selectedTrack?`<span aria-hidden="true">/</span>${action('track',selectedTrack,selectedTrack==='academic'?'الأول الثانوي الأكاديمي':'توجيهي BTEC')}`:''}
+   ${selectedTrack?`<span aria-hidden="true">/</span>${action('track',selectedTrack,selectedTrack==='academic'?'الأول الثانوي الأكاديمي':'توجيهي BTEC')}`:''}
    ${selectedYear?`<span aria-hidden="true">/</span>${action('year',selectedYear.id,yearTitle(selectedYear))}`:''}
    ${selectedUnit?`<span aria-hidden="true">/</span>${action('unit',selectedUnit.id,selectedUnit.name)}`:''}
    ${lesson?`<span aria-hidden="true">/</span><span class="learning-current" aria-current="page">${e(lesson.name)}</span>`:''}</nav>`;
@@ -133,25 +146,25 @@ const Learning=(()=>{
  function directory(){
   const questions=S.page==='units';
 
-  if(!questions&&!selectedTrack){
+  if(!selectedTrack){
    const last=catalogLessons.find(l=>l.id===S.profile.lastLearningLesson);
-   return `${heroTitle('شرح الدروس','اختر مسارك الدراسي')}${LessonVideoAdmin.adminPanel()}
+   return `${heroTitle(questions?'الدروس والأسئلة':'شرح الدروس','اختر مسارك الدراسي')}${questions?'':LessonVideoAdmin.adminPanel()}
     <div class="learning-units learning-tracks"><section class="surface panel"><span class="track-icon">${ico('book',30)}</span><h2>توجيهي BTEC</h2><p>السنة الأولى والسنة الثانية</p><button class="btn btn-gold" data-learning="track" data-id="btec">اختر توجيهي BTEC</button></section><section class="surface panel"><span class="track-icon">${ico('award',30)}</span><h2>الأول الثانوي الأكاديمي</h2><p>الفصل الدراسي الأول والفصل الدراسي الثاني</p><button class="btn btn-gold" data-learning="track" data-id="academic">اختر الأول الثانوي الأكاديمي</button></section></div>
-    <div class="study-actions">${last?`<button class="btn btn-gold" data-learning="open" data-id="${last.id}">متابعة آخر درس · ${e(last.name)}</button>`:''}<button class="btn btn-outline" data-learning="solutions-catalog">حلول كتاب السنة الثانية</button><button class="btn btn-outline" data-revision-home>المكثف الشامل</button></div>`;
+    ${questions?'<p class="muted">المساران يستخدمان نفس الكتب والأسئلة ونتائج التدريب.</p>':`<div class="study-actions">${last?`<button class="btn btn-gold" data-learning="open" data-id="${last.id}">متابعة آخر درس · ${e(last.name)}</button>`:''}<button class="btn btn-outline" data-learning="solutions-catalog">حلول كتاب ${periodName(false)}</button><button class="btn btn-outline" data-revision-home>المكثف الشامل</button></div>`}`;
   }
   if(!selectedYear){
    const last=catalogLessons.find(l=>l.id===S.profile.lastLearningLesson);
-   return `${questions?'':trail()}${heroTitle(questions?'الدروس والأسئلة':selectedTrack==='academic'?'الأول الثانوي الأكاديمي':'توجيهي BTEC',selectedTrack==='academic'?'اختر الفصل الدراسي':'اختر السنة الدراسية')}
+   return `${trail()}${heroTitle(trackTitle(selectedTrack),selectedTrack==='academic'?'اختر الفصل الدراسي':'اختر السنة الدراسية')}
     <div class="learning-units">${years.map(year=>{
      const list=year.units.flatMap(unit=>unit.lessons),videos=list.filter(lesson=>lesson.video).length;
      return `<section class="surface panel"><h2>${yearTitle(year)}</h2><p>${nf(year.units.length)} وحدات • ${nf(list.length)} درسًا${questions?'':' • '+nf(videos)+' فيديو متاح'}</p>
      ${questions?'':completion(list)}<button class="btn btn-gold" data-learning="year" data-id="${year.id}" aria-label="اختر ${yearTitle(year)}">${selectedTrack==='academic'?'اختر الفصل':'اختر السنة'}</button></section>`;
     }).join('')}</div>
     ${questions?'':`<div class="study-actions">${last?`<button class="btn btn-gold" data-learning="open" data-id="${last.id}">متابعة آخر درس · ${e(last.name)}</button>`:''}
-    <button class="btn btn-outline" data-learning="solutions-catalog">حلول كتاب السنة الثانية</button>
+    <button class="btn btn-outline" data-learning="solutions-catalog">حلول كتاب ${periodName(false)}</button>
     <button class="btn btn-outline" data-revision-home>المكثف الشامل</button></div>`}`;
   }
-  if(!selectedUnit)return `${trail()}${heroTitle(yearTitle(selectedYear),'اختر الوحدة')}${selectedTrack==='academic'&&selectedYear.id==='btec1'?'<div class="study-actions"><button class="btn btn-outline" data-action="navigate" data-page="academic-semester">موارد الفصل الأول الأكاديمية والحلول والتسميع</button></div>':''}
+  if(!selectedUnit)return `${trail()}${heroTitle(yearTitle(selectedYear),'اختر الوحدة')}${!questions&&selectedTrack==='academic'&&selectedYear.id==='btec1'?'<div class="study-actions"><button class="btn btn-outline" data-action="navigate" data-page="academic-semester">موارد الفصل الأول الأكاديمية والحلول والتسميع</button></div>':''}
    <div class="learning-units">${selectedYear.units.map(unit=>`<section class="surface panel"><h2>${e(unit.name)}</h2>
     ${questions?`<p>${nf(unit.lessons.length)} دروس</p>`:completion(unit.lessons)}<button class="btn btn-gold" data-learning="unit" data-id="${unit.id}" aria-label="افتح ${e(unit.name)}">افتح الوحدة</button></section>`).join('')}</div>`;
   const items=selectedUnit.lessons.filter(l=>normalize(l.name).includes(normalize(search)));
@@ -301,12 +314,12 @@ const Learning=(()=>{
   if(!b)return;
   const {learning:action,id}=b.dataset;
   if(action==='open-questions'){openQuestions(id);return;}
-  if(action==='open'){open(id,'explanation',b.dataset.track||(S.page==='learning'?(selectedTrack||'btec'):'btec'));return;}
-  if(action==='solutions-catalog'){BookSolutions.open();return;}
+  if(action==='open'){open(id,'explanation',b.dataset.track||(S.page==='learning'?(selectedTrack||preferredTrack):preferredTrack));return;}
+  if(action==='solutions-catalog'){BookSolutions.open(undefined,preferredTrack);return;}
   if(action==='quiz'){open(id,LOCAL_REVIEW?'quiz':'explanation');return;}
   if(action==='questions-unit'){questionsUnit(id);return;}
   if(action==='catalog'){if(S.page==='units')questionsCatalog();else catalog();return;}
-  if(action==='track'&&['btec','academic'].includes(id)){show(null,null,'learning',id);return;}
+  if(action==='track'&&['btec','academic'].includes(id)){show(null,null,S.page==='units'?'units':'learning',id);return;}
   if(action==='year'){const year=years.find(y=>y.id===id);if(year)show(year,null,S.page==='units'?'units':'learning');return;}
   if(action==='unit'){const unit=selectedYear?.units.find(u=>u.id===id);if(unit)show(selectedYear,unit,S.page==='units'?'units':'learning');return;}
   if(action==='tab'&&id==='solutions'&&selectedYear.id==='btec2'){BookSolutions.open(selected,selectedTrack);return;}
@@ -327,6 +340,7 @@ const Learning=(()=>{
   if(action==='review-retry')reviewBank.delete(selected);
   render();
  });
+ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-curriculum-track]');if(!b||!['educational','challenges','revision','setup','wall','wall-online','book-solutions'].includes(S.page))return;setTrack(b.dataset.curriculumTrack);render();});
  document.addEventListener('change',ev=>{
   if(ev.target.id==='video-speed'){const v=document.getElementById('lesson-video');if(v)v.playbackRate=Number(ev.target.value);}
   if(ev.target.id==='learning-search'){search=ev.target.value;render();document.getElementById('learning-search')?.focus();}
@@ -335,5 +349,5 @@ const Learning=(()=>{
  window.addEventListener('hashchange',()=>{if(S.ready)restore();});
  document.addEventListener('click',ev=>{const a=ev.target.closest('[data-guide-scroll]');if(a){ev.preventDefault();document.getElementById(a.dataset.guideScroll)?.scrollIntoView({block:'start'});}});
  document.addEventListener('keydown',ev=>{if(!ev.target.matches('.learning-tabs [role=tab]')||!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;ev.preventDefault();const buttons=[...document.querySelectorAll('.learning-tabs [role=tab]')],i=buttons.indexOf(ev.target),n=ev.key==='Home'?0:ev.key==='End'?buttons.length-1:(i+(ev.key==='ArrowLeft'?1:-1)+buttons.length)%buttons.length;const id=buttons[n].dataset.id;buttons[n].click();document.getElementById('learning-tab-'+id)?.focus();});
- return {view,directory,questionsCatalog,bind,beforeRender,restore,open,catalog,mergeRanges,save,updateProfile,progressView,selectedLesson:()=>selected};
+ return {view,directory,questionsCatalog,questionsUnit,sharedTrackPicker,periodName,trackTitle,setTrack,currentTrack:()=>preferredTrack,bind,beforeRender,restore,open,catalog,mergeRanges,save,updateProfile,progressView,selectedLesson:()=>selected};
 })();
