@@ -39,10 +39,34 @@ try {
     await dialog.locator('[data-ac=down]').click();
     if(kind===2&&await question.isHidden()){await page.waitForTimeout(1500);await dialog.locator('[data-ac=down]').click();}
     await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. b$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),kind===0?/عمود مختلف|أضيف صف/:/نزل صف كامل/);
-   }else if(kind===1){await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. b$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),/تجمّدت المركبة/);assert.match(await dialog.locator('[data-health]').innerText(),/2/);}
-   await dialog.locator('[data-ac=pause]').click();
-   assert.match(await dialog.locator('[data-ac=pause]').innerText(),/استئناف/);
-   await dialog.locator('[data-ac=pause]').click();
+   }else if(kind===1){
+    await question.waitFor({state:'visible'});
+    // Enemy shots can reduce health before the first question. Capture the
+    // actual HUD immediately before and after the real click, in one event.
+    const wrongButton=question.getByRole('button',{name:/\. b$/});
+    await wrongButton.evaluate(button=>{
+     const hud=()=>Number(document.querySelector('[data-health]').textContent.match(/\d+$/)[0]);
+     button.addEventListener('click',()=>{window.__spaceAnswerHealth={before:hud()};},{capture:true,once:true});
+     button.addEventListener('click',()=>{Object.assign(window.__spaceAnswerHealth,{after:hud(),help:document.querySelector('[data-help]').textContent,finished:!document.querySelector('[data-result]').hidden});},{once:true});
+    });
+    await wrongButton.click();
+    await question.waitFor({state:'hidden'});
+    const effect=await page.evaluate(()=>window.__spaceAnswerHealth);
+    assert.ok(effect.before>=1&&effect.before<=3);
+    assert.match(effect.help,/تجمّدت المركبة/);
+    if(effect.before===1){
+     assert.equal(effect.finished,true);
+     assert.match(await dialog.locator('[data-result] h3').innerText(),/انتهت فرص المركبة/);
+    }else{
+     assert.equal(effect.after,effect.before-1);
+     assert.equal(effect.finished,false);
+    }
+   }
+   if(await dialog.locator('[data-play]').isVisible()){
+    await dialog.locator('[data-ac=pause]').click();
+    assert.match(await dialog.locator('[data-ac=pause]').innerText(),/استئناف/);
+    await dialog.locator('[data-ac=pause]').click();
+   }
    await dialog.locator('[data-ac=close]').click();
    assert.equal(await dialog.count(),0);
    assert.deepEqual(errors,[]);
