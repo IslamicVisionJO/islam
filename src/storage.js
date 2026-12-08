@@ -152,7 +152,7 @@ function validateBackup(data,byId){
   for(const key of ['backgroundColor','sidebarColor']){const color=records.settings?.[key];
    if(color!==undefined&&color!==''&&(typeof color!=='string'||!/^#[0-9a-f]{6}$/i.test(color)))fail('لون الخلفية');
   }
-  const s=records.settings;if(!object(s)||s.theme!==undefined&&!['dark','light'].includes(s.theme)||s.sounds!==undefined&&typeof s.sounds!=='boolean'||s.roundTimer!==undefined&&!timers.includes(String(s.roundTimer))||s.feedback!==undefined&&typeof s.feedback!=='boolean')fail('الإعدادات');
+  const s=records.settings;if(!object(s)||s.theme!==undefined&&!['dark','light','heritage'].includes(s.theme)||s.sounds!==undefined&&typeof s.sounds!=='boolean'||s.roundTimer!==undefined&&!timers.includes(String(s.roundTimer))||s.feedback!==undefined&&typeof s.feedback!=='boolean')fail('الإعدادات');
   if(s.timers!==undefined&&(!object(s.timers)||Object.entries(s.timers).some(([k,v])=>!['easy','medium','hard'].includes(k)||!timers.includes(String(v)))))fail('إعدادات المؤقت');
  }
  const known=qid=>id(qid)&&(!byId||byId.has(qid));

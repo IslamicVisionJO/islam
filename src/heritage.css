@@ -1,0 +1,108 @@
+/* Islamic heritage identity. Visual layer only. No game, account or data changes.
+   Central tokens; old emerald, light, dark and user-selected colors remain independent. */
+@media screen {
+ :root[data-heritage=true] {
+  color-scheme:dark;
+  --bg:#0a211b;--panel:#12352b;--panel2:#1b4437;--side:#0b2921;
+  --fg:#f7f0de;--sub:#d9e4d5;--muted:#b8cdbd;--line:#a58a51;
+  --green:#176044;--green2:#7ee2b0;--gold:#e9c477;--gold2:#f8dfa3;
+  --red:#ffacb3;--danger:#ffacb3;--brand-accent:#ff9eaa;--sidebar-brand-accent:#ff9eaa;
+  --shadow:0 14px 34px #04160f55;--shade:#05171040;
+  --heritage-action:#17543f;--heritage-hover:#21664e;--heritage-ink:#17281e;
+  --heritage-edge:#dfbd78;--heritage-selected:#275943;--heritage-success:#164d34;--heritage-error:#682936;
+  --qa-ink:var(--fg);--qa-paper:var(--panel);--qa-option:var(--panel2);
+  --qa-border:var(--line);--qa-accent:var(--gold2);--qa-selected:var(--heritage-selected);--qa-selected-ink:var(--fg);
+  --heritage-pattern:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c477%22%20stroke-width%3D%22.7%22%20opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M40%201%2051%2029%2079%2040%2051%2051%2040%2079%2029%2051%201%2040%2029%2029Z%22%2F%3E%3Cpath%20d%3D%22M12%2012H68V68H12Z%20M40%2012%2068%2040%2040%2068%2012%2040Z%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heritage-corner:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c477%22%20stroke-width%3D%221.1%22%20opacity%3D%22.6%22%3E%3Cpath%20d%3D%22M1%2079V28Q1%201%2028%201H79%20M8%2058V28Q8%208%2028%208H58%20M0%2035%2035%200%20M8%2043%2043%208%22%2F%3E%3Cpath%20d%3D%22M24%2012%2029%2024%2041%2029%2029%2034%2024%2046%2019%2034%207%2029%2019%2024Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ }
+ :root[data-heritage=true] body {
+  background-color:var(--bg);background-image:radial-gradient(ellipse at 100% 0,#16423380,transparent 42rem),radial-gradient(ellipse at 0 55%,#173d2c55,transparent 36rem);
+  color:var(--fg);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;
+ }
+ :root[data-heritage=true] :is(h1,h2,h3){letter-spacing:normal;font-weight:750;overflow-wrap:anywhere}
+ :root[data-heritage=true] :is(.heading,.section-header){padding-block-end:14px;border-block-end:1px solid var(--line);position:relative}
+ :root[data-heritage=true] :is(.heading,.section-header)::after{content:"";width:10px;height:10px;position:absolute;inset-block-end:-5px;inset-inline-start:22px;background:var(--gold);transform:rotate(45deg);pointer-events:none}
+ :root[data-heritage=true] :is(.heading .eyebrow,.section-header .eyebrow,.hero .eyebrow){color:var(--gold2)}
+ :root[data-heritage=true] .topbar{background:var(--panel);border-color:var(--line)}
+ :root[data-heritage=true] .site-footer{background:var(--panel);border-block-start:1px solid var(--line);color:var(--sub);padding-block:22px}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) :is(.sidebar,.mobile-bottom){background:var(--side);border-color:var(--line);color:var(--fg)}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .sidebar .brand{padding-block-end:22px;border-block-end:1px solid var(--line);margin-block-end:15px;background-image:var(--heritage-corner);background-position:left top;background-repeat:no-repeat;background-size:62px}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .sidebar :is(.brand b,.brand span,.nav-label,.nav-item,.student-credit,.aside-foot,.aside-foot span,.nav-group summary){color:var(--sub)}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .sidebar .nav-group{border-color:var(--line)}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .sidebar .nav-item{border:1px solid transparent}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .sidebar .nav-item:is(.active,:hover){background:var(--panel2);border-color:var(--heritage-edge);color:var(--fg)}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .sidebar .nav-item.active i{background:var(--gold2)}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .sidebar .aside-foot{background:var(--panel);border:1px solid var(--line)}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .mobile-bottom button{color:var(--sub)}
+ :root[data-heritage=true]:not([data-custom-sidebar=true]) .mobile-bottom button.active{color:var(--gold2)}
+ :root[data-heritage=true] .platform-wordmark{display:inline;font:inherit;color:inherit;letter-spacing:normal}
+ :root[data-heritage=true] .platform-wordmark .brand-accent{display:inline;font:inherit;letter-spacing:normal;color:var(--brand-accent)}
+ :root[data-heritage=true] .sidebar .platform-wordmark .brand-accent{color:var(--sidebar-brand-accent)}
+ :root[data-heritage=true] .auth-story .platform-wordmark .brand-accent{color:var(--brand-accent)}
+ :root[data-heritage=true] :is(.brand-mark,.track-icon,.unit-book,.feature-icon,.mode-card-icon,.difficulty-icon,.edu-game-icon,.rank-icon,.knowledge-section-icon,.result-medal){
+  background:var(--panel2);color:var(--gold2);border:1px solid var(--line);border-radius:50% 50% 12px 12px;box-shadow:0 5px 16px #0002;
+ }
+ :root[data-heritage=true] :is(.dashboard-hero,.auth-story,.result-hero,.lesson-hero){
+  background:linear-gradient(135deg,#173e30,#0a211b 78%);color:var(--fg);border:1px solid var(--heritage-edge);border-radius:22px;box-shadow:var(--shadow)
+ }
+ :root[data-heritage=true] :is(.dashboard-hero,.auth-story)::before{background-image:var(--heritage-pattern);background-size:80px;opacity:.48;mask-image:linear-gradient(110deg,transparent 22%,#000 100%);pointer-events:none}
+ :root[data-heritage=true] :is(.hero,.auth-story,.lesson-hero,.result-hero) p{color:var(--sub)}
+ :root[data-heritage=true] .hero-art .art-centre{border-color:var(--gold);background:var(--panel2);color:var(--gold2)}
+ :root[data-heritage=true] .home-hero-banner{background:var(--bg);border:1px solid var(--heritage-edge);border-radius:16px;box-shadow:var(--shadow)}
+ :root[data-heritage=true] .home-hero-banner img{width:100%;height:auto;object-fit:contain;max-height:none}
+ :root[data-heritage=true] :is(.surface,.panel,.form-card,.question-card,.difficulty-card,.metric-card,.mini-stat,.journey-panel,.identity-banner,.resume-banner,.learning-trail,.knowledge-card,.knowledge-topic,.knowledge-tool,.knowledge-empty,.knowledge-error,.wall-question,.wall-feedback,.wall-room-wait,.online-lobby,.online-question,.curriculum-context,.header-colors,.auth-panel,.modal,.arcade-modal,.arcade-dialog,.knowledge-dialog,.book-answer,.revision-entry,.answer-box,.review-item,.learning-card,.error-row,.fatal){
+  color:var(--fg);background-color:var(--panel);border-color:var(--line);border-radius:16px;box-shadow:var(--shadow)
+ }
+ :root[data-heritage=true] :is(.learning-units>.panel,.edu-catalog>article,.arcade-shelf>article,.knowledge-card,.feature-card,.mode-card,.unit-map-card,.direct-lesson-card){
+  color:var(--fg);background-color:var(--panel);border:1px solid var(--line);border-radius:18px 18px 12px 12px;box-shadow:var(--shadow);
+ }
+ :root[data-heritage=true] :is(.learning-units>.panel,.edu-catalog>article,.arcade-shelf>article,.feature-card,.mode-card,.unit-map-card){
+  background-image:var(--heritage-corner),var(--heritage-corner);background-size:54px; background-position:left top,right bottom;background-repeat:no-repeat;
+ }
+ :root[data-heritage=true] :is(.learning-units>.panel,.edu-catalog>article,.arcade-shelf>article,.knowledge-card,.feature-card,.mode-card,.unit-map-card,.direct-lesson-card):is(:hover,:focus-within){border-color:var(--gold2);box-shadow:0 8px 24px #dfbd7818}
+ :root[data-heritage=true] :is(.learning-units>.panel,.mode-card,.unit-map-card) :is(h2,h3){color:var(--fg)}
+ :root[data-heritage=true] :is(.feature-card,.mode-card,.unit-map-card,.direct-lesson-card) :is(p,small,.muted){color:var(--sub)}
+ :root[data-heritage=true] :is(.btn,.icon-btn,.text-link,.learning-tabs button,.auth-tabs button,.segmented button,.study-actions button,.color-targets button,.question-jump button,.game-scope-picker select):not(.btn-danger,.correct,.wrong,.incorrect,.is-correct,.is-wrong,.color-swatch){
+  background:var(--heritage-action);color:var(--fg);border:1px solid var(--heritage-edge);border-radius:11px
+ }
+ :root[data-heritage=true] .text-link{padding-inline:10px}
+ :root[data-heritage=true] :is(.btn,.icon-btn,.text-link,.learning-tabs button,.auth-tabs button,.segmented button,.study-actions button,.color-targets button,.question-jump button):not(.btn-danger,.correct,.wrong,.incorrect,.is-correct,.is-wrong,.color-swatch):hover:not(:disabled){
+  background:var(--heritage-hover);color:var(--fg);border-color:var(--gold2);box-shadow:0 0 16px #e9c47725
+ }
+ :root[data-heritage=true] :is(.btn-gold,.btn-primary,.auth-submit){background:linear-gradient(125deg,var(--gold2),var(--gold));color:var(--heritage-ink);border-color:var(--gold2)}
+ :root[data-heritage=true] :is(.btn-gold,.btn-primary,.auth-submit):hover:not(:disabled){background:var(--gold2);color:var(--heritage-ink)}
+ :root[data-heritage=true] :is(.btn,.icon-btn,.learning-tabs button,.auth-tabs button,.segmented button,.study-actions button,.color-targets button,.question-jump button):is([aria-pressed=true],[aria-selected=true],.selected,.current):not(.correct,.wrong,.incorrect,.is-correct,.is-wrong,.color-swatch){outline:2px solid var(--gold2);outline-offset:2px}
+ :root[data-heritage=true] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+ :root[data-heritage=true] :is(button,input,select,textarea):disabled{opacity:.68;cursor:not-allowed}
+ :root[data-heritage=true] :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=submit],[type=button]),textarea,select){
+  background-color:var(--panel2);color:var(--fg);border-color:var(--line);font:inherit
+ }
+ :root[data-heritage=true] :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+ :root[data-heritage=true] option{background:var(--panel2);color:var(--fg)}
+ :root[data-heritage=true] :is(input[type=checkbox],input[type=radio],input[type=range],progress,meter){accent-color:var(--gold)}
+ :root[data-heritage=true] input[type=file]::file-selector-button{background:var(--heritage-action);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;padding:6px 10px}
+ :root[data-heritage=true] :is(.choice,.wall-choice,.order-picked,.study-answers>button,.ministerial-options label):not(.correct,.incorrect,.wrong,.is-correct,.is-wrong,.is-incorrect){
+  background:var(--qa-option)!important;color:var(--qa-ink)!important;border-color:var(--qa-border)!important
+ }
+ :root[data-heritage=true] :is(.choice.chosen,.study-answers>button[aria-pressed=true],.ministerial-options label:has(:checked)):not(.correct,.incorrect,.wrong,.is-correct,.is-wrong){background:var(--qa-selected)!important;border-color:var(--gold2)!important;box-shadow:inset 0 0 0 1px var(--gold2)}
+ :root[data-heritage=true] :is(.choice-letter,.wall-choice b,.ministerial-options strong,.order-picked b){background:var(--panel)!important;color:var(--gold2)!important;border-color:var(--line)}
+ :root[data-heritage=true] :is(.choice,.wall-choice,.study-answers>button,.edu-feedback,.wall-feedback,.auth-message,.btn):is(.correct,.is-correct,.wall-right,.is-success){background:var(--heritage-success)!important;color:var(--fg)!important;border-color:#9de7b5!important}
+ :root[data-heritage=true] :is(.choice,.wall-choice,.study-answers>button,.edu-feedback,.wall-feedback,.auth-message,.btn):is(.wrong,.incorrect,.is-wrong,.is-incorrect,.wall-wrong,.is-error,.btn-danger){background:var(--heritage-error)!important;color:var(--fg)!important;border-color:#ffacb3!important}
+ :root[data-heritage=true] .edu-play :is([data-edu=answer],[data-edu=left],[data-edu=right],[data-edu=order],[data-edu=remove]){background:var(--heritage-action)!important;color:var(--fg)!important;border-color:var(--heritage-edge)!important}
+ :root[data-heritage=true] .edu-play :is([data-edu=answer],[data-edu=left],[data-edu=right],[data-edu=order],[data-edu=remove])[aria-pressed=true]{background:var(--heritage-selected)!important;color:var(--fg)!important;outline:3px solid var(--gold2)}
+ :root[data-heritage=true] .edu-play .edu-task>h2{background:var(--panel)!important;color:var(--fg)!important}
+ :root[data-heritage=true] :is(.wall-hud span,.wall-metrics>div,.edu-status,.rank-row,.ranking-row,.top-pill,.learning-progress){background-color:var(--panel2);border-color:var(--line);color:var(--fg)}
+ :root[data-heritage=true] :is(.wall-hud b,.wall-metrics b,.top-pill.gold,.edu-number,.knowledge-meta svg){color:var(--gold2)}
+ :root[data-heritage=true] :is(.steam-gallery img,.steam-video video,.steam-draft-item img,.steam-draft-item video,.lesson-extra-videos video,.knowledge-picture,.lesson-video video){border:1px solid var(--line);border-radius:12px}
+ :root[data-heritage=true] :is(.knowledge-dialog,.arcade-dialog,.modal)::backdrop{background:#03130dd9}
+ :root[data-heritage=true] :is(.toast,.auth-message,.admin-state,.source-warning){border:1px solid var(--line);background-color:var(--panel);color:var(--fg)}
+ :root[data-heritage=true] .source-warning{border-color:var(--gold);color:var(--gold2)}
+ :root[data-heritage=true] .academic-semester:has(.book-solutions) :is(.eyebrow,.tag,.muted){color:var(--sub)}
+ :root[data-heritage=true] .bar i{background:linear-gradient(90deg,var(--green2),var(--gold2))}
+ :root[data-heritage=true] .platform-loading{width:min(90%,520px);margin:clamp(36px,12vh,120px) auto;padding:36px 20px;border:1px solid var(--heritage-edge);background-color:var(--panel);background-image:var(--heritage-corner);background-repeat:no-repeat;background-position:left top;background-size:68px;text-align:center}
+ :root[data-heritage=true] .heritage-loader{width:64px;height:64px;margin:0 auto 24px;display:grid;place-items:center;background:var(--heritage-pattern) center/100%;border:1px solid var(--gold);transform:rotate(45deg);animation:heritage-spin 2s linear infinite}
+ @keyframes heritage-spin{to{transform:rotate(405deg)}}
+ @media(max-width:760px){:root[data-heritage=true] :is(.heading,.section-header){padding-block-end:10px}:root[data-heritage=true] .auth-panel{padding:18px}:root[data-heritage=true] .home-hero-banner{border-radius:10px}}
+ @media(prefers-reduced-motion:reduce){:root[data-heritage=true] .heritage-loader{animation:none}:root[data-heritage=true] :is(.btn,.mode-card,.learning-tracks .panel){transition:none;transform:none}}
+ :root[data-heritage=true].effects-low .heritage-loader{animation:none}
+}
