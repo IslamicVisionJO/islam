@@ -8,6 +8,7 @@ on:
       - 'src/**.css'
       - '.github/workflows/pages.yml'
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -39,6 +40,32 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
+      - name: Verify uploaded Pages artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME&per_page=100" --jq '[.artifacts[] | select(.expired == false)] | length'); then
+              if [[ "$count" == "1" ]]; then
+                echo "Pages artifact is visible: $ARTIFACT_NAME"
+                exit 0
+              fi
+              if [[ "$count" =~ ^[0-9]+$ ]] && (( count > 1 )); then
+                echo "::error::Duplicate artifacts for $ARTIFACT_NAME"
+                exit 1
+              fi
+            fi
+            echo "Awaiting artifact metadata (check $attempt/30)"
+            sleep 5
+          done
+          echo "::error::Uploaded Pages artifact is not visible in the Actions API"
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
