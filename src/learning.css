@@ -79,6 +79,15 @@ html:fullscreen .layout:has(.revision-reader) :is(.sidebar,.topbar,.site-footer,
     --qa-selected:#d3f5e3;
     --qa-selected-ink:#103a29;
   }
+  :root[data-emerald=true] {
+    --qa-ink:var(--fg);
+    --qa-paper:var(--panel);
+    --qa-option:var(--panel2);
+    --qa-border:var(--line);
+    --qa-accent:var(--green);
+    --qa-selected:#b8dac8;
+    --qa-selected-ink:#16382b;
+  }
   :root[data-theme="dark"] {
     --qa-ink:#f8faf9;
     --qa-paper:#101e25;

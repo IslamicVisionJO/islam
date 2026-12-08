@@ -5,6 +5,8 @@ on:
     branches: [digital-platform]
     paths:
       - src/arcade-games.js
+      - 'src/**.css'
+      - '.github/workflows/pages.yml'
 permissions:
   contents: read
   pages: write
@@ -30,6 +32,10 @@ jobs:
       - run: node tests/arcade-browser.spec.mjs
       - run: node --test tests/arcade-games.test.mjs tests/arcade-rooms.test.mjs
       - run: npm run build
+      - run: |
+          npm start > /tmp/islam-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:4173/islam/ -o /dev/null && break; sleep 1; done
+          node tests/emerald-platform.spec.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
