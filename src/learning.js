@@ -58,7 +58,7 @@ const Learning=(()=>{
  function open(id,initialTab='explanation',track=S.page==='learning'?(selectedTrack||'btec'):'btec'){
   const lesson=catalogLessons.find(l=>l.id===id);
   if(!lesson)return;
-  if(initialTab==='solutions'&&!id.startsWith('s1_')){BookSolutions.open(id);return;}
+  if(initialTab==='solutions'&&!id.startsWith('s1_')){BookSolutions.open(id,track);return;}
   if(selected!==id){
    Ministerial.reset();
    reviewLevel='easy';
@@ -85,8 +85,8 @@ const Learning=(()=>{
   if(S.session)return;
   if(Revision.restore())return;
   if(location.hash==='#learning/solutions'){BookSolutions.open();return;}
-  const solution=location.hash.match(/^#learning\/(u\d\d_l\d\d)\/solutions$/);
-  if(solution){BookSolutions.open(solution[1]);return;}
+  const solution=location.hash.match(/^#learning\/(?:(academic)\/)?(u\d\d_l\d\d)\/solutions$/);
+  if(solution){BookSolutions.open(solution[2],solution[1]?'academic':'btec');return;}
   if(location.hash==='#compendium'){Revision.open();return;}
   if(location.hash==='#learning/btec'){show(null,null,'learning','btec');return;}
   if(location.hash==='#learning/academic'){show(null,null,'learning','academic');return;}
@@ -300,7 +300,7 @@ const Learning=(()=>{
   if(!b)return;
   const {learning:action,id}=b.dataset;
   if(action==='open-questions'){openQuestions(id);return;}
-  if(action==='open'){open(id);return;}
+  if(action==='open'){open(id,'explanation',b.dataset.track||(S.page==='learning'?(selectedTrack||'btec'):'btec'));return;}
   if(action==='solutions-catalog'){BookSolutions.open();return;}
   if(action==='quiz'){open(id,LOCAL_REVIEW?'quiz':'explanation');return;}
   if(action==='questions-unit'){questionsUnit(id);return;}
@@ -308,7 +308,7 @@ const Learning=(()=>{
   if(action==='track'&&['btec','academic'].includes(id)){show(null,null,'learning',id);return;}
   if(action==='year'){const year=years.find(y=>y.id===id);if(year)show(year,null,S.page==='units'?'units':'learning');return;}
   if(action==='unit'){const unit=selectedYear?.units.find(u=>u.id===id);if(unit)show(selectedYear,unit,S.page==='units'?'units':'learning');return;}
-  if(action==='tab'&&id==='solutions'&&selectedYear.id==='btec2'){BookSolutions.open(selected);return;}
+  if(action==='tab'&&id==='solutions'&&selectedYear.id==='btec2'){BookSolutions.open(selected,selectedTrack);return;}
   if(action==='tab'){
    if(!lessonTabs.some(([key])=>key===id))return;
    tab=id;

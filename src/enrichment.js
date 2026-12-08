@@ -27,6 +27,7 @@ const Enrichment=(()=>{
   ['توزيع أدوار مشروع مشترك','يراعي الفريق طاقة كل فرد عند توزيع التكليف.','يتزامن موعد العرض المدرسي مع ظرف صحي لأحد أفراد الفريق.','اسأله عن الجزء الذي يستطيع إنجازه، ثم اتفقوا معه على بديل وموعد معقول، وراجعوا التنفيذ معًا.','البقرة 286','u01_l01','خواتيم سورة البقرة، الفصل الثاني ص 7']
  ];
  let rows=[], manage=false, edit=null, loading=false, message='', generation=0;
+ let mediaReady=false,draft=null,coverKey=null,mediaCounter=0,savingMedia=false;
  const admin=()=>authState().isAdmin;
  function lifeTopics(){
   return '<div class="enrichment-grid">'+topics.map(([title,value,example,practice,reference,lesson,pages])=>
@@ -37,7 +38,65 @@ const Enrichment=(()=>{
   return typeof raw==='string'&&/^[A-Za-z0-9+/]+={0,2}$/.test(raw)
    ? `<img loading="lazy" src="data:image/jpeg;base64,${raw}" alt="${e(alt)}">` : '';
  }
+ const mediaKey=()=>String(++mediaCounter);
+ function storedMedia(row){
+  const images=Array.isArray(row.images)?row.images:[];
+  const entries=Array.isArray(row.media)&&row.media.length?row.media:images.map((_,index)=>({kind:'image',index}));
+  return entries.filter(m=>m&&((m.kind==='image'&&Number.isInteger(m.index)&&images[m.index])||(m.kind==='video'&&typeof m.path==='string')||(m.kind==='external'&&typeof m.url==='string')));
+ }
+ function externalVideo(value){
+  try{
+   const url=new URL(value);
+   if(url.protocol!=='https:'||url.username||url.password)return null;
+   let id='';
+   if(['youtube.com','www.youtube.com','m.youtube.com'].includes(url.hostname)&&url.pathname==='/watch')id=url.searchParams.get('v')||'';
+   else if(url.hostname==='youtu.be')id=url.pathname.slice(1);
+   if(/^[A-Za-z0-9_-]{11}$/.test(id))return 'https://www.youtube.com/watch?v='+id;
+   if(['vimeo.com','www.vimeo.com'].includes(url.hostname)&&/^\/[0-9]{1,15}$/.test(url.pathname))return 'https://vimeo.com'+url.pathname;
+  }catch{}
+  return null;
+ }
+ function videoPlayer(path,title,poster=''){
+  return '<div class="steam-video"><video controls playsinline preload="none"'+(poster?' poster="'+e(poster)+'"':'')+' aria-label="'+e(title)+'"></video><button type="button" class="btn btn-outline" data-steam-play data-path="'+e(path)+'">تحميل الفيديو وتشغيله</button></div>';
+ }
+ function gallery(row){
+  const poster=Number.isInteger(row.cover_index)&&row.images?.[row.cover_index]?'data:image/jpeg;base64,'+row.images[row.cover_index]:'';
+  return storedMedia(row).map((m,i)=>{
+   if(m.kind==='image')return image(row.images[m.index],row.title+'، الصورة '+nf(i+1));
+   if(m.kind==='video')return videoPlayer(m.path,row.title+'، الفيديو '+nf(i+1),poster);
+   const url=externalVideo(m.url);
+   return url?'<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="'+e(url)+'">مشاهدة الفيديو الخارجي</a>':'';
+  }).join('');
+ }
+ function resetDraft(){
+  for(const item of draft||[])if(item.preview)URL.revokeObjectURL(item.preview);
+  draft=null;coverKey=null;
+ }
+ function ensureDraft(){
+  if(draft)return;
+  const row=edit||{};
+  draft=storedMedia(row).map(m=>({...m,key:mediaKey(),...(m.kind==='image'?{raw:row.images[m.index]}:{})}));
+  coverKey=draft.find(m=>m.kind==='image'&&m.index===row.cover_index)?.key||draft.find(m=>m.kind==='image')?.key||null;
+ }
+ function draftView(){
+  ensureDraft();
+  return draft.map((m,i)=>{
+   let preview='';
+   if(m.kind==='image')preview=m.preview?'<img src="'+e(m.preview)+'" alt="معاينة الصورة">':image(m.raw,'معاينة الصورة');
+   if(m.kind==='video')preview=m.preview?'<video src="'+e(m.preview)+'" controls playsinline preload="metadata"></video>':videoPlayer(m.path,'معاينة الفيديو');
+   if(m.kind==='external')preview='<a href="'+e(externalVideo(m.url)||'#')+'" target="_blank" rel="noopener noreferrer">معاينة الرابط</a>';
+   return '<article class="steam-draft-item" data-media-key="'+e(m.key)+'">'+preview+'<div class="steam-draft-actions"><span>'+e(m.file?.name||({image:'صورة',video:'فيديو',external:'فيديو خارجي'}[m.kind]))+'</span>'+
+    (m.kind==='image'?'<button type="button" class="btn" data-media-action="cover" data-key="'+e(m.key)+'" aria-pressed="'+(coverKey===m.key)+'">'+(coverKey===m.key?'الغلاف المحدد':'تعيين غلاف')+'</button>':'')+
+    '<button type="button" class="btn" data-media-action="up" data-key="'+e(m.key)+'" aria-label="نقل إلى الأعلى" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="btn" data-media-action="down" data-key="'+e(m.key)+'" aria-label="نقل إلى الأسفل" '+(i===draft.length-1?'disabled':'')+'>↓</button><button type="button" class="btn btn-outline" data-media-action="remove" data-key="'+e(m.key)+'">إزالة</button></div></article>';
+  }).join('')||'<p class="muted">لم تُضف وسائط بعد. يمكنك نشر إنجاز نصي فقط.</p>';
+ }
+ function advancedEditor(){
+  const row=edit||{};
+  return '<form id="steam-editor" class="surface panel" data-media-editor><h3>'+(row.id?'تعديل الإنجاز':'إضافة إنجاز')+'</h3><div class="enrichment-grid"><label>العنوان<input name="title" required maxlength="120" value="'+e(row.title)+'"></label><label>الطالب أو الفريق<input name="team" maxlength="120" value="'+e(row.team)+'"></label><label>التاريخ<input name="date" type="date" value="'+e(row.achievement_date)+'"></label></div><label>الوصف<textarea name="description" required maxlength="2000">'+e(row.description)+'</textarea></label><div class="enrichment-grid"><label>إضافة صور<input id="steam-add-images" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><label>إضافة فيديوهات<input id="steam-add-videos" type="file" accept="video/mp4,video/webm" multiple></label></div><p class="muted">حتى خمس صور (8 ميغابايت للصورة) وخمسة فيديوهات (20 ميغابايت للفيديو) وخمسة روابط YouTube أو Vimeo.</p><label>رابط فيديو خارجي<input id="steam-external-url" type="url" placeholder="https://"></label><button type="button" class="btn btn-outline" data-media-action="external">إضافة الرابط</button><div id="steam-draft-list">'+draftView()+'</div><label><input type="checkbox" name="published" '+(row.published?'checked':'')+'> نشر للزوار</label><div id="steam-upload-status" role="status" aria-live="polite"></div><progress id="steam-upload-progress" max="100" value="0" hidden aria-label="تقدم رفع الفيديو"></progress><button type="submit" class="btn btn-primary" '+(loading||savingMedia?'disabled':'')+'>حفظ الإنجاز</button>'+(row.id?'<button type="button" class="btn" data-steam="cancel">إلغاء التعديل</button>':'')+'</form>';
+ }
+ function refreshDraft(){const list=document.getElementById('steam-draft-list');if(list)list.innerHTML=draftView();}
  function editor(){
+  if(mediaReady)return advancedEditor();
   const row=edit||{};
   return `<form id="steam-editor" class="surface panel">
    <h3>${row.id?'تعديل الإنجاز':'إضافة إنجاز'}</h3>
@@ -49,7 +108,7 @@ const Enrichment=(()=>{
    </div>
    <label>الوصف<textarea name="description" required maxlength="2000">${e(row.description)}</textarea></label>
    ${(row.images||[]).map((img,i)=>`<label><input name="keep" type="checkbox" value="${i}" checked> الاحتفاظ بالصورة ${nf(i+1)}</label>`).join('')}
-   <p class="muted">حتى خمس صور بصيغة JPEG أو PNG أو WebP. الحد للملف الأصلي 8 ميغابايت.</p>
+   <p class="muted">حتى خمس صور بصيغة JPEG أو PNG أو WebP. الحد للملف الأصلي 8 ميغابايت. رفع الفيديو يتطلب تفعيل تحديث الوسائط 025 في Supabase.</p>
    <label><input type="checkbox" name="published" ${row.published?'checked':''}> نشر للزوار</label>
    <button type="submit" class="btn btn-primary" ${loading?'disabled':''}>حفظ الإنجاز</button>
    ${row.id?'<button type="button" class="btn" data-steam="cancel">إلغاء التعديل</button>':''}
@@ -68,7 +127,7 @@ const Enrichment=(()=>{
    ${loading?'<p role="status">جارٍ تحميل الإنجازات…</p>':''}
    ${shown.length?`<div class="enrichment-grid">${shown.map(row=>`<article class="surface panel">
     <h3>${e(row.title)}</h3><p>${e(row.description)}</p><p><small>${e([row.team,row.achievement_date].filter(Boolean).join(' · '))}</small></p>
-    <div class="steam-gallery">${row.images.map((img,i)=>image(img,`${row.title}، الصورة ${nf(i+1)}`)).join('')}</div>
+    <div class="steam-gallery">${gallery(row)}</div>
     ${authorized?`<p>${row.published?'منشور':'مسودة'}</p><button class="btn" data-steam="edit" data-id="${e(row.id)}">تعديل</button>
     <button class="btn btn-outline" data-steam="delete" data-id="${e(row.id)}">حذف</button>`:''}
    </article>`).join('')}</div>`:loading||message?'':'<p>سيتم إضافة الإنجازات قريبًا.</p>'}</section>`;
@@ -80,7 +139,8 @@ const Enrichment=(()=>{
   loading=true;message='';repaint();
   try{
    const result=await Auth.steamRpc('steam_list',{p_manage:manage&&admin()});
-   if(request===generation&&identity===authState().user?.id)rows=result;
+   const capability=admin()?await Auth.steamRpc('steam_media_status').catch(()=>false):false;
+   if(request===generation&&identity===authState().user?.id){rows=result;mediaReady=capability===true;}
   }catch(error){
    if(request===generation){rows=[];message=error.message;}
   }finally{if(request===generation){loading=false;repaint();}}
@@ -101,10 +161,85 @@ const Enrichment=(()=>{
    return encoded;
   }finally{bitmap.close();}
  }
+ async function submitMedia(formElement){
+  if(savingMedia||!admin()||!manage)return;
+  ensureDraft();
+  const form=new FormData(formElement),oldPaths=storedMedia(edit||{}).filter(m=>m.kind==='video').map(m=>m.path);
+  const uploaded=[],images=[],media=[];let cover=null,committed=false;
+  const status=formElement.querySelector('#steam-upload-status'),bar=formElement.querySelector('#steam-upload-progress');
+  const controls=[...formElement.querySelectorAll('input,textarea,button')].filter(el=>!el.disabled);
+  controls.forEach(el=>el.disabled=true);savingMedia=true;
+  try{
+   const files=draft.filter(m=>m.kind==='video'&&m.file);let videoNumber=0;
+   for(const m of draft){
+    if(m.kind==='image'){
+     const index=images.length;
+     images.push(m.file?await encode(m.file):m.raw);
+     media.push({kind:'image',index});if(m.key===coverKey)cover=index;
+    }else if(m.kind==='video'){
+     let path=m.path;
+     if(m.file){
+      videoNumber++;bar.hidden=false;bar.value=0;status.textContent='رفع الفيديو '+nf(videoNumber)+' من '+nf(files.length)+'…';
+      path=await Auth.steamUploadVideo(m.file,p=>{bar.value=p;status.textContent='رفع الفيديو '+nf(videoNumber)+' من '+nf(files.length)+' · '+nf(p)+'٪';});
+      uploaded.push(path);
+     }
+     media.push({kind:'video',path});
+    }else if(m.kind==='external')media.push({kind:'external',url:m.url});
+   }
+   status.textContent='حفظ الإنجاز…';
+   await Auth.steamRpc('steam_save_media',{p_id:edit?.id||null,p_title:form.get('title'),p_description:form.get('description'),p_date:form.get('date')||null,p_team:form.get('team'),p_published:form.has('published'),p_images:images,p_media:media,p_cover:cover});
+   committed=true;
+   const removed=oldPaths.filter(path=>!media.some(m=>m.kind==='video'&&m.path===path));
+   try{await Auth.steamRemoveVideos(removed);}catch(error){notify(error.message);}
+   edit=null;resetDraft();await load();notify('تم حفظ الإنجاز.');
+  }catch(error){
+   if(!committed&&uploaded.length)try{await Auth.steamRemoveVideos(uploaded);}catch{notify('تعذر تنظيف بعض الملفات غير المرتبطة بإنجاز.');}
+   status.textContent=error.message;notify(error.message);
+  }finally{savingMedia=false;controls.forEach(el=>el.disabled=false);}
+ }
+ document.addEventListener('change',ev=>{
+  if(!admin()||!manage||!mediaReady||savingMedia)return;
+  const input=ev.target;
+  const kind=input.id==='steam-add-images'?'image':input.id==='steam-add-videos'?'video':null;
+  if(!kind)return;
+  ensureDraft();
+  const files=[...input.files];input.value='';
+  if(draft.filter(m=>m.kind===kind).length+files.length>5){notify('الحد الأقصى خمسة ملفات لكل نوع.');return;}
+  const types=kind==='image'?['image/jpeg','image/png','image/webp']:['video/mp4','video/webm'];
+  const limit=(kind==='image'?8:20)*1024*1024;
+  if(files.some(file=>!types.includes(file.type)||!file.size||file.size>limit)){notify('ملف غير مدعوم أو يتجاوز الحد المسموح.');return;}
+  for(const file of files){const key=mediaKey();draft.push({kind,key,file,preview:URL.createObjectURL(file)});if(kind==='image'&&!coverKey)coverKey=key;}
+  refreshDraft();
+ });
+ document.addEventListener('click',async ev=>{
+  const play=ev.target.closest('[data-steam-play]');
+  if(play){
+   play.disabled=true;
+   try{const video=play.parentElement.querySelector('video');video.src=await Auth.steamVideoUrl(play.dataset.path);play.hidden=true;await video.play().catch(()=>{});}
+   catch(error){notify(error.message);play.disabled=false;}
+   return;
+  }
+  const button=ev.target.closest('[data-media-action]');
+  if(!button||!admin()||!manage||!mediaReady||savingMedia)return;
+  ensureDraft();const action=button.dataset.mediaAction;
+  if(action==='external'){
+   const field=document.getElementById('steam-external-url'),url=externalVideo(field.value);
+   if(!url){notify('أدخل رابط YouTube أو Vimeo صالحًا باستخدام HTTPS.');return;}
+   if(draft.filter(m=>m.kind==='external').length>=5){notify('الحد الأقصى خمسة روابط.');return;}
+   draft.push({kind:'external',key:mediaKey(),url});field.value='';refreshDraft();return;
+  }
+  const i=draft.findIndex(m=>m.key===button.dataset.key);if(i<0)return;
+  if(action==='remove'){const [item]=draft.splice(i,1);if(item.preview)URL.revokeObjectURL(item.preview);if(coverKey===item.key)coverKey=draft.find(m=>m.kind==='image')?.key||null;}
+  if(action==='cover'&&draft[i].kind==='image')coverKey=draft[i].key;
+  if(action==='up'&&i>0)[draft[i-1],draft[i]]=[draft[i],draft[i-1]];
+  if(action==='down'&&i<draft.length-1)[draft[i+1],draft[i]]=[draft[i],draft[i+1]];
+  refreshDraft();
+ });
  document.addEventListener('submit',async ev=>{
   if(ev.target.id!=='steam-editor')return;
   ev.preventDefault();
   if(!admin()||!manage||loading)return;
+  if(ev.target.hasAttribute('data-media-editor')){await submitMedia(ev.target);return;}
   const form=new FormData(ev.target), button=ev.submitter;
   const editing=edit;
   const files=[...ev.target.elements.images.files];
@@ -123,13 +258,13 @@ const Enrichment=(()=>{
   const btn=ev.target.closest('[data-steam]');
   if(!btn||!admin())return;
   const action=btn.dataset.steam;
-  if(action==='manage'){manage=!manage;edit=null;rows=[];await load();return;}
-  if(!manage||loading)return;
-  if(action==='edit'){edit=rows.find(row=>row.id===btn.dataset.id)||null;repaint();document.querySelector('#steam-editor')?.scrollIntoView();}
-  if(action==='cancel'){edit=null;repaint();}
-  if(action==='delete'&&window.confirm('هل تريد حذف هذا الإنجاز وصوره؟')){
+  if(action==='manage'){if(savingMedia)return;manage=!manage;edit=null;resetDraft();rows=[];await load();return;}
+  if(!manage||loading||savingMedia)return;
+  if(action==='edit'){resetDraft();edit=rows.find(row=>row.id===btn.dataset.id)||null;repaint();document.querySelector('#steam-editor')?.scrollIntoView();}
+  if(action==='cancel'){edit=null;resetDraft();repaint();}
+  if(action==='delete'&&window.confirm('هل تريد حذف هذا الإنجاز وجميع وسائطه؟')){
    btn.disabled=true;
-   try{await Auth.steamRpc('steam_delete',{p_id:btn.dataset.id});edit=null;await load();}
+   try{const row=rows.find(r=>r.id===btn.dataset.id);const paths=storedMedia(row||{}).filter(m=>m.kind==='video').map(m=>m.path);await Auth.steamRpc('steam_delete',{p_id:btn.dataset.id});if(paths.length)try{await Auth.steamRemoveVideos(paths);}catch(error){notify(error.message);}edit=null;resetDraft();await load();}
    catch(error){notify(error.message);}finally{btn.disabled=false;}
   }
  });

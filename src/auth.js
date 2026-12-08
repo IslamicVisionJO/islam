@@ -256,13 +256,52 @@ const Auth=(()=>{
   return data;
  }
  async function steamRpc(name,args={}){
-  if(!['steam_list','steam_save','steam_delete'].includes(name))throw Error('طلب غير صالح');
+  if(!['steam_list','steam_save','steam_save_media','steam_delete','steam_media_status'].includes(name))throw Error('طلب غير صالح');
   if(!client)throw Error('خدمة الإنجازات غير متصلة.');
-  const manage=name!=='steam_list'||args.p_manage;
+  const manage=!['steam_list','steam_media_status'].includes(name)||args.p_manage;
   if(manage){requireAccount();if(!state.isAdmin)throw Error('إدارة الإنجازات تحتاج صلاحية إدارية.');}
   const {data,error}=await client.rpc(name,args);
-  if(error)throw Error(error.code==='42501'?'لا توجد صلاحية لهذا الطلب.':'تعذر الاتصال بخدمة الإنجازات أو حفظ البيانات.');
+  if(error)throw Error(error.code==='42501'?'لا توجد صلاحية لهذا الطلب.':name==='steam_save_media'&&['PGRST202','42883','42P01'].includes(error.code)?'يلزم تطبيق تحديث الوسائط 025 في Supabase.':error.code==='22023'?'الوسائط أو ترتيبها أو رابط الفيديو غير صالح.':'تعذر الاتصال بخدمة الإنجازات أو حفظ البيانات.');
   return data;
+ }
+ async function steamUploadVideo(file,onProgress=()=>{}){
+  requireAdmin();const id=state.user.id;await checkSession(id);
+  const extension=file.type==='video/mp4'?'mp4':file.type==='video/webm'?'webm':null;
+  if(!extension||!file.size||file.size>20*1024*1024)fail('صيغة الفيديو غير مدعومة أو حجمه يتجاوز 20 ميغابايت.');
+  const header=new Uint8Array(await file.slice(0,12).arrayBuffer());
+  const valid=extension==='mp4'?String.fromCharCode(...header.slice(4,8))==='ftyp':header[0]===0x1a&&header[1]===0x45&&header[2]===0xdf&&header[3]===0xa3;
+  if(!valid)fail('محتوى الفيديو لا يطابق صيغته المعلنة.');
+  const config=publicConfig(AUTH_CONFIG),path=id+'/'+crypto.randomUUID()+'.'+extension;
+  const {data,error}=await client.auth.getSession();
+  if(error||data.session?.user?.id!==id)fail('تغير الحساب قبل الرفع.');
+  await new Promise((resolve,reject)=>{
+   const request=new XMLHttpRequest();
+   request.open('POST',config.url+'/storage/v1/object/steam-videos/'+path.split('/').map(encodeURIComponent).join('/'));
+   request.setRequestHeader('apikey',config.publishableKey);
+   request.setRequestHeader('Authorization','Bearer '+data.session.access_token);
+   request.setRequestHeader('Content-Type',file.type);
+   request.setRequestHeader('x-upsert','false');
+   request.timeout=300000;
+   request.upload.onprogress=event=>{if(event.lengthComputable)onProgress(Math.round(event.loaded/event.total*100));};
+   request.onload=()=>request.status>=200&&request.status<300?resolve():reject(Error('فشل رفع الفيديو (HTTP '+request.status+'). تحقق من إعداد التخزين والصلاحيات والمساحة.'));
+   request.onerror=()=>reject(Error('انقطع الاتصال أثناء رفع الفيديو.'));
+   request.ontimeout=()=>reject(Error('انتهت مهلة رفع الفيديو.'));
+   request.onabort=()=>reject(Error('أُلغي رفع الفيديو.'));
+   request.send(file);
+  });
+  await checkSession(id);onProgress(100);return path;
+ }
+ async function steamVideoUrl(path){
+  if(!client||typeof path!=='string'||!/^([0-9a-f-]{36}\/){1}[0-9a-f-]{36}\.(mp4|webm)$/.test(path))fail('مسار الفيديو غير صالح.');
+  const {data,error}=await client.storage.from('steam-videos').createSignedUrl(path,3600);
+  if(error||!data?.signedUrl)fail('تعذر تحميل الفيديو أو لا توجد صلاحية لمشاهدته.');
+  return data.signedUrl;
+ }
+ async function steamRemoveVideos(paths){
+  requireAdmin();
+  if(!paths.length)return;
+  const {error}=await client.storage.from('steam-videos').remove(paths);
+  if(error)fail('تم حفظ الإنجاز، لكن تعذر تنظيف بعض ملفات الفيديو غير المستخدمة.');
  }
  async function wallRpc(name,args={}){
   if(!['game_matchmake','wall_start','wall_act','wall_board','wall_admin','wall_match'].includes(name))fail('طلب غير صالح.');
@@ -303,5 +342,5 @@ const Auth=(()=>{
   requireAccount();const id=state.user.id;await checkSession(id);
   return {channel:client.channel('arcade-practice-v1:'+code,{config:{broadcast:{self:false,ack:true}}}),remove:ch=>client.removeChannel(ch)};
  }
- return {arcadeRpc,arcadeVerify,arcadeChannel,wallRpc,steamRpc,knowledgeRpc,millionRpc,init,current,prepareStorage,signInEmail,signUpEmail,enterGuest,signOut,syncNow,flush,resolveConflict,resetProgress,adminRoster,adminStudentDetails,adminAllowAccount,adminDisableAccount,publicConfig,duelRpc};
+ return {arcadeRpc,arcadeVerify,arcadeChannel,wallRpc,steamRpc,steamUploadVideo,steamVideoUrl,steamRemoveVideos,knowledgeRpc,millionRpc,init,current,prepareStorage,signInEmail,signUpEmail,enterGuest,signOut,syncNow,flush,resolveConflict,resetProgress,adminRoster,adminStudentDetails,adminAllowAccount,adminDisableAccount,publicConfig,duelRpc};
 })();
