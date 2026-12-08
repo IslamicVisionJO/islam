@@ -172,4 +172,3 @@ if (reviewPreview) {
   await writeGameUpdateGuide(root);
   await rm(path.join(root,'dist/vendor/pdfjs'),{recursive:true,force:true});
 }
-await (await import('./build-offline-arcade.mjs')).offlineArcade(root,path.join(root,reviewPreview?'.review-dist':'dist'));

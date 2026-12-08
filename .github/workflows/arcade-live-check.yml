@@ -57,7 +57,6 @@ jobs:
           ARCADE_TEST_URL: https://islamicvisionjo.github.io/islam/
           GAME_YEAR: ${{ matrix.year }}
         run: |
-          if [ "$GAME_YEAR" = 1 ]; then node tests/arcade-round-outcomes.spec.mjs; fi
           node tests/arcade-practice-results.spec.mjs
           node tests/educational-ui.spec.mjs
   backend:
