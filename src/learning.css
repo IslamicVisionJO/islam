@@ -180,3 +180,5 @@ html:fullscreen .layout:has(.revision-reader) :is(.sidebar,.topbar,.site-footer,
 .learning-panel .guide-section article h4{font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}
 .learning-panel .guide-section article p{line-height:1.95}
 @media(max-width:560px){.learning-trail{gap:.25rem .4rem;padding:9px 10px;font-size:.88rem}.learning-panel .guide-section article{padding:13px}}
+
+.learning-tracks .panel{display:flex;flex-direction:column;gap:12px;align-items:flex-start;transition:transform .2s,border-color .2s}.learning-tracks .panel:hover{transform:translateY(-2px);border-color:var(--green)}.learning-tracks .panel .btn{margin-top:auto;align-self:stretch}.track-icon{display:grid;place-items:center;border:1px solid var(--line);background:var(--panel2);color:var(--green);width:52px;height:52px;border-radius:14px}@media(prefers-reduced-motion:reduce){.learning-tracks .panel{transition:none}.learning-tracks .panel:hover{transform:none}}
