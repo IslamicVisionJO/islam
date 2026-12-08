@@ -72,9 +72,18 @@ try{
  });
  assert.ok(contrast.slice(0,3).every(n=>n>=4.5));
  assert.ok(contrast[3]>=3);
+ // The change handler awaits persistence and replaces the settings DOM.
+ // Wait for the rendered root state, then query the currently connected checkbox.
  await page.locator('#effects-low').check();
- assert.equal(await page.locator('#effects-low').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(6, 91, 65)');
+ await page.waitForFunction(()=>{
+  const el=document.querySelector('#effects-low');
+  return document.documentElement.classList.contains('effects-low')&&el?.isConnected&&el.checked&&getComputedStyle(el).backgroundColor==='rgb(6, 91, 65)';
+ });
  await page.locator('#effects-low').uncheck();
+ await page.waitForFunction(()=>{
+  const el=document.querySelector('#effects-low');
+  return !document.documentElement.classList.contains('effects-low')&&el?.isConnected&&!el.checked&&getComputedStyle(el).backgroundColor==='rgb(7, 92, 67)';
+ });
  await page.locator('#sound-volume').focus();
  await page.keyboard.press('ArrowLeft');
  const qa=await page.evaluate(()=>{
