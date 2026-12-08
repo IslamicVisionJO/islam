@@ -121,7 +121,7 @@ const Wall=(()=>{
  function install(result){
   round=result;mark=performance.now();stateRequested=false;
   if(round?.phase==='finished'){
-   if(!ranked&&round.reason!=='abandoned'){localBest=Math.max(localBest,round.score);if(!round.credited&&typeof PlatformRanking!=='undefined'){round.credited=true;void PlatformRanking.credit(round.receipts.filter(x=>x.correct).map(x=>({id:x.id,response:x.choice})),'games').then(notify);}}
+   if(!ranked&&round.reason!=='abandoned'){localBest=Math.max(localBest,round.score);if(!round.credited&&typeof PlatformRanking!=='undefined'){round.credited=true;notify(PlatformRanking.practiceNotice());}}
    playSound(round.reason==='complete'?'win':round.reason==='danger'?'defeat':'finish');if(ranked)void refreshBoard();
   }
   ui();

@@ -47,5 +47,17 @@ test('lesson video policies and platform credits: permissions, private drafts, r
   assert.equal(board.me.points,20);assert.equal(board.me.rank,1);assert.equal(board.top[0].games,10);
   await assert.rejects(()=>call('anon',null,'select public.platform_leaderboard()'),{code:'42501'});
   await assert.rejects(()=>write(ids.host,'insert into school_private.platform_answer_credits values($1,$2,$3)',[ids.host,'games','cheat']),{code:'42501'});
+  // Upgrade 027: existing direct credits remain stored but are excluded from ranking.
+  await db.exec(await read('027_server_verified_ranking.sql'));
+  await assert.rejects(()=>write(ids.host,credit,['games',right]),{code:'42501'});
+  await assert.rejects(()=>call('anon',null,credit,['games',right]),{code:'42501'});
+  assert.equal((await db.query('select count(*)::int as n from school_private.platform_answer_credits')).rows[0].n,2);
+  assert.equal((await call('authenticated',ids.host,'select public.platform_leaderboard() as result'))[0].result.me.points,0);
+  await db.query("insert into school_private.wall_rounds(user_id,receipts,finished_at,hidden) values($1,$2::jsonb,now(),false)",[ids.host,JSON.stringify([{id:'verified-wall-q',correct:true},{id:'wrong-wall-q',correct:false}])]);
+  await db.query("insert into school_private.wall_rounds(user_id,receipts,finished_at,hidden) values($1,$2::jsonb,now(),false)",[ids.host,JSON.stringify([{id:'verified-wall-q',correct:true}])]);
+  await db.query("insert into school_private.wall_rounds(user_id,receipts,finished_at,hidden) values($1,$2::jsonb,now(),true)",[ids.host,JSON.stringify([{id:'hidden-wall-q',correct:true}])]);
+  const secureBoard=(await call('authenticated',ids.host,'select public.platform_leaderboard() as result'))[0].result;
+  assert.equal(secureBoard.me.points,10);assert.equal(secureBoard.me.games,10);assert.equal(secureBoard.me.rank,1);
+  assert.equal(secureBoard.top[0].points,10);
  }finally{await db.close();}
 });

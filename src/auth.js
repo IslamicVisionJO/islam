@@ -307,7 +307,7 @@ const Auth=(()=>{
   if(error)fail('تم حفظ الإنجاز، لكن تعذر تنظيف بعض ملفات الفيديو غير المستخدمة.');
  }
  async function platformRpc(name,args={}){
-  const names=['lesson_video_list','lesson_video_save','lesson_video_delete','platform_credit_answers','platform_leaderboard'];
+  const names=['lesson_video_list','lesson_video_save','lesson_video_delete','platform_leaderboard'];
   if(!names.includes(name))fail('طلب غير صالح.');
   await init();if(!client)fail('خدمة المنصة غير متصلة.');
   if(name==='lesson_video_save'||name==='lesson_video_delete'||args.p_manage)requireAdmin();
