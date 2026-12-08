@@ -3,12 +3,12 @@ import path from 'node:path';
 
 export async function writeGameUpdateGuide(root){
  const directory=path.join(root,'supabase/migrations');
- const files=(await readdir(directory)).filter(f=>/^0(18|19|20|21|22|23)_.*\.sql$/.test(f)).sort();
+ const files=(await readdir(directory)).filter(f=>/^0(18|19|20|21|22|23|24)_.*\.sql$/.test(f)).sort();
  const steps=[];
  for(const name of files){
   const sql=await readFile(path.join(directory,name),'utf8');
   if(Buffer.byteLength(sql)<60000){steps.push({name,sql});continue;}
-  // The two data-only migrations have one complete INSERT per line.
+  // The data-only migrations have one complete INSERT per line.
   const statements=sql.trim().split('\n').filter(s=>s!=='begin;'&&s!=='commit;');
   let batch=[];
   const flush=()=>{if(batch.length)steps.push({name,sql:['begin;',...batch,'commit;'].join('\n')});batch=[];};
