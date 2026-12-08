@@ -121,7 +121,7 @@ const Wall=(()=>{
  function install(result){
   round=result;mark=performance.now();stateRequested=false;
   if(round?.phase==='finished'){
-   if(!ranked&&round.reason!=='abandoned')localBest=Math.max(localBest,round.score);
+   if(!ranked&&round.reason!=='abandoned'){localBest=Math.max(localBest,round.score);if(!round.credited&&typeof PlatformRanking!=='undefined'){round.credited=true;notify(PlatformRanking.practiceNotice());}}
    playSound(round.reason==='complete'?'win':round.reason==='danger'?'defeat':'finish');if(ranked)void refreshBoard();
   }
   ui();

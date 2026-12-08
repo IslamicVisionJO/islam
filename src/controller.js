@@ -205,6 +205,7 @@ async function finishSession(){
   try{await db.batch({results:clone(S.results),profile:clone(S.profile),mistakes:clone(S.mistakes)},['active'],scopeOptions(token));}
   catch(error){S.results.length=oldLength;S.profile=oldProfile;S.mistakes=oldMistakes;s.phase='locked';notify('تعذر حفظ النتيجة. احتُفظ بالجولة، حاول الإنهاء مجددًا أو صدّر التقدم.');render();throw error;}
   S.finished=result;S.session=null;S.selected=null;
+  if(typeof PlatformRanking!=='undefined'){if(s.mode==='duel')PlatformRanking.invalidate();else notify(PlatformRanking.practiceNotice());}
   if(typeof persistAchievements==='function')await persistAchievements().catch(()=>notify('حُفظت النتيجة، وتعذر حفظ تاريخ الإنجاز الآن.'));
   playSound(S.profile.level>(oldProfile.level||1)?'level':s.mode==='duel'?(winner===null?'tie':'win'):'finish');go('result');
  })();

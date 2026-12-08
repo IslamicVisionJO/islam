@@ -12,11 +12,30 @@ function run(source){
  let hooks;const doc=new Node();doc.body=new Node();doc.createElement=t=>new Node(t);let uid=0;
  const api=new Function("document","S","EducationalContent","firstScope","isStandaloneGameQuestion","storageScope","notify","crypto","performance","requestAnimationFrame","cancelAnimationFrame","window","testHook","e",code+"\nreturn ArcadeGames;")(doc,{valid:bank},{pool:b=>b},()=>false,()=>true,()=>"account",()=>{}, {randomUUID:()=>String(++uid)}, {now:()=>0},()=>1,()=>{},{},x=>hooks=x,String);
  const results=[];const check=(name,ok)=>results.push({name,pass:!!ok});
- for(let i=0;i<3;i++){let h;try{doc.handlers.click({target:{closest:()=>({dataset:{arcade:String(i),unit:"u",lesson:"l"}})}});h=hooks;h.start();check(i+" start with player control",h.get().active&&!h.get().current);h.setElapsed(8);h.update(.001);h.answer("a",{classList:{add(){}}});h.answer("a",{classList:{add(){}}});check(i+" correct reward once",h.get().correct===1&&h.get().score===150);check(i+" resume",h.get().current===null);const s=h.get().state;
- if(i===0){s.board[19]=Array(10).fill(1);h.input("down");check("tetris clears full row",s.lines===1&&s.board.length===20&&h.get().score>=250);}
- if(i===1){s.enemies=[{x:s.x,y:350,c:"#fff"}];h.input("up");for(let j=0;j<7;j++)h.update(.02);check("space projectile kills enemy and advances wave",s.enemies.length>1&&s.wave===2&&h.get().score>=400);}
- if(i===2){s.grid=Array.from({length:11},()=>Array(8).fill(-1));s.grid[0][0]=s.grid[0][1]=0;h.bubbleSet({x:96,y:25,c:0});check("bubble match",h.get().score>=240);}
- h.draw();check(i+" canvas draw calls",true);h.setElapsed(26);h.update(.001);check(i+" next question",!!h.get().current);if(h.get().current){h.answer("b",{classList:{add(){}}});check(i+" wrong answer counted",h.get().wrong===1);}h.finish("done");check(i+" finish",h.get().ended&&!h.get().active);h.close();}catch(err){results.push({name:i+" runtime",pass:false,error:String(err)});try{h?.close()}catch{}}}
+ for(let i=0;i<3;i++){let h;try{
+  doc.handlers.click({target:{closest:()=>({dataset:{arcade:String(i),unit:"u",lesson:"l"}})}});h=hooks;h.start();
+  check(i+" start with player control",h.get().active&&!h.get().current);
+  const s=h.get().state;
+  if(i===0){
+   const m=s.piece.m.map(r=>r.slice()),x=s.x;
+   h.input("down");check("blocks wait for answer without changing piece",!!h.get().current&&s.x===x&&s.board.flat().every(v=>!v));
+   h.answer("a");const score=h.get().score;h.answer("a");check("blocks correct locks chosen piece once",h.get().correct===1&&score>=150&&h.get().score===score&&s.lastPlacement.column===x&&s.board.some(r=>r.slice(x,x+m[0].length).some(Boolean)));
+   const x2=s.x;h.input("down");h.answer("b");check("blocks wrong moves to a different column",h.get().wrong===1&&s.lastPlacement.column!==x2);
+   s.board[19]=Array(10).fill(1);h.input("down");h.answer("a");check("tetris clears full row",s.lines===1&&s.board.length===20);
+  }
+  if(i===1){
+   h.setElapsed(8);h.update(.001);h.answer("a");h.answer("a");check("space correct reward once",h.get().correct===1&&h.get().score===150&&h.get().health===4&&s.shield>=6&&s.boost===8);
+   s.enemies=[{x:s.x,y:350,c:"#fff"}];h.input("up");for(let j=0;j<7;j++)h.update(.02);check("space projectile kills enemy and advances wave",s.enemies.length>1&&s.wave===2&&h.get().score>=400);
+   h.setElapsed(26);h.update(.001);check("space next question",!!h.get().current);h.answer("b");const x=s.x;h.input("left");check("space wrong loses life and freezes control",h.get().wrong===1&&h.get().health===3&&s.frozen===3&&s.x===x);
+  }
+  if(i===2){
+   const aim=s.aim;h.input("up");check("bubble shot waits for answer",!!h.get().current&&!s.ball);
+   h.answer("a");h.answer("a");check("bubble correct shoots chosen direction once",h.get().correct===1&&h.get().score===150&&!!s.ball&&Math.abs(s.ball.vx-Math.cos(aim)*365)<.01);
+   s.ball=null;s.grid=Array.from({length:11},()=>Array(8).fill(-1));s.grid[0][0]=s.grid[0][1]=0;h.bubbleSet({x:96,y:25,c:0});check("bubble match",h.get().score>=240);
+   const current=h.get().state,before=current.grid[0].slice();h.input("down");h.answer("b");check("bubble wrong blocks launch and adds whole row",h.get().wrong===1&&!current.ball&&current.grid[0].every(v=>v>=0)&&JSON.stringify(current.grid[1])===JSON.stringify(before));
+  }
+  check(i+" resume",h.get().current===null);h.draw();check(i+" canvas draw calls",true);h.finish("done");check(i+" finish",h.get().ended&&!h.get().active);h.close();
+ }catch(err){results.push({name:i+" runtime",pass:false,error:String(err)});try{h?.close()}catch{}}}
  hooks=null;doc.handlers.click({target:{closest:()=>({dataset:{arcade:"3"}})}});check("retired tiles game cannot launch",hooks===null);
  return results;
 }
