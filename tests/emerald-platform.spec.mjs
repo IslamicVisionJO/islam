@@ -24,15 +24,33 @@ try{
   assert.deepEqual(await page.locator(sel+' .brand-accent').allTextContents(),['مية','مية']);
  }
  // The uniform action theme must never recolor navigation or override its active state.
+ const savedSidebar=await page.evaluate(()=>{const old=S.settings.sidebarColor;S.settings.sidebarColor='';render();return old;});
+ await page.locator('.sidebar .nav-item.active').waitFor({state:'visible'});
  const navColors=await page.evaluate(()=>{
-  const color=el=>getComputedStyle(el).backgroundColor;
-  return {inactive:color(document.querySelector('.sidebar .nav-item:not(.active)')),active:color(document.querySelector('.sidebar .nav-item.active')),
-   mobileInactive:color(document.querySelector('.mobile-bottom button:not(.active)')),mobileActive:color(document.querySelector('.mobile-bottom button.active'))};
+  const style=sel=>getComputedStyle(document.querySelector(sel));
+  return {inactive:style('.sidebar .nav-item:not(.active)').backgroundColor,active:style('.sidebar .nav-item.active').backgroundColor};
  });
- assert.notEqual(navColors.active,'rgb(7, 92, 67)');
+ assert.equal(navColors.active,'rgb(36, 74, 61)');
  assert.equal(navColors.inactive,'rgba(0, 0, 0, 0)');
- assert.equal(navColors.mobileInactive,'rgba(0, 0, 0, 0)');
- assert.notEqual(navColors.mobileActive,'rgb(7, 92, 67)');
+ // Mobile button backgrounds are defined by a responsive rule: inspect only while visible.
+ await page.setViewportSize({width:390,height:844});
+ await page.locator('.mobile-bottom').waitFor({state:'visible'});
+ const mobileColors=await page.evaluate(()=>{
+  const style=sel=>getComputedStyle(document.querySelector(sel));
+  const a=style('.mobile-bottom button.active'),b=style('.mobile-bottom button:not(.active)');
+  return {active:a.backgroundColor,inactive:b.backgroundColor,activeColor:a.color,inactiveColor:b.color};
+ });
+ assert.equal(mobileColors.active,'rgba(0, 0, 0, 0)');
+ assert.equal(mobileColors.inactive,'rgba(0, 0, 0, 0)');
+ assert.notEqual(mobileColors.activeColor,mobileColors.inactiveColor);
+ // Also check the independent custom sidebar palette, which has its own active background.
+ await page.evaluate(()=>{S.settings.sidebarColor='#ffffff';render();});
+ const customMobile=await page.evaluate(()=>{const s=getComputedStyle(document.querySelector('.mobile-bottom button.active'));return [s.backgroundColor,s.color];});
+ assert.deepEqual(customMobile,['rgb(224, 224, 224)','rgb(0, 0, 0)']);
+ await page.setViewportSize({width:1366,height:900});
+ const customDesktop=await page.locator('.sidebar .nav-item.active').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color];});
+ assert.deepEqual(customDesktop,['rgb(224, 224, 224)','rgb(0, 0, 0)']);
+ await page.evaluate(value=>{S.settings.sidebarColor=value;render();},savedSidebar??'');
  // Exercise actual settings controls and the shared question/solution styles.
  await page.evaluate(()=>go('settings'));
  const colors=await page.evaluate(()=>{
