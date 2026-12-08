@@ -30,8 +30,20 @@ try{
   return {panel:style('.settings-grid .panel'),field:style('#setting-name'),select:style('#setting-theme'),
    check:style('#effects-low'),range:style('#sound-volume','accentColor'),text:style('#setting-name','color')};
  });
- assert.deepEqual(colors,{panel:'rgb(220, 238, 228)',field:'rgb(207, 229, 216)',select:'rgb(207, 229, 216)',
-  check:'rgb(207, 229, 216)',range:'rgb(6, 91, 65)',text:'rgb(22, 56, 43)'});
+ assert.deepEqual(colors,{panel:'rgb(16, 185, 130)',field:'rgb(16, 185, 130)',select:'rgb(16, 185, 130)',
+  check:'rgb(16, 185, 130)',range:'rgb(6, 91, 65)',text:'rgb(16, 42, 36)'});
+ // Surface and text contrast are tested on the exact default page green.
+ const contrast=await page.evaluate(()=>{
+  const luminance=rgb=>{const v=rgb.match(/\d+/g).slice(0,3).map(n=>Number(n)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2];};
+  const bg=luminance(getComputedStyle(document.body).backgroundColor);
+  const root=getComputedStyle(document.documentElement);
+  return ['--fg','--sub','--muted','--line'].map(key=>{
+   const el=document.createElement('span');el.style.color=root.getPropertyValue(key);document.body.append(el);
+   const l=luminance(getComputedStyle(el).color);el.remove();return (Math.max(bg,l)+.05)/(Math.min(bg,l)+.05);
+  });
+ });
+ assert.ok(contrast.slice(0,3).every(n=>n>=4.5));
+ assert.ok(contrast[3]>=3);
  await page.locator('#effects-low').check();
  assert.equal(await page.locator('#effects-low').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(6, 91, 65)');
  await page.locator('#effects-low').uncheck();
@@ -43,7 +55,7 @@ try{
   const result=[...sample.querySelectorAll('.question-card,.choice,.book-answer')].map(el=>getComputedStyle(el).backgroundColor);
   sample.remove();return result;
  });
- assert.deepEqual(qa,['rgb(220, 238, 228)','rgb(207, 229, 216)','rgb(220, 238, 228)']);
+ assert.deepEqual(qa,['rgb(16, 185, 130)','rgb(16, 185, 130)','rgb(16, 185, 130)']);
  for(const track of ['btec','academic']){
   await page.evaluate(()=>Learning.catalog());
   await page.locator('[data-learning=track][data-id='+track+']').click();

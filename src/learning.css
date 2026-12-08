@@ -85,8 +85,8 @@ html:fullscreen .layout:has(.revision-reader) :is(.sidebar,.topbar,.site-footer,
     --qa-option:var(--panel2);
     --qa-border:var(--line);
     --qa-accent:var(--green);
-    --qa-selected:#b8dac8;
-    --qa-selected-ink:#16382b;
+    --qa-selected:var(--bg);
+    --qa-selected-ink:var(--fg);
   }
   :root[data-theme="dark"] {
     --qa-ink:#f8faf9;
