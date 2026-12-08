@@ -135,7 +135,7 @@ const Learning=(()=>{
 
   if(!questions&&!selectedTrack){
    const last=catalogLessons.find(l=>l.id===S.profile.lastLearningLesson);
-   return `${heroTitle('شرح الدروس','اختر مسارك الدراسي')}
+   return `${heroTitle('شرح الدروس','اختر مسارك الدراسي')}${LessonVideoAdmin.adminPanel()}
     <div class="learning-units learning-tracks"><section class="surface panel"><span class="track-icon">${ico('book',30)}</span><h2>توجيهي BTEC</h2><p>السنة الأولى والسنة الثانية</p><button class="btn btn-gold" data-learning="track" data-id="btec">اختر توجيهي BTEC</button></section><section class="surface panel"><span class="track-icon">${ico('award',30)}</span><h2>الأول الثانوي الأكاديمي</h2><p>الفصل الدراسي الأول والفصل الدراسي الثاني</p><button class="btn btn-gold" data-learning="track" data-id="academic">اختر الأول الثانوي الأكاديمي</button></section></div>
     <div class="study-actions">${last?`<button class="btn btn-gold" data-learning="open" data-id="${last.id}">متابعة آخر درس · ${e(last.name)}</button>`:''}<button class="btn btn-outline" data-learning="solutions-catalog">حلول كتاب السنة الثانية</button><button class="btn btn-outline" data-revision-home>المكثف الشامل</button></div>`;
   }
@@ -270,6 +270,7 @@ const Learning=(()=>{
   let body='';
   if(tab==='video'&&!l.video)body='<p>فيديو هذا الدرس غير متاح حاليًا.</p>';
   if(tab==='video'&&l.video)body=`<video id="lesson-video" data-paused controls playsinline preload="none" src="${e(media(l.video))}" aria-label="شرح ${e(l.name)}"></video><label class="video-speed">سرعة التشغيل<select id="video-speed">${[.5,.75,1,1.25,1.5,2].map(n=>`<option value="${n}" ${n===1?'selected':''}>${n}×</option>`).join('')}</select></label><progress id="watch-progress" max="100" value="${Math.min(100,(progress(l.id).ranges||[]).reduce((s,[a,b])=>s+b-a,0)/(progress(l.id).duration||1)*100)}" aria-label="نسبة المشاهدة الفعلية"></progress><p id="video-status" role="status">${progress(l.id).completed?'اكتملت المشاهدة':'يُحسب التقدم من المقاطع المشاهدة، وليس من القفز إلى النهاية.'}</p>`;
+  if(tab==='video')body+=LessonVideoAdmin.lessonPanel(l.id);
   if(tab==='explanation')body=explanationView(l);
   if(tab==='revision')body=revisionPanel(l);
   if(tab==='solutions'&&selectedYear.id==='btec1')body=AcademicSemester.solutions(Revision.academicLesson(Revision.meta(l.id).academicId));

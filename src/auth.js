@@ -264,7 +264,8 @@ const Auth=(()=>{
   if(error)throw Error(error.code==='42501'?'لا توجد صلاحية لهذا الطلب.':name==='steam_save_media'&&['PGRST202','42883','42P01'].includes(error.code)?'يلزم تطبيق تحديث الوسائط 025 في Supabase.':error.code==='22023'?'الوسائط أو ترتيبها أو رابط الفيديو غير صالح.':'تعذر الاتصال بخدمة الإنجازات أو حفظ البيانات.');
   return data;
  }
- async function steamUploadVideo(file,onProgress=()=>{}){
+ async function steamUploadVideo(file,onProgress=()=>{},bucket='steam-videos'){
+  if(!['steam-videos','lesson-videos'].includes(bucket))fail('مساحة التخزين غير صالحة.');
   requireAdmin();const id=state.user.id;await checkSession(id);
   const extension=file.type==='video/mp4'?'mp4':file.type==='video/webm'?'webm':null;
   if(!extension||!file.size||file.size>20*1024*1024)fail('صيغة الفيديو غير مدعومة أو حجمه يتجاوز 20 ميغابايت.');
@@ -276,7 +277,7 @@ const Auth=(()=>{
   if(error||data.session?.user?.id!==id)fail('تغير الحساب قبل الرفع.');
   await new Promise((resolve,reject)=>{
    const request=new XMLHttpRequest();
-   request.open('POST',config.url+'/storage/v1/object/steam-videos/'+path.split('/').map(encodeURIComponent).join('/'));
+   request.open('POST',config.url+'/storage/v1/object/'+bucket+'/'+path.split('/').map(encodeURIComponent).join('/'));
    request.setRequestHeader('apikey',config.publishableKey);
    request.setRequestHeader('Authorization','Bearer '+data.session.access_token);
    request.setRequestHeader('Content-Type',file.type);
@@ -291,17 +292,29 @@ const Auth=(()=>{
   });
   await checkSession(id);onProgress(100);return path;
  }
- async function steamVideoUrl(path){
+ async function steamVideoUrl(path,bucket='steam-videos'){
+  if(!['steam-videos','lesson-videos'].includes(bucket))fail('مساحة التخزين غير صالحة.');
   if(!client||typeof path!=='string'||!/^([0-9a-f-]{36}\/){1}[0-9a-f-]{36}\.(mp4|webm)$/.test(path))fail('مسار الفيديو غير صالح.');
-  const {data,error}=await client.storage.from('steam-videos').createSignedUrl(path,3600);
+  const {data,error}=await client.storage.from(bucket).createSignedUrl(path,3600);
   if(error||!data?.signedUrl)fail('تعذر تحميل الفيديو أو لا توجد صلاحية لمشاهدته.');
   return data.signedUrl;
  }
- async function steamRemoveVideos(paths){
+ async function steamRemoveVideos(paths,bucket='steam-videos'){
+  if(!['steam-videos','lesson-videos'].includes(bucket))fail('مساحة التخزين غير صالحة.');
   requireAdmin();
   if(!paths.length)return;
-  const {error}=await client.storage.from('steam-videos').remove(paths);
+  const {error}=await client.storage.from(bucket).remove(paths);
   if(error)fail('تم حفظ الإنجاز، لكن تعذر تنظيف بعض ملفات الفيديو غير المستخدمة.');
+ }
+ async function platformRpc(name,args={}){
+  const names=['lesson_video_list','lesson_video_save','lesson_video_delete','platform_credit_answers','platform_leaderboard'];
+  if(!names.includes(name))fail('طلب غير صالح.');
+  await init();if(!client)fail('خدمة المنصة غير متصلة.');
+  if(name==='lesson_video_save'||name==='lesson_video_delete'||args.p_manage)requireAdmin();
+  if(name.startsWith('platform_'))requireAccount();
+  const id=state.user?.id;if(id)await checkSession(id);
+  const {data,error}=await client.rpc(name,args);if(id)await checkSession(id);
+  if(error){if(['PGRST202','42883','42P01'].includes(error.code))fail('هذه الخدمة تحتاج تفعيل تحديث قاعدة البيانات 026.');if(error.code==='42501')fail('لا توجد صلاحية لهذا الطلب.');fail('تعذر الاتصال بخدمة الفيديوهات أو النقاط.');}return data;
  }
  async function wallRpc(name,args={}){
   if(!['game_matchmake','wall_start','wall_act','wall_board','wall_admin','wall_match'].includes(name))fail('طلب غير صالح.');
@@ -342,5 +355,5 @@ const Auth=(()=>{
   requireAccount();const id=state.user.id;await checkSession(id);
   return {channel:client.channel('arcade-practice-v1:'+code,{config:{broadcast:{self:false,ack:true}}}),remove:ch=>client.removeChannel(ch)};
  }
- return {arcadeRpc,arcadeVerify,arcadeChannel,wallRpc,steamRpc,steamUploadVideo,steamVideoUrl,steamRemoveVideos,knowledgeRpc,millionRpc,init,current,prepareStorage,signInEmail,signUpEmail,enterGuest,signOut,syncNow,flush,resolveConflict,resetProgress,adminRoster,adminStudentDetails,adminAllowAccount,adminDisableAccount,publicConfig,duelRpc};
+ return {platformRpc,arcadeRpc,arcadeVerify,arcadeChannel,wallRpc,steamRpc,steamUploadVideo,steamVideoUrl,steamRemoveVideos,knowledgeRpc,millionRpc,init,current,prepareStorage,signInEmail,signUpEmail,enterGuest,signOut,syncNow,flush,resolveConflict,resetProgress,adminRoster,adminStudentDetails,adminAllowAccount,adminDisableAccount,publicConfig,duelRpc};
 })();
