@@ -122,5 +122,6 @@ const WallMatch=(()=>{
    await send('play',{p_move:'answer',p_question:room.round.question?.id,p_option:control.dataset.value});
   if(action==='next'&&room?.round?.phase==='feedback')await send('play',{p_move:'next'});
  });
- return {view,bind,enter,leave};
+ function setScope(u,l){unit=u;lesson=l;}
+ return {view,bind,enter,leave,setScope};
 })();

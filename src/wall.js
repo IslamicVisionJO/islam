@@ -23,7 +23,7 @@ const Wall=(()=>{
     board.length?`<div class="wall-table"><table><thead><tr><th>الترتيب</th><th>الطالب</th><th>النقاط</th><th>الدقة</th><th>الصمود</th></tr></thead>
      <tbody>${board.map(r=>`<tr><td>${nf(r.rank)}</td><td>${e(r.name)}</td><td>${nf(r.score)}</td><td>${nf(r.accuracy)}٪</td><td>${fmt(r.elapsed)}</td></tr>`).join('')}</tbody></table></div>`:'<p>لا توجد نتائج لهذه الفترة.</p>'}</section>`;
  }
- const onlineMatchButton='<button type="button" class="btn btn-outline" data-action="navigate" data-page="wall-online">تحدّ صديقك أونلاين</button>';
+ const onlineMatchButton=()=>`<button type="button" class="btn btn-outline" data-action="navigate" data-page="wall-online" data-game-unit="${e(unit)}" data-game-lesson="${e(lesson)}">تحدّ صديقك أونلاين</button>`;
  function setup(){
   return `<section class="wall-lobby surface panel"><div class="wall-lobby-title"><span aria-hidden="true">▦</span>
    <h2>هل تتجاوز الحواجز قبل وصول الجدار؟</h2></div>
@@ -32,7 +32,7 @@ const Wall=(()=>{
    ${select('wall-lesson','الدرس',[['all',unit==='all'?'جميع الدروس':'جميع دروس الوحدة'],...S.units.filter(u=>unit==='all'?!firstScope(u.id):unit==='s1_all'?firstScope(u.id):u.id===unit).flatMap(u=>u.lessons.map(l=>[l.id,l.name]))],lesson)}
    ${select('wall-level','المستوى',Object.entries(levels),level)}</div>
    <p class="muted">تعطى الأولوية لأسئلة المستوى المختار، ثم تُستخدم الأسئلة المتاحة في النطاق نفسه.</p>${firstScope(unit)?'<p class="source-warning">'+FIRST_DRAFT_NOTE+'</p>':''}
-   <div class="wall-actions">${onlineMatchButton}${online()&&!firstScope(unit)?btn('ranked','ابدأ التحدي وحفظ النتيجة',pending||board===null||Boolean(boardError)):''}${btn('practice','ابدأ تدريبًا محليًا',pending)}</div>
+   <div class="wall-actions">${onlineMatchButton()}${online()&&!firstScope(unit)?btn('ranked','ابدأ التحدي وحفظ النتيجة',pending||board===null||Boolean(boardError)):''}${btn('practice','ابدأ تدريبًا محليًا',pending)}</div>
    ${authState().isAdmin?'<button class="btn btn-outline" data-action="navigate" data-page="wall-admin">إدارة سباق الجدار</button>':''}
    ${online()?'<p class="muted">تحفظ الجولات المكتملة أو المنتهية بخط الخطر في حسابك.</p>':'<p class="muted">سجّل الدخول للمشاركة في لوحة المتصدرين.</p>'}
   </section>${ranks()}`;
@@ -143,7 +143,7 @@ const Wall=(()=>{
    if(server){
     const next=await Auth.wallRpc('wall_start',{p_level:level,p_unit:unit,p_lesson:lesson});
     if(token!==db.scopeToken())return;
-    ranked=true;install(next);playSound('wallStart');
+    if(next.unit!==unit||next.lesson!==lesson){message='توجد محاولة محفوظة من نطاق سابق؛ ستُستأنف أولًا.';unit=next.unit;lesson=next.lesson;}ranked=true;install(next);playSound('wallStart');
    }else{
     const pool=EducationalContent.pool(S.valid.filter(q=>firstScope(q.lesson_id)?q.delivery_allocation==='games_challenges'&&q.type==='multiple_choice'&&isStandaloneGameQuestion(q):ids.has(q.id)),unit,lesson);
     const priority=q=>q.difficulty===level?0:q.difficulty==='medium'?1:2;
@@ -197,5 +197,6 @@ const Wall=(()=>{
   if(action==='exit'&&!confirm('إنهاء المحاولة الآن؟ المحاولة المنسحَب منها لا تدخل الترتيب.'))return;
   void act(action,b.dataset.value);
  });
- return {view,bind,enter,leave,play,bindScene,card:()=>`<article class="surface panel wall-catalog">${Arcade.cover('wall')}<h2>${name}</h2><p>ادفع الجدار بإجاباتك الصحيحة وابقَ في التحدي لأطول وقت.</p><button type="button" class="btn btn-gold" data-action="navigate" data-page="wall">ابدأ اللعبة</button>${onlineMatchButton}</article>`};
+ function setScope(u,l){unit=u;lesson=l;}
+ return {view,bind,enter,leave,play,bindScene,setScope,card:(picker='',u='all',l='all')=>`<article class="surface panel wall-catalog">${Arcade.cover('wall')}<h2>${name}</h2><p>ادفع الجدار بإجاباتك الصحيحة وابقَ في التحدي لأطول وقت.</p>${picker}<button type="button" class="btn btn-gold" data-action="navigate" data-page="wall" data-game-unit="${e(u)}" data-game-lesson="${e(l)}">ابدأ اللعبة</button><button type="button" class="btn btn-outline" data-action="navigate" data-page="wall-online" data-game-unit="${e(u)}" data-game-lesson="${e(l)}">تحدّ صديقك أونلاين</button></article>`};
 })();

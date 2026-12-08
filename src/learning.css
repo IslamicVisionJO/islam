@@ -191,3 +191,14 @@ html:fullscreen .layout:has(.revision-reader) :is(.sidebar,.topbar,.site-footer,
 @media(max-width:560px){.learning-trail{gap:.25rem .4rem;padding:9px 10px;font-size:.88rem}.learning-panel .guide-section article{padding:13px}}
 
 .learning-tracks .panel{display:flex;flex-direction:column;gap:12px;align-items:flex-start;transition:transform .2s,border-color .2s}.learning-tracks .panel:hover{transform:translateY(-2px);border-color:var(--green)}.learning-tracks .panel .btn{margin-top:auto;align-self:stretch}.track-icon{display:grid;place-items:center;border:1px solid var(--line);background:var(--panel2);color:var(--green);width:52px;height:52px;border-radius:14px}@media(prefers-reduced-motion:reduce){.learning-tracks .panel{transition:none}.learning-tracks .panel:hover{transform:none}}
+
+/* Knowledge choices are actionable, not plain reading surfaces. */
+@media screen {
+ :root[data-emerald=true] :is(.choice,.wall-choice,.order-picked,.matching-row>select,.study-answers>button,.ministerial-options label):not(.correct,.incorrect,.wrong,.is-correct,.is-wrong,.is-incorrect) {
+  background:var(--action-bg)!important;color:var(--action-fg)!important;border-color:var(--action-border)!important;
+ }
+ :root[data-emerald=true] :is(.choice,.wall-choice,.order-picked,.study-answers>button,.ministerial-options label):not(.correct,.incorrect,.wrong,.is-correct,.is-wrong,.is-incorrect):hover {background:var(--action-hover)!important}
+ :root[data-emerald=true] :is(.choice-letter,.wall-choice b,.ministerial-options strong,.order-picked b) {background:#ffffff15!important;color:var(--action-fg)!important;border-color:#ffffff80!important}
+ :root[data-emerald=true] :is(.choice.chosen,.study-answers>button[aria-pressed=true],.ministerial-options label:has(:checked)):not(.correct,.incorrect,.wrong,.is-correct,.is-wrong,.is-incorrect) {box-shadow:inset 0 0 0 2px #fff}
+ :root[data-emerald=true] .choice.chosen .choice-mark {color:var(--action-fg)!important}
+}

@@ -30,8 +30,8 @@ try{
   return {panel:style('.settings-grid .panel'),field:style('#setting-name'),select:style('#setting-theme'),
    check:style('#effects-low'),range:style('#sound-volume','accentColor'),text:style('#setting-name','color')};
  });
- assert.deepEqual(colors,{panel:'rgb(16, 185, 130)',field:'rgb(16, 185, 130)',select:'rgb(16, 185, 130)',
-  check:'rgb(16, 185, 130)',range:'rgb(6, 91, 65)',text:'rgb(16, 42, 36)'});
+ assert.deepEqual(colors,{panel:'rgb(16, 185, 130)',field:'rgb(16, 185, 130)',select:'rgb(7, 92, 67)',
+  check:'rgb(7, 92, 67)',range:'rgb(6, 91, 65)',text:'rgb(16, 42, 36)'});
  // Surface and text contrast are tested on the exact default page green.
  const contrast=await page.evaluate(()=>{
   const luminance=rgb=>{const v=rgb.match(/\d+/g).slice(0,3).map(n=>Number(n)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2];};
@@ -55,7 +55,36 @@ try{
   const result=[...sample.querySelectorAll('.question-card,.choice,.book-answer')].map(el=>getComputedStyle(el).backgroundColor);
   sample.remove();return result;
  });
- assert.deepEqual(qa,['rgb(16, 185, 130)','rgb(16, 185, 130)','rgb(16, 185, 130)']);
+ assert.deepEqual(qa,['rgb(16, 185, 130)','rgb(7, 92, 67)','rgb(16, 185, 130)']);
+ const buttons=await page.evaluate(()=>[...document.querySelectorAll('.settings-grid button:not(.btn-danger),.settings-grid select')].map(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color];}));
+ assert.ok(buttons.length>0&&buttons.every(([bg,fg])=>bg==='rgb(7, 92, 67)'&&fg==='rgb(255, 255, 255)'));
+ // Every game card offers a lesson picker, including the three physical games and wall.
+ await page.evaluate(()=>go('educational'));
+ assert.equal(await page.locator('.edu-catalog [data-game-scope]').count(),17);
+ await page.locator('#edu-lesson').selectOption('u01_l01');
+ assert.equal(await page.locator('[data-game-scope="edu-0"]').inputValue(),'u01|u01_l01');
+ await page.locator('[data-game-scope="arcade-0"]').selectOption('s1_u01|s1_u01_l01');
+ assert.equal(await page.locator('#edu-unit').inputValue(),'s1_u01');
+ assert.equal(await page.locator('#edu-lesson').inputValue(),'s1_u01_l01');
+ assert.ok((await page.locator('.edu-catalog [data-game-scope]').evaluateAll(items=>items.map(el=>el.value))).every(x=>x==='s1_u01|s1_u01_l01'));
+ await page.locator('[data-arcade="0"]').click();
+ const arcade=page.locator('.arcade-dialog');
+ assert.equal(await arcade.locator('[data-game-scope]').inputValue(),'s1_u01|s1_u01_l01');
+ await arcade.locator('[data-game-scope]').selectOption('u01|u01_l01');
+ assert.match(await arcade.locator('[data-count]').innerText(),/سؤال|أسئلة/);
+ await arcade.locator('[data-ac=close]').click();
+ await page.locator('.wall-catalog [data-page=wall]').click();
+ await page.locator('#wall-unit').waitFor();
+ assert.equal(await page.locator('#wall-unit').inputValue(),'s1_u01');
+ assert.equal(await page.locator('#wall-lesson').inputValue(),'s1_u01_l01');
+ await page.evaluate(()=>go('educational'));
+ await page.locator('[data-game-scope="edu-4"]').selectOption('u01|u01_l01');
+ assert.equal(await page.locator('#edu-lesson').inputValue(),'u01_l01');
+ await page.locator('[data-edu=start][data-value="4"]').click();
+ await page.locator('.edu-play').waitFor();
+ const gameQuestion=await page.locator('.edu-play').getAttribute('data-question');
+ assert.equal(await page.evaluate(id=>S.byId.get(id)?.lesson_id,gameQuestion),'u01_l01');
+ await page.evaluate(()=>go('home'));
  for(const track of ['btec','academic']){
   await page.evaluate(()=>Learning.catalog());
   await page.locator('[data-learning=track][data-id='+track+']').click();
