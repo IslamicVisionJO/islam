@@ -40,7 +40,19 @@ if (/^sb_secret_/i.test(authConfig.publishableKey||'')) throw Error('Secret serv
 if ((authConfig.publishableKey||'').split('.').length===3) { const role=JSON.parse(Buffer.from(authConfig.publishableKey.split('.')[1],'base64url').toString()).role; if(role!=='anon') throw Error('Only public anon key may be embedded'); }
 const vendor=await bundle({stdin:{contents:"export {createClient} from '@supabase/supabase-js';",resolveDir:root},bundle:true,format:'iife',globalName:'SupabaseSDK',target:'es2022',platform:'browser',write:false,minify:true,legalComments:'eof'});
 const knowledgeTopics = JSON.parse(await read('data/knowledge-topics.json'));
-const homeHero=JSON.parse(await read('config/home-hero.json'));
+const heroConfig=JSON.parse(await read('config/home-hero.json'));
+let homeHero={src:heroConfig.src,width:heroConfig.width,height:heroConfig.height};
+if(heroConfig.pending){
+ const pending=heroConfig.pending;
+ if(!/^assets\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(pending.src))throw Error('Invalid pending home banner path');
+ let original=null;
+ try{original=await readFile(path.join(root,'public',pending.src));}catch(error){if(error.code!=='ENOENT')throw error;}
+ if(original){
+  const {createHash}=await import('node:crypto');
+  if(createHash('sha256').update(original).digest('hex')!==pending.sha256)throw Error('New official home banner differs from the provided original');
+  homeHero={src:pending.src,width:pending.width,height:pending.height};
+ }else console.warn('Official replacement banner is not uploaded yet; retaining the previous verified banner.');
+}
 if(homeHero.src){
  if(!/^assets\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(homeHero.src)||![homeHero.width,homeHero.height].every(n=>Number.isInteger(n)&&n>0))throw Error('Invalid original home banner configuration');
  await access(path.join(root,'public',homeHero.src));
@@ -106,17 +118,18 @@ const currentFiles=new Set(Object.values(lessonFiles).flatMap(Object.values));
 for(const name of await readdir(outputDir)){
   if(/^(?:s1_)?u\d{2}_l\d{2}-(?:(?:rows|levels)-)?[0-9a-f]{12}\.json$/.test(name)&&!currentFiles.has(name))await rm(path.join(outputDir,name));
 }
-const code = `const REVISION_CATALOG=${JSON.stringify(revision.catalog)}; const LESSON_FILES=${JSON.stringify(lessonFiles)}; const OFFLINE_REVISION=null; const ACADEMIC_MEMORIZATION=${JSON.stringify(academicMemorization)}; const ACADEMIC_RESOURCES=${JSON.stringify(academicResources)}; const ACADEMIC_SEMESTER=${JSON.stringify(academicSemester)}; const ACADEMIC_STUDY=${JSON.stringify(academicStudy)};\nconst ARCADE_QUESTIONS=${JSON.stringify(JSON.parse(await read("public/arcade/bank.json")).questions)}; const WALL_QUESTION_IDS=${JSON.stringify(wallIds)}; const KNOWLEDGE_TOPICS=${JSON.stringify(knowledgeTopics)};\nconst SITE_SHARE=${JSON.stringify(await buildSiteShare(root))};\n${vendor.outputFiles[0].text}\nconst REFINED_BANK_RELEASE=${Boolean(release)}; const MINISTERIAL_REVIEW=${JSON.stringify(ministerialQuestions ? {} : null)}; const BOOK_SOLUTIONS=${JSON.stringify(bookSolutions.lessons)}; const HOME_HERO=${JSON.stringify(homeHero)}; const COMPENDIUM_EXAM=${JSON.stringify(compendiumExam)}; const LEARNING_DATA=${JSON.stringify(learning,(key,value)=>['questionImages','answerImages'].includes(key)?undefined:value)}; const FIRST_BTEC_LESSONS=${JSON.stringify(firstBtecLessons)}; const LOCAL_REVIEW=${reviewPreview}; const MEDIA_CONFIG=${JSON.stringify(media)}; const LESSON_SUMMARIES=${JSON.stringify(summaries)}; const LESSON_GUIDES=${JSON.stringify(guides)};\nconst AUTH_CONFIG=${JSON.stringify(authConfig)};\nconst EMBEDDED_LESSONS=${JSON.stringify(lessons)};\nconst EMBEDDED_QUESTIONS=${JSON.stringify(runtimeQuestions)};\n${sources.join('\n')}`;
+const brandWordmark='<span class="platform-wordmark">التربية الإسلا<span class="brand-accent">مية</span> برؤية رق<span class="brand-accent">مية</span></span>';
+const code = `const BRAND_WORDMARK=${JSON.stringify(brandWordmark)}; const REVISION_CATALOG=${JSON.stringify(revision.catalog)}; const LESSON_FILES=${JSON.stringify(lessonFiles)}; const OFFLINE_REVISION=null; const ACADEMIC_MEMORIZATION=${JSON.stringify(academicMemorization)}; const ACADEMIC_RESOURCES=${JSON.stringify(academicResources)}; const ACADEMIC_SEMESTER=${JSON.stringify(academicSemester)}; const ACADEMIC_STUDY=${JSON.stringify(academicStudy)};\nconst ARCADE_QUESTIONS=${JSON.stringify(JSON.parse(await read("public/arcade/bank.json")).questions)}; const WALL_QUESTION_IDS=${JSON.stringify(wallIds)}; const KNOWLEDGE_TOPICS=${JSON.stringify(knowledgeTopics)};\nconst SITE_SHARE=${JSON.stringify(await buildSiteShare(root))};\n${vendor.outputFiles[0].text}\nconst REFINED_BANK_RELEASE=${Boolean(release)}; const MINISTERIAL_REVIEW=${JSON.stringify(ministerialQuestions ? {} : null)}; const BOOK_SOLUTIONS=${JSON.stringify(bookSolutions.lessons)}; const HOME_HERO=${JSON.stringify(homeHero)}; const COMPENDIUM_EXAM=${JSON.stringify(compendiumExam)}; const LEARNING_DATA=${JSON.stringify(learning,(key,value)=>['questionImages','answerImages'].includes(key)?undefined:value)}; const FIRST_BTEC_LESSONS=${JSON.stringify(firstBtecLessons)}; const LOCAL_REVIEW=${reviewPreview}; const MEDIA_CONFIG=${JSON.stringify(media)}; const LESSON_SUMMARIES=${JSON.stringify(summaries)}; const LESSON_GUIDES=${JSON.stringify(guides)};\nconst AUTH_CONFIG=${JSON.stringify(authConfig)};\nconst EMBEDDED_LESSONS=${JSON.stringify(lessons)};\nconst EMBEDDED_QUESTIONS=${JSON.stringify(runtimeQuestions)};\n${sources.join('\n')}`;
 new vm.Script(code, { filename: 'app.bundle.js' });
 const css = (await Promise.all(['styles','educational-boards','educational-scenes','learning','qr','knowledge','knowledge-admin','wall','academic-semester'].map(name=>read(`src/${name}.css`)))).join('\n');
 // Inline the canonical brand icon so Pages and the standalone HTML need no asset request.
 const favicon = 'data:image/svg+xml,' + encodeURIComponent(await read('assets/favicon.svg'));
 const html = `<!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light" data-emerald="true">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#082c23">
+<meta name="theme-color" content="#10b982">
 <meta name="description" content="التربية الإسلامية برؤية رقمية، بإشراف الأستاذ محمد الطميزي. مادة التربية الإسلامية | الثاني ثانوي BTEC. إنشاء الطالب أيوب محمد البطوش.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" sizes="any" href="${favicon}">
@@ -124,7 +137,7 @@ const html = `<!doctype html>
 <style>${css.replace(/<\/style/gi, '<\\/style')}</style>
 </head>
 <body>${reviewPreview ? '<aside class="review-preview-banner" role="note">نسخة مراجعة محلية · أسئلة مرشحة بانتظار اعتماد المعلم</aside>' : ''}
-<div id="app"><div class="fatal"><h1>التربية الإسلامية برؤية رقمية</h1><p>جارٍ تحميل المنصة…</p></div></div>
+<div id="app"><div class="fatal"><h1>${brandWordmark}</h1><p>جارٍ تحميل المنصة…</p></div></div>
 <noscript>يرجى تفعيل JavaScript لتشغيل التحديات وتسجيل الدخول.</noscript>
 <script>${code.replace(/<\/script/gi, '<\\/script')}</script>
 </body>

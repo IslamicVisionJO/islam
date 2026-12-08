@@ -427,7 +427,7 @@ async function initialize(){
   if(profile)S.profile={...S.profile,...profile};
   const identity=typeof Auth==='undefined'?null:Auth.current();
   if(identity?.mode==='account'&&!String(profile?.name||'').trim())S.profile.name=String(identity.user?.name||identity.user?.email||'طالب').trim().slice(0,32);
-  if(settings)S.settings={...S.settings,...settings,timers:{...S.settings.timers,...settings.timers}};
+  if(settings)S.settings={...S.settings,backgroundColor:'',sidebarColor:'',...settings,timers:{...S.settings.timers,...settings.timers}};
   S.achievements=safeSaved('achievements',saved[5],{});
   S.roundTimer=S.settings.roundTimer||'default';
   S.profile.level=levelFromXp(S.profile.xp);S.results=safeSaved('results',saved[2],[]);S.mistakes=safeSaved('mistakes',saved[3],{});

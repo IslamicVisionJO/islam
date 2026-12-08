@@ -1,5 +1,11 @@
 {
   "src": "assets/home-hero-v2.webp",
   "width": 2172,
-  "height": 501
+  "height": 501,
+  "pending": {
+    "src": "assets/home-hero-v3.webp",
+    "width": 2048,
+    "height": 684,
+    "sha256": "50b2ee858132d70fc18c5e032bebca2ae54c652c59e08e742acf1ee658e65cab"
+  }
 }

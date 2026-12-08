@@ -1,10 +1,11 @@
 const BookSolutions=(()=>{
- let lessonId;
+ let lessonId,track='btec';
  const normalize=text=>text.normalize('NFKC').replace(/[\p{M}\u0640]/gu,'').replace(/[أإآ]/g,'ا');
- function open(id){
+ function open(id,nextTrack='btec'){
+  track=nextTrack==='academic'?'academic':'btec';
   if(id&&!Object.hasOwn(BOOK_SOLUTIONS,id))return;
   lessonId=id||null;
-  const hash=id?'#learning/'+id+'/solutions':'#learning/solutions';
+  const hash=id?'#learning/'+(track==='academic'?'academic/':'')+id+'/solutions':'#learning/solutions';
   if(location.hash!==hash)history.pushState(null,'',hash);
   go('book-solutions');
  }
@@ -18,7 +19,7 @@ const BookSolutions=(()=>{
     ${S.units.map(unit=>`<optgroup label="${e(unit.name)}">${unit.lessons.filter(lesson=>Object.hasOwn(BOOK_SOLUTIONS,lesson.id)).map(lesson=>`<option value="${lesson.id}" ${lessonId===lesson.id?'selected':''}>${e(lesson.name)}</option>`).join('')}</optgroup>`).join('')}
     </select></label>
     ${!lessonId?'<button type="button" class="btn btn-outline" data-book-catalog>العودة إلى شرح الدروس</button>':`
-    <div class="study-actions no-print"><button class="btn" data-learning="open" data-id="${lessonId}">العودة إلى شرح الدرس</button>
+    <div class="study-actions no-print"><button class="btn" data-learning="open" data-track="${track}" data-id="${lessonId}">العودة إلى شرح الدرس</button>
     <button class="btn btn-outline" data-book-print>طباعة الحلول</button></div>
     <p class="muted">من ملف «التربية الإسلامية سؤال وجواب». بعض الأسئلة مختصرة في المصدر، وتحتاج الحلول إلى مطابقة مع دليل المعلم.</p>
     <div class="study-filters no-print"><label>ابحث في السؤال أو الإجابة<input type="search" id="book-search"></label>
@@ -43,7 +44,7 @@ const BookSolutions=(()=>{
   document.querySelector('#book-count').textContent=count?nf(count)+' سؤالًا ونشاطًا':'لا توجد نتائج مطابقة.';
  }
  document.addEventListener('change',ev=>{
-  if(ev.target.id==='book-lesson'){open(ev.target.value);document.querySelector('#book-lesson')?.focus({preventScroll:true});}
+  if(ev.target.id==='book-lesson'){open(ev.target.value,track);document.querySelector('#book-lesson')?.focus({preventScroll:true});}
  });
  document.addEventListener('input',ev=>{if(ev.target.id==='book-search'||ev.target.id==='book-category')filter();});
  document.addEventListener('click',ev=>{if(ev.target.closest('[data-book-print]'))window.print();if(ev.target.closest('[data-book-catalog]'))Learning.catalog();});
