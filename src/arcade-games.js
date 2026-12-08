@@ -47,7 +47,7 @@ const ArcadeGames=(()=>{
   let room=null,peer=null,roomEpoch=0,roomTimer=0,lastSend=0,roomCode='',roomReady=false,roundSeed=null,roundStart=0,roundEndLocal=0,random=Math.random;
   let countdownFrame=0,reconnectTimer=0,helloAt=0,lastPeerScore=0,peerFinished=false;
   const playerId=crypto.randomUUID();
-  const mode=$('[data-mode]'),status=$('[data-room-status]'),scopeSelect=$('[data-game-scope]');
+  const mode=$('[data-mode]'),status=$('[data-room-status]'),scopeSelect=typeof Educational!=='undefined'&&Educational.scopePicker?$('[data-game-scope]'):null;
   function lockSetup(lock){mode.disabled=level.disabled=lock;if(scopeSelect)scopeSelect.disabled=lock;}
   scopeSelect?.addEventListener('change',()=>{if(active||scopeSelect.disabled)return;const next=Educational.parseScope(scopeSelect.value);if(!next)return;unit=next.unit;lesson=next.lesson;bank=scopedBank();status.textContent='';count();});
   let rankSession=null,rankStarting=false,rankPending=false,closed=false;
