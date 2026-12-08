@@ -95,9 +95,43 @@ try{
  assert.deepEqual(qa,['rgb(16, 185, 130)','rgb(7, 92, 67)','rgb(16, 185, 130)']);
  const buttons=await page.evaluate(()=>[...document.querySelectorAll('.settings-grid button:not(.btn-danger),.settings-grid select')].map(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color];}));
  assert.ok(buttons.length>0&&buttons.every(([bg,fg])=>bg==='rgb(7, 92, 67)'&&fg==='rgb(255, 255, 255)'));
+ // Both curricula use the same lesson and question IDs and preserve the path on reload.
+ await page.evaluate(()=>Learning.questionsCatalog());
+ assert.equal(await page.locator('.learning-tracks [data-learning=track]').count(),2);
+ for(const track of ['btec','academic']){
+  await page.locator('.learning-tracks [data-learning=track][data-id='+track+']').click();
+  assert.equal(await page.locator('.learning-units [data-learning=year]').count(),2);
+  for(const year of ['btec1','btec2']){
+   await page.locator('.learning-units [data-learning=year][data-id='+year+']').click();
+   assert.equal(await page.locator('main h1').innerText(),track==='academic'?(year==='btec1'?'الفصل الدراسي الأول':'الفصل الدراسي الثاني'):(year==='btec1'?'السنة الأولى BTEC':'السنة الثانية BTEC'));
+   await page.locator('.learning-units [data-learning=unit]').first().click();
+   const id=year==='btec1'?'s1_u01_l01':'u01_l01';
+   const hash=new URL(page.url()).hash;
+   assert.ok(hash.startsWith('#questions/'+track+'/'+year+'/'));
+   await page.reload();await page.waitForFunction(()=>S.ready&&S.page==='units');
+   assert.equal(new URL(page.url()).hash,hash);
+   await page.locator('.learning-units [data-action=lesson][data-lesson='+id+']').click();
+   assert.equal(await page.evaluate(()=>S.lessonId),id);
+   await page.locator('[data-learning=questions-unit]').click();
+   assert.equal(new URL(page.url()).hash,hash);
+   await page.locator('.learning-trail [data-learning=track]').click();
+  }
+  await page.locator('.learning-trail [data-learning=catalog]').click();
+ }
+ await page.evaluate(()=>go('challenges'));
+ await page.locator('[data-curriculum-track=academic]').click();
+ await page.locator('[data-mode=exam].mode-card').click();
+ assert.equal(await page.locator('#form-scope option[value=s1_all]').textContent(),'جميع وحدات الفصل الدراسي الأول');
+ await page.evaluate(()=>Revision.open('s1_u01_l01'));
+ assert.equal(await page.locator('#rev-term option[value="1"]').textContent(),'الفصل الدراسي الأول');
+ await page.locator('[data-curriculum-track=btec]').click();
+ assert.equal(await page.locator('#rev-term option[value="1"]').textContent(),'السنة الأولى');
  // Every game card offers a lesson picker, including the three physical games and wall.
  await page.evaluate(()=>go('educational'));
  assert.equal(await page.locator('.edu-catalog [data-game-scope]').count(),17);
+ await page.locator('[data-curriculum-track=academic]').click();
+ assert.equal(await page.locator('#edu-unit option[value=s1_all]').textContent(),'جميع وحدات الفصل الدراسي الأول');
+ await page.locator('[data-curriculum-track=btec]').click();
  await page.locator('#edu-lesson').selectOption('u01_l01');
  assert.equal(await page.locator('[data-game-scope="edu-0"]').inputValue(),'u01|u01_l01');
  await page.locator('[data-game-scope="arcade-0"]').selectOption('s1_u01|s1_u01_l01');
