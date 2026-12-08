@@ -6,6 +6,7 @@ on:
       - 'public/arcade/**'
       - 'src/arcade*.js'
       - 'src/heritage.css'
+      - 'src/ui.js'
       - 'scripts/build.mjs'
       - 'config/home-hero.json'
       - 'public/assets/home-hero*'
