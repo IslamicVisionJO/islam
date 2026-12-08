@@ -5,6 +5,10 @@ on:
     paths:
       - 'public/arcade/**'
       - 'src/arcade*.js'
+      - 'src/heritage.css'
+      - 'scripts/build.mjs'
+      - 'config/home-hero.json'
+      - 'public/assets/home-hero*'
       - 'src/educational*.js'
       - 'src/online.js'
       - 'src/wall*.js'

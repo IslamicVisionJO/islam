@@ -14,6 +14,9 @@ try{
   return route.fulfill({response,body:(await response.text()).replace('startApplication();',fixture+'\nstartApplication();')});
  });
  const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
+ const release=await (await ctx.request.get(base+'release.json')).json();
+ assert.equal(release.theme,'heritage');
+ if(process.env.GITHUB_SHA)assert.equal(release.sourceCommit,process.env.GITHUB_SHA);
  await page.goto(base);await page.waitForFunction(()=>S.ready);
  assert.equal(await page.evaluate(()=>document.documentElement.dataset.heritage),'true');
  assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(10, 33, 27)');

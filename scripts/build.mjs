@@ -182,6 +182,9 @@ if (reviewPreview) {
   await import('./build-wall-setup.mjs');
 
   await cp(path.join(root,'public'),path.join(root,'dist'),{recursive:true});
+  // A public, non-secret marker lets live checks identify the exact deployed revision.
+  const sourceCommit=/^[0-9a-f]{40}$/i.test(process.env.GITHUB_SHA||'')?process.env.GITHUB_SHA:null;
+  await writeFile(path.join(root,'dist','release.json'),JSON.stringify({sourceCommit,theme:'heritage',banner:homeHero.src||null})+'\n');
   await writeGameUpdateGuide(root);
   await rm(path.join(root,'dist/vendor/pdfjs'),{recursive:true,force:true});
 }
