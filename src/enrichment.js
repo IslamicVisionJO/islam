@@ -191,7 +191,7 @@ const Enrichment=(()=>{
    committed=true;
    const removed=oldPaths.filter(path=>!media.some(m=>m.kind==='video'&&m.path===path));
    try{await Auth.steamRemoveVideos(removed);}catch(error){notify(error.message);}
-   edit=null;resetDraft();await load();notify('تم حفظ الإنجاز.');
+   edit=null;resetDraft();savingMedia=false;await load();notify('تم حفظ الإنجاز.');
   }catch(error){
    if(!committed&&uploaded.length)try{await Auth.steamRemoveVideos(uploaded);}catch{notify('تعذر تنظيف بعض الملفات غير المرتبطة بإنجاز.');}
    status.textContent=error.message;notify(error.message);

@@ -40,7 +40,19 @@ if (/^sb_secret_/i.test(authConfig.publishableKey||'')) throw Error('Secret serv
 if ((authConfig.publishableKey||'').split('.').length===3) { const role=JSON.parse(Buffer.from(authConfig.publishableKey.split('.')[1],'base64url').toString()).role; if(role!=='anon') throw Error('Only public anon key may be embedded'); }
 const vendor=await bundle({stdin:{contents:"export {createClient} from '@supabase/supabase-js';",resolveDir:root},bundle:true,format:'iife',globalName:'SupabaseSDK',target:'es2022',platform:'browser',write:false,minify:true,legalComments:'eof'});
 const knowledgeTopics = JSON.parse(await read('data/knowledge-topics.json'));
-const homeHero=JSON.parse(await read('config/home-hero.json'));
+const heroConfig=JSON.parse(await read('config/home-hero.json'));
+let homeHero={src:heroConfig.src,width:heroConfig.width,height:heroConfig.height};
+if(heroConfig.pending){
+ const pending=heroConfig.pending;
+ if(!/^assets\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(pending.src))throw Error('Invalid pending home banner path');
+ let original=null;
+ try{original=await readFile(path.join(root,'public',pending.src));}catch(error){if(error.code!=='ENOENT')throw error;}
+ if(original){
+  const {createHash}=await import('node:crypto');
+  if(createHash('sha256').update(original).digest('hex')!==pending.sha256)throw Error('New official home banner differs from the provided original');
+  homeHero={src:pending.src,width:pending.width,height:pending.height};
+ }else console.warn('Official replacement banner is not uploaded yet; retaining the previous verified banner.');
+}
 if(homeHero.src){
  if(!/^assets\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(homeHero.src)||![homeHero.width,homeHero.height].every(n=>Number.isInteger(n)&&n>0))throw Error('Invalid original home banner configuration');
  await access(path.join(root,'public',homeHero.src));

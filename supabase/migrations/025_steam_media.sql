@@ -4,6 +4,26 @@ begin;
 alter table school_private.steam_achievements
  add column if not exists media jsonb not null default '[]'::jsonb,
  add column if not exists cover_index integer;
+-- Older image-only clients may continue editing images; keep existing video references.
+create or replace function school_private.steam_legacy_image_update() returns trigger
+language plpgsql security definer set search_path='' as $
+begin
+ if new.images is distinct from old.images then
+  new.media:=coalesce((select jsonb_agg(m.value order by m.ordinality)
+   from jsonb_array_elements(old.media) with ordinality m(value,ordinality)
+   where m.value->>'kind'<>'image'),'[]'::jsonb)
+   || coalesce((select jsonb_agg(jsonb_build_object('kind','image','index',i) order by i)
+   from generate_series(0,jsonb_array_length(new.images)-1) i),'[]'::jsonb);
+  if new.cover_index is not null and new.cover_index>=jsonb_array_length(new.images) then new.cover_index:=null; end if;
+ end if;
+ return new;
+end;
+$;
+revoke all on function school_private.steam_legacy_image_update() from public,anon,authenticated;
+drop trigger if exists steam_legacy_image_update on school_private.steam_achievements;
+create trigger steam_legacy_image_update before update of images on school_private.steam_achievements
+ for each row execute function school_private.steam_legacy_image_update();
+
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
  values ('steam-videos','steam-videos',false,20971520,array['video/mp4','video/webm'])
  on conflict (id) do update set public=false,file_size_limit=20971520,allowed_mime_types=excluded.allowed_mime_types;
