@@ -6,7 +6,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 const base=process.env.ARCADE_TEST_URL||'http://127.0.0.1:4173/islam/';
 const browser=await chromium.launch({executablePath:process.env.ARCADE_TEST_URL?process.env.CHROMIUM_PATH:'/usr/bin/chromium',args:['--no-sandbox']});
 async function round(kind){
- const page=await browser.newPage({viewport:{width:800,height:900}});
+ const page=await browser.newPage({viewport:{width:800,height:900}});await page.bringToFront();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{
   await page.goto(base);await page.locator('[data-action=guest-name]').click();
@@ -17,6 +17,9 @@ async function round(kind){
   await d.locator('[data-ac=start]').click();
   await d.locator('canvas').focus();if(kind!==3)await page.keyboard.press('ArrowRight');
   if(kind!==3)await d.locator('canvas').click({position:{x:100,y:110}});
+  // Blocks ask on confirmed placement; bubbles ask on a chosen shot.
+  if(kind===0)await d.locator('[data-ac=down]').dispatchEvent('click');
+  if(kind===2&&!await question.isVisible())await d.locator('[data-ac=down]').dispatchEvent('click');
   if(process.env.GAME_SCREENSHOTS){await page.clock.runFor(100);const png=await d.locator('canvas').evaluate(canvas=>canvas.toDataURL());await writeFile('reports/gameplay-first/practice-'+kind+'.png',Buffer.from(png.split(',')[1],'base64'));}
   for(let t=0;t<8&&!await question.isVisible();t++)await page.clock.runFor(600);assert.ok(await question.isVisible(),'Expected checkpoint in practice game '+kind);await question.getByRole('button').first().dispatchEvent('click');assert.ok(await question.isHidden());
   for(let i=0;i<50&&!await result.isVisible();i++){
@@ -25,10 +28,10 @@ async function round(kind){
     await buttons.first().dispatchEvent('click');
     assert.ok(await question.isHidden());
    }
-   if(kind===0){
-    await d.locator('[data-ac=down]').evaluate(button=>{for(let n=0;n<20;n++)button.click();});
+   if((kind===0||kind===2)&&!await result.isVisible()&&!await question.isVisible()){
+    await d.locator('[data-ac=down]').dispatchEvent('click');
    }
-   await page.clock.runFor(8000);
+   if(!await question.isVisible()&&!await result.isVisible())await page.clock.runFor(8000);
   }
   await result.waitFor({state:'visible',timeout:3000});
   const reason=await result.locator('h3').textContent(),score=await result.locator('p').first().textContent();
@@ -38,7 +41,8 @@ async function round(kind){
  }finally{await page.close();}
 }
 try{
- const results=await Promise.all([round(0),round(1),round(2)]);
+ // Games intentionally pause hidden tabs: test one foreground tab at a time.
+ const results=[];for(const kind of [0,1,2])results.push(await round(kind));
  await mkdir('reports/gameplay-first',{recursive:true});
  await writeFile('reports/gameplay-first/practice-results.json',JSON.stringify(results,null,2)+'\n');
  console.log(results);
