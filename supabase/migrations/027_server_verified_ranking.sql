@@ -39,7 +39,8 @@ language plpgsql security definer set search_path='' as $$
 declare u uuid:=school_private.duel_identity(); s school_private.platform_arcade_sessions%rowtype; a school_private.platform_arcade_attempts%rowtype; q jsonb; qid text; target int; opts jsonb; t timestamptz:=clock_timestamp();
 begin
  select * into s from school_private.platform_arcade_sessions where id=p_session and user_id=u for update;
- if not found or s.closed or s.expires_at<=t then raise exception 'ranked_session_closed' using errcode='42501';end if;
+ if not found then raise exception 'ranked_session_closed' using errcode='42501';end if;
+ t:=clock_timestamp();if s.closed or s.expires_at<=t then raise exception 'ranked_session_closed' using errcode='42501';end if;
  update school_private.platform_arcade_attempts set answered_at=t,correct=false where session_id=s.id and answered_at is null and expires_at<=t;
  select * into a from school_private.platform_arcade_attempts where session_id=s.id and answered_at is null;
  if not found then
@@ -63,7 +64,8 @@ declare u uuid:=school_private.duel_identity(); s school_private.platform_arcade
 begin
  if p_choice is not null and p_choice not between 0 and 3 then raise exception 'invalid_arcade_choice' using errcode='22023';end if;
  select * into s from school_private.platform_arcade_sessions where id=p_session and user_id=u for update;
- if not found or s.closed or s.expires_at<=t then raise exception 'ranked_session_closed' using errcode='42501';end if;
+ if not found then raise exception 'ranked_session_closed' using errcode='42501';end if;
+ t:=clock_timestamp();if s.closed or s.expires_at<=t then raise exception 'ranked_session_closed' using errcode='42501';end if;
  select * into a from school_private.platform_arcade_attempts where id=p_token and session_id=s.id for update;
  if not found then raise exception 'ranked_question_not_found' using errcode='42501';end if;
  if a.answered_at is null then
