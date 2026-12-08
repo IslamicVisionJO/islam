@@ -16,7 +16,7 @@ test('lesson video policies and platform credits: permissions, private drafts, r
   await db.exec("create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(bucket_id text,name text,primary key(bucket_id,name));alter table storage.objects enable row level security;grant usage on schema storage to anon,authenticated;grant select on storage.objects to anon,authenticated;grant insert,delete on storage.objects to authenticated;");
   await db.exec(await read('025_steam_media.sql'));
   // Minimal schemas for historical ranking sources. Production definitions come from earlier migrations.
-  await db.exec("alter table school_private.duel_rooms add column activity jsonb;create table school_private.educational_questions(game int,id text,data jsonb);create table school_private.arcade_bank(id text,question jsonb,enabled boolean);create table school_private.wall_rounds(user_id uuid,receipts jsonb,finished_at timestamptz,hidden boolean);create table school_private.million_sessions(user_id uuid,receipts jsonb,status text);create table school_private.arcade_rooms(id uuid,deck jsonb,status text);create table school_private.arcade_players(uid uuid,room uuid,answers jsonb,left_room boolean);");
+  await db.exec("alter table school_private.duel_rooms add column activity jsonb;create table school_private.educational_questions(game int,id text,data jsonb);create table school_private.arcade_bank(id text,lesson text,level text,question jsonb,enabled boolean);create table school_private.wall_rounds(user_id uuid,receipts jsonb,finished_at timestamptz,hidden boolean);create table school_private.million_sessions(user_id uuid,receipts jsonb,status text);create table school_private.arcade_rooms(id uuid,deck jsonb,status text);create table school_private.arcade_players(uid uuid,room uuid,answers jsonb,left_room boolean);");
   await db.exec(await read('026_lesson_videos_platform_points.sql'));
   const path=ids.admin+'/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.mp4';
   const save='select public.lesson_video_save($1,$2,$3,$4,$5) as id';
@@ -59,5 +59,37 @@ test('lesson video policies and platform credits: permissions, private drafts, r
   const secureBoard=(await call('authenticated',ids.host,'select public.platform_leaderboard() as result'))[0].result;
   assert.equal(secureBoard.me.points,10);assert.equal(secureBoard.me.games,10);assert.equal(secureBoard.me.rank,1);
   assert.equal(secureBoard.top[0].points,10);
+  const startRank='select public.platform_arcade_start($1,$2,$3,$4) as id';
+  const questionRank='select public.platform_arcade_question($1) as q';
+  const answerRank='select public.platform_arcade_answer($1,$2,$3) as receipt';
+  const endRank='select public.platform_arcade_end($1)';
+  for(let i=0;i<3;i++)await db.query("insert into school_private.arcade_bank values($1,'u01_l01','easy',$2::jsonb,true)",['arcade-test-'+i,JSON.stringify({prompt:'سؤال '+i,options:['صحيح','خطأ 1','خطأ 2','خطأ 3'],correct:0})]);
+  await assert.rejects(()=>call('anon',null,startRank,[0,'all','all','easy']),{code:'42501'});
+  const first=(await write(ids.host,startRank,[0,'u01','u01_l01','easy']))[0].id;
+  await assert.rejects(()=>write(ids.guest,questionRank,[first]),{code:'42501'});
+  const issued=(await write(ids.host,questionRank,[first]))[0].q;
+  assert.ok(issued.token&&issued.options.length===4&&!('correct' in issued)&&!('expected' in issued)&&!('question_id' in issued));
+  assert.equal((await write(ids.host,questionRank,[first]))[0].q.token,issued.token);
+  const rightIndex=issued.options.indexOf('صحيح'),wrongIndex=(rightIndex+1)%4;
+  await assert.rejects(()=>write(ids.guest,answerRank,[first,issued.token,rightIndex]),{code:'42501'});
+  await assert.rejects(()=>write(ids.host,answerRank,[first,'00000000-0000-4000-8000-000000000000',rightIndex]),{code:'42501'});
+  assert.equal((await write(ids.host,answerRank,[first,issued.token,wrongIndex]))[0].receipt.correct,false);
+  await assert.rejects(()=>write(ids.host,answerRank,[first,issued.token,rightIndex]),{code:'22023'});
+  const q2=(await write(ids.host,questionRank,[first]))[0].q;
+  const i2=q2.options.indexOf('صحيح');
+  assert.equal((await write(ids.host,answerRank,[first,q2.token,i2]))[0].receipt.correct,true);
+  assert.equal((await write(ids.host,answerRank,[first,q2.token,i2]))[0].receipt.correct,true);
+  assert.equal((await call('authenticated',ids.host,'select public.platform_leaderboard() as result'))[0].result.me.points,20);
+  await write(ids.host,endRank,[first]);
+  await assert.rejects(()=>write(ids.host,questionRank,[first]),{code:'42501'});
+  for(const game of [1,2]){
+   const session=(await write(ids.host,startRank,[game,'all','all','easy']))[0].id;
+   const question=(await write(ids.host,questionRank,[session]))[0].q;
+   await db.query("update school_private.platform_arcade_attempts set expires_at=now()-interval '1 second' where id=$1",[question.token]);
+   assert.equal((await write(ids.host,answerRank,[session,question.token,question.options.indexOf('صحيح')]))[0].receipt.correct,false);
+   await write(ids.host,endRank,[session]);
+  }
+  await assert.rejects(()=>write(ids.host,'select * from school_private.platform_arcade_attempts'),{code:'42501'});
+  assert.equal((await call('authenticated',ids.host,'select public.platform_leaderboard() as result'))[0].result.me.points,20);
  }finally{await db.close();}
 });

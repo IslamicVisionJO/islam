@@ -307,14 +307,14 @@ const Auth=(()=>{
   if(error)fail('تم حفظ الإنجاز، لكن تعذر تنظيف بعض ملفات الفيديو غير المستخدمة.');
  }
  async function platformRpc(name,args={}){
-  const names=['lesson_video_list','lesson_video_save','lesson_video_delete','platform_leaderboard'];
+  const names=['lesson_video_list','lesson_video_save','lesson_video_delete','platform_leaderboard','platform_arcade_start','platform_arcade_question','platform_arcade_answer','platform_arcade_end'];
   if(!names.includes(name))fail('طلب غير صالح.');
   await init();if(!client)fail('خدمة المنصة غير متصلة.');
   if(name==='lesson_video_save'||name==='lesson_video_delete'||args.p_manage)requireAdmin();
   if(name.startsWith('platform_'))requireAccount();
   const id=state.user?.id;if(id)await checkSession(id);
   const {data,error}=await client.rpc(name,args);if(id)await checkSession(id);
-  if(error){if(['PGRST202','42883','42P01'].includes(error.code))fail('هذه الخدمة تحتاج تفعيل تحديث قاعدة البيانات 026.');if(error.code==='42501')fail('لا توجد صلاحية لهذا الطلب.');fail('تعذر الاتصال بخدمة الفيديوهات أو النقاط.');}return data;
+  if(error){if(['PGRST202','42883','42P01'].includes(error.code))fail('هذه الخدمة تحتاج تفعيل تحديثات قاعدة البيانات 026 و027.');if(error.code==='42501')fail('لا توجد صلاحية لهذا الطلب.');fail('تعذر الاتصال بخدمة الفيديوهات أو النقاط.');}return data;
  }
  async function wallRpc(name,args={}){
   if(!['game_matchmake','wall_start','wall_act','wall_board','wall_admin','wall_match'].includes(name))fail('طلب غير صالح.');
