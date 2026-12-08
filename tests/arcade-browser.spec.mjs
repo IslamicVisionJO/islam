@@ -35,6 +35,11 @@ try {
    if(kind===1){await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');}
    if(kind===2){await canvas.click({position:{x:box.width/2,y:box.height/4}});}
    if(kind===3){await page.keyboard.press('d');}
+   if(kind===0||kind===2){await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. a$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),kind===0?/تم إسقاط/:/انطلقت الفقاعة/);
+    await dialog.locator('[data-ac=down]').click();
+    if(kind===2&&await question.isHidden()){await page.waitForTimeout(1500);await dialog.locator('[data-ac=down]').click();}
+    await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. b$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),kind===0?/عمود مختلف|أضيف صف/:/نزل صف كامل/);
+   }else if(kind===1){await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. b$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),/تجمّدت المركبة/);}
    await dialog.locator('[data-ac=pause]').click();
    assert.match(await dialog.locator('[data-ac=pause]').innerText(),/استئناف/);
    await dialog.locator('[data-ac=pause]').click();
