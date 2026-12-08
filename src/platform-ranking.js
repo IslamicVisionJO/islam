@@ -12,6 +12,7 @@ const PlatformRanking=(()=>{
  }
  function markup(compact=false){
   if(!identity())return '<p>سجّل الدخول لعرض ترتيب المعرفة العام.</p>';
+  if(owner!==identity())return '<p role="status">جارٍ تحميل ترتيب اللاعبين…</p>';
   if(loading)return '<p role="status">جارٍ تحميل ترتيب اللاعبين…</p>';
   if(error)return '<p role="status">'+e(error)+'</p><button class="btn btn-outline" data-platform-ranking>إعادة المحاولة</button>';
   if(!data)return '<button class="btn btn-outline" data-platform-ranking>عرض المتصدرين</button>';

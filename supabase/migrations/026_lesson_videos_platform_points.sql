@@ -108,7 +108,8 @@ begin
     select jsonb_object_agg(x->>'left_id',x->'right_id') into expected from jsonb_array_elements(a->'pairs') x;
     return coalesce(p_response=expected,false);
    when 'multi_select' then
-    return coalesce(jsonb_typeof(p_response)='array' and p_response @> (a->'option_ids') and (a->'option_ids') @> p_response and jsonb_array_length(p_response)=jsonb_array_length(a->'option_ids'),false);
+    if jsonb_typeof(p_response)<>'array' then return false;end if;
+    return coalesce(p_response @> (a->'option_ids') and (a->'option_ids') @> p_response and jsonb_array_length(p_response)=jsonb_array_length(a->'option_ids'),false);
    else return false;
   end case;
  end if;

@@ -39,7 +39,7 @@ try {
     await dialog.locator('[data-ac=down]').click();
     if(kind===2&&await question.isHidden()){await page.waitForTimeout(1500);await dialog.locator('[data-ac=down]').click();}
     await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. b$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),kind===0?/عمود مختلف|أضيف صف/:/نزل صف كامل/);
-   }else if(kind===1){await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. b$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),/تجمّدت المركبة/);}
+   }else if(kind===1){await question.waitFor({state:'visible'});await question.getByRole('button',{name:/\. b$/}).click();await question.waitFor({state:'hidden'});assert.match(await dialog.locator('[data-help]').innerText(),/تجمّدت المركبة/);assert.match(await dialog.locator('[data-health]').innerText(),/2/);}
    await dialog.locator('[data-ac=pause]').click();
    assert.match(await dialog.locator('[data-ac=pause]').innerText(),/استئناف/);
    await dialog.locator('[data-ac=pause]').click();
