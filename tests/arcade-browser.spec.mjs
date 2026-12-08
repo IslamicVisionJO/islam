@@ -19,7 +19,7 @@ try {
   await page.addScriptTag({content:catalog});
   await page.addScriptTag({content:src});
   await page.evaluate(()=>document.querySelector('#catalog').innerHTML=ArcadeGames.cards(S.valid,'u','l'));
-  for(let kind=0;kind<4;kind++){
+  for(let kind=0;kind<3;kind++){
    await page.locator('[data-arcade="'+kind+'"]').click();
    const dialog=page.locator('dialog.arcade-dialog');
    assert.equal(await dialog.isVisible(),true);

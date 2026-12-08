@@ -11,6 +11,7 @@ try{
  page.on('dialog',dialog=>dialog.accept());
  for(const year of ['all','s1_all']){
   await page.selectOption('#edu-unit',year);
+  assert.equal(await page.locator('[data-arcade="3"]').count(),0);
   assert.equal(await page.locator('[data-arcade-game], .arcade-shelf').count(),0);
   for(let game=0;game<13;game++){
    await page.locator('[data-edu=start][data-value="'+game+'"]').click();
@@ -24,7 +25,7 @@ try{
    if(await page.locator('[data-edu=finish]').isVisible())await page.locator('[data-edu=finish]').click();
    await page.locator('[data-edu=catalog]').click();
   }
-  for(let kind=0;kind<4;kind++){
+  for(let kind=0;kind<3;kind++){
    await page.locator('[data-arcade="'+kind+'"]').click();
    const d=page.locator('.arcade-dialog');
    assert.equal(await d.locator('[data-ac=ranked]').count(),0);
@@ -40,5 +41,5 @@ try{
   await page.locator('.mobile-bottom [data-page=educational]').click();
  }
  await page.goto(new URL('arcade/offline.html',base).href);await page.waitForURL('**/index.html');
- assert.deepEqual(errors,[]);console.log('Passed both years for 18 public game entries and the retired arcade link.');
+ assert.deepEqual(errors,[]);console.log('Passed both years for 17 public game entries and the retired arcade link.');
 }finally{await browser.close();}

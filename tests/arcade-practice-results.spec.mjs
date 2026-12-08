@@ -38,7 +38,7 @@ async function round(kind){
  }finally{await page.close();}
 }
 try{
- const results=await Promise.all([round(0),round(1),round(2),round(3)]);
+ const results=await Promise.all([round(0),round(1),round(2)]);
  await mkdir('reports/gameplay-first',{recursive:true});
  await writeFile('reports/gameplay-first/practice-results.json',JSON.stringify(results,null,2)+'\n');
  console.log(results);
