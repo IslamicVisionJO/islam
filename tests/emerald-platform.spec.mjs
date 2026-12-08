@@ -23,6 +23,16 @@ try{
  for(const sel of ['.brand .platform-wordmark','.dashboard-hero .platform-wordmark','.site-footer .platform-wordmark']){
   assert.deepEqual(await page.locator(sel+' .brand-accent').allTextContents(),['مية','مية']);
  }
+ // The uniform action theme must never recolor navigation or override its active state.
+ const navColors=await page.evaluate(()=>{
+  const color=el=>getComputedStyle(el).backgroundColor;
+  return {inactive:color(document.querySelector('.sidebar .nav-item:not(.active)')),active:color(document.querySelector('.sidebar .nav-item.active')),
+   mobileInactive:color(document.querySelector('.mobile-bottom button:not(.active)')),mobileActive:color(document.querySelector('.mobile-bottom button.active'))};
+ });
+ assert.notEqual(navColors.active,'rgb(7, 92, 67)');
+ assert.equal(navColors.inactive,'rgba(0, 0, 0, 0)');
+ assert.equal(navColors.mobileInactive,'rgba(0, 0, 0, 0)');
+ assert.notEqual(navColors.mobileActive,'rgb(7, 92, 67)');
  // Exercise actual settings controls and the shared question/solution styles.
  await page.evaluate(()=>go('settings'));
  const colors=await page.evaluate(()=>{
