@@ -118,6 +118,40 @@ try{
  assert.ok(await channel.isVisible());
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.equal(await page.evaluate(()=>S.menuOpen),false);
+ // All offered colors: check real computed text against its actual surface.
+ await page.setViewportSize({width:1366,height:900});
+ const failures=await page.evaluate(()=>{
+  const saved={...S.settings},failures=[];
+  function luminance(value){const rgb=value.match(/[0-9.]+/g).slice(0,3).map(Number).map(n=>n/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;}
+  function ratio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+  function check(el,bg,label){if(!el)return;const fg=getComputedStyle(el).color;if(ratio(fg,bg)<4.5)failures.push({label,fg,bg,ratio:ratio(fg,bg)});}
+  function bg(el){return getComputedStyle(el).backgroundColor;}
+  try{
+   go('pages');
+   for(const theme of ['heritage','light','dark']){
+    for(const color of ['',...BACKGROUND_PRESETS]){
+     Object.assign(S.settings,{theme,backgroundColor:color,sidebarColor:''});applyAppearance();
+     const sidebar=document.querySelector('.sidebar'),group=sidebar.querySelector('.nav-group summary');
+     check(group,bg(sidebar),theme+'/'+color+' default menu summary');
+     check(sidebar.querySelector('.brand b'),bg(sidebar),theme+'/'+color+' default menu brand');
+     check(document.querySelector('main h1'),bg(document.body),theme+'/'+color+' page title');
+     check(document.querySelector('.heading .eyebrow'),bg(document.body),theme+'/'+color+' section label');
+    }
+    for(const color of BACKGROUND_PRESETS){
+     Object.assign(S.settings,{theme,backgroundColor:'#ffffff',sidebarColor:color});applyAppearance();
+     const sidebar=document.querySelector('.sidebar'),active=sidebar.querySelector('.nav-item.active'),inactive=sidebar.querySelector('.nav-item:not(.active)');
+     for(const el of sidebar.querySelectorAll('.nav-group summary,.brand b,.brand span,.nav-item:not(.active)'))check(el,bg(sidebar),theme+'/'+color+' custom menu '+el.textContent);
+     check(active,bg(active),theme+'/'+color+' active menu');
+     check(sidebar.querySelector('.brand-accent'),bg(sidebar),theme+'/'+color+' menu wordmark');
+     const mobile=document.querySelector('.mobile-bottom'),mobileActive=mobile.querySelector('button.active');
+     for(const el of mobile.querySelectorAll('button:not(.active)'))check(el,bg(mobile),theme+'/'+color+' mobile navigation');
+     if(mobileActive)check(mobileActive,bg(mobileActive),theme+'/'+color+' mobile active');
+    }
+   }
+  }finally{Object.assign(S.settings,saved);render();}
+  return failures;
+ });
+ assert.deepEqual(failures,[]);
  assert.deepEqual(errors,[]);
  console.log('PASS heritage default, token contrasts, banner proportions, wordmark, responsive pages, legacy and custom themes (synthetic account)');
 }finally{await browser.close();}

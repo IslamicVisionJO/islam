@@ -64,10 +64,29 @@ async function persistAchievements(){let earned=false;for(const a of badges())if
 
 const levelButtons=(selected,lessonId,mode='training')=>DIFFICULTIES.map(d=>`<button class="level-chip ${selected===d?'on':''}" data-action="level" data-level="${d}" data-lesson="${lessonId||''}" data-mode="${mode}">${DIFF_NAMES[d]}</button>`).join('');
 function statCard(value,label,iconName,extra=''){return `<div class="mini-stat"><span class="mini-icon">${ico(iconName)}</span><div><strong>${value}</strong><span>${label}</span>${extra}</div></div>`;}
-function readableColor(color){
+function colorLuminance(color){
  const rgb=color.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
  const linear=rgb.map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
- return linear[0]*.2126+linear[1]*.7152+linear[2]*.0722>.179?'#000000':'#ffffff';
+ return linear[0]*.2126+linear[1]*.7152+linear[2]*.0722;
+}
+function colorContrast(a,b){
+ const x=colorLuminance(a),y=colorLuminance(b);
+ return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+}
+function readableColor(color){
+ return colorContrast(color,'#000000')>=colorContrast(color,'#ffffff')?'#000000':'#ffffff';
+}
+function blendColor(a,b,amount){
+ const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
+ const x=rgb(a),y=rgb(b);
+ return '#'+x.map((n,i)=>Math.round(n+(y[i]-n)*amount).toString(16).padStart(2,'0')).join('');
+}
+function readableAccent(accent,backgrounds,foreground){
+ for(let i=0;i<=20;i++){
+  const candidate=blendColor(accent,foreground,i/20);
+  if(backgrounds.every(bg=>colorContrast(candidate,bg)>=4.5))return candidate;
+ }
+ return foreground;
 }
 function applySidebarColor(color){
  const root=document.documentElement,valid=typeof color==='string'&&/^#[0-9a-f]{6}$/i.test(color);
@@ -76,9 +95,11 @@ function applySidebarColor(color){
  root.style.removeProperty('--sidebar-brand-accent');
  for(const key of ['--side','--sidebar-fg','--sidebar-soft'])root.style.removeProperty(key);
  if(!valid)return;
- const foreground=readableColor(color),rgb=color.slice(1).match(/../g).map(x=>parseInt(x,16)),target=foreground==='#000000'?0:255;
- const soft='#'+rgb.map(x=>Math.round(x+(target-x)*.12).toString(16).padStart(2,'0')).join('');
- root.style.setProperty('--sidebar-brand-accent',foreground==='#000000'?'#70091b':'#ff9ba7');
+ const foreground=readableColor(color);
+ // Preserve the existing 12% hover tint unless it would make text unreadable.
+ let soft=blendColor(color,foreground,.12);
+ for(let step=11;step>=0&&colorContrast(soft,foreground)<4.5;step--)soft=blendColor(color,foreground,step/100);
+ root.style.setProperty('--sidebar-brand-accent',readableAccent(foreground==='#000000'?'#70091b':'#ff9ba7',[color,soft],foreground));
  root.style.setProperty('--side',color);root.style.setProperty('--sidebar-fg',foreground);root.style.setProperty('--sidebar-soft',soft);
 }
 const BACKGROUND_PRESETS=Object.freeze([
@@ -110,13 +131,12 @@ function applyAppearance(settings=S.settings){
  const emerald=custom&&color.toLowerCase()==='#10b982';
  root.dataset.emerald=String(emerald);
  root.dataset.heritage=String(!custom&&settings.theme==='heritage');
- const properties=['--bg','--panel','--panel2','--fg','--sub','--muted','--line'];
+ const properties=['--bg','--panel','--panel2','--fg','--sub','--muted','--line','--green2','--gold','--gold2','--brand-accent'];
  for(const property of properties)root.style.removeProperty(property);
  if(emerald){root.dataset.theme='light';return;}
  if(!custom){root.dataset.theme=settings.theme==='light'?'light':'dark';return;}
  const rgb=color.slice(1).match(/../g).map(x=>parseInt(x,16));
- const linear=rgb.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;});
- const light=linear[0]*.2126+linear[1]*.7152+linear[2]*.0722>.179;
+ const light=readableColor(color)==='#000000';
  const mix=(target,amount)=>'#'+rgb.map(x=>Math.round(x+(target-x)*amount).toString(16).padStart(2,'0')).join('');
  root.dataset.theme=light?'light':'dark';
  root.style.setProperty('--bg',color);
@@ -124,6 +144,10 @@ function applyAppearance(settings=S.settings){
  root.style.setProperty('--panel2',mix(light?255:0,.28));
  for(const property of ['--fg','--sub','--muted'])root.style.setProperty(property,light?'#000000':'#ffffff');
  root.style.setProperty('--line',mix(light?0:255,.3));
+ const fg=light?'#000000':'#ffffff',surfaces=[color,mix(light?255:0,.18),mix(light?255:0,.28)];
+ for(const [token,preferred] of Object.entries({green2:light?'#064e3b':'#7ee2b0',gold:light?'#704b12':'#e9c477',gold2:light?'#704b12':'#f8dfa3','brand-accent':light?'#70091b':'#ff9ba7'})){
+  root.style.setProperty('--'+token,readableAccent(preferred,surfaces,fg));
+ }
 }
 function topShell(content){
  applyAppearance();

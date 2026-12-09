@@ -194,3 +194,28 @@
  .platform-page-cta{flex-shrink:0}
  @media(max-width:600px){.platform-page-link{flex-wrap:wrap;gap:12px}.platform-page-cta{width:100%}}
 }
+
+/* Navigation has its own contrast context, never the main page's text palette.
+   The default sidebar stays dark in both light and dark modes. */
+@media screen {
+ :root :is(.sidebar,.mobile-bottom){--nav-ink:var(--sidebar-fg,#e0eee5);color:var(--nav-ink)}
+ :root .sidebar .nav-group>summary{
+  color:var(--nav-ink);font-weight:750;opacity:1;
+ }
+ :root .sidebar .nav-group>summary::marker{color:var(--nav-ink)}
+ :root .sidebar :is(.brand b,.brand span,.nav-label,.student-credit,.student-credit strong,.aside-foot b,.aside-foot span){
+  color:var(--nav-ink);
+ }
+ :root .sidebar .platform-wordmark .brand-accent{color:var(--sidebar-brand-accent)}
+ :root[data-custom-sidebar=true] .sidebar :is(.nav-group>summary,.nav-item,.brand b,.brand span,.nav-label,.student-credit,.student-credit strong,.aside-foot b,.aside-foot span){
+  color:var(--sidebar-fg);
+ }
+ :root[data-custom-sidebar=true] .sidebar .platform-wordmark .brand-accent{color:var(--sidebar-brand-accent)}
+ :root .sidebar .nav-item svg{opacity:1}
+ :root :is(.sidebar,.mobile-bottom) :is(button,summary,a):focus-visible{
+  outline:2px solid var(--nav-ink);outline-offset:2px;
+ }
+ /* The illustrated hero is dark even when the surrounding page is light. */
+ :root:not([data-heritage=true]) :is(.dashboard-hero,.auth-story) .platform-wordmark .brand-accent{color:#ff9ba7}
+ :root:not([data-heritage=true]) :is(.heading,.section-header) .eyebrow{color:var(--fg)}
+}
