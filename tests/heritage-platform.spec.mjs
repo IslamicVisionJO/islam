@@ -37,7 +37,7 @@ try{
  assert.ok(await page.locator('.home-hero-banner img').evaluate(img=>img.naturalWidth===Number(img.getAttribute('width'))&&img.naturalHeight===Number(img.getAttribute('height'))));
  for(const width of [360,768,1366]){
   await page.setViewportSize({width,height:900});
-  for(const route of ['home','learning','units','educational','challenges','online','ranking','stats','achievements','settings','about','knowledge']){
+  for(const route of ['home','learning','units','educational','challenges','online','ranking','stats','achievements','settings','pages','about','knowledge']){
    await page.evaluate(route=>{if(route==='learning')Learning.catalog();else if(route==='units')Learning.questionsCatalog();else go(route);},route);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+route+' at '+width);
    assert.equal(await page.evaluate(()=>document.documentElement.dataset.heritage),'true');
@@ -94,6 +94,30 @@ try{
   assert.notEqual(await page.locator('.mobile-bottom').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   await page.setViewportSize({width:1366,height:900});
  }
+ // Real sidebar navigation on desktop and phone, plus an external link activation.
+ await page.evaluate(()=>{Object.assign(S.settings,{theme:'heritage',backgroundColor:'',sidebarColor:''});go('home');});
+ const nav=page.locator('.sidebar [data-page=pages]');
+ await nav.click();
+ assert.equal(await nav.getAttribute('aria-current'),'page');
+ assert.equal(await page.locator('#main-content h1').innerText(),'الصفحات');
+ const channel=page.locator('.platform-page-link');
+ const url='https://www.youtube.com/@Moh.Tomaizi/videos';
+ assert.equal(await channel.getAttribute('href'),url);
+ assert.equal(await channel.getAttribute('target'),'_blank');
+ assert.match(await channel.getAttribute('rel'),/noopener/);
+ // Stub only the external response; verify the browser opens the exact requested URL.
+ await ctx.route(url,route=>route.fulfill({contentType:'text/html',body:'<title>External link test</title>'}));
+ const opened=ctx.waitForEvent('page');
+ await channel.click();
+ const external=await opened;await external.waitForURL(url);await external.close();
+ await page.evaluate(()=>go('home'));
+ await page.setViewportSize({width:390,height:844});
+ await page.locator('.mobile-menu').click();
+ await nav.click();
+ assert.equal(await page.locator('#main-content h1').innerText(),'الصفحات');
+ assert.ok(await channel.isVisible());
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ assert.equal(await page.evaluate(()=>S.menuOpen),false);
  assert.deepEqual(errors,[]);
  console.log('PASS heritage default, token contrasts, banner proportions, wordmark, responsive pages, legacy and custom themes (synthetic account)');
 }finally{await browser.close();}
