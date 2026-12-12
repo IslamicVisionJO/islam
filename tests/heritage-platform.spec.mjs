@@ -19,7 +19,10 @@ try{
  if(process.env.GITHUB_SHA)assert.equal(release.sourceCommit,process.env.GITHUB_SHA);
  await page.goto(base);await page.waitForFunction(()=>S.ready);
  assert.equal(await page.evaluate(()=>document.documentElement.dataset.heritage),'true');
- assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(10, 33, 27)');
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(51, 65, 85)');
+ assert.equal(await page.locator('.sidebar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(31, 41, 55)');
+ assert.equal(await page.locator('.topbar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(51, 65, 85)');
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundImage),'none');
  const colors=await page.evaluate(()=>{
   const root=getComputedStyle(document.documentElement);
   return Object.fromEntries(['bg','panel','panel2','side','fg','sub','muted','gold','brand-accent','line','heritage-action','heritage-ink','gold2'].map(key=>[key,root.getPropertyValue('--'+key).trim()]));
@@ -59,6 +62,23 @@ try{
  await page.evaluate(()=>{S.settings.backgroundColor='';S.settings.sidebarColor='#ffffff';render();});
  assert.equal(await page.locator('.sidebar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
  await page.evaluate(()=>{S.settings.sidebarColor='';render();});
+ assert.equal(await page.locator('.sidebar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(31, 41, 55)');
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(51, 65, 85)');
+ // Check the actual color reset controls without overwriting saved custom choices.
+ await page.evaluate(()=>go('home'));
+ await page.locator('.topbar [data-action=colors-toggle]').click();
+ await page.locator('[data-action=colors-target][data-target=backgroundColor]').click();
+ await page.locator('[data-action=color-preset][data-target=backgroundColor][data-color="#0000ff"]').click();
+ await page.waitForFunction(()=>S.settings.backgroundColor==='#0000ff');
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(0, 0, 255)');
+ await page.locator('[data-action=colors-reset][data-target=backgroundColor]').click();
+ await page.waitForFunction(()=>S.settings.backgroundColor===''&&getComputedStyle(document.body).backgroundColor==='rgb(51, 65, 85)');
+ await page.locator('[data-action=colors-target][data-target=sidebarColor]').click();
+ await page.locator('[data-action=color-preset][data-target=sidebarColor][data-color="#ffffff"]').click();
+ await page.waitForFunction(()=>S.settings.sidebarColor==='#ffffff');
+ await page.locator('[data-action=colors-reset][data-target=sidebarColor]').click();
+ await page.waitForFunction(()=>S.settings.sidebarColor===''&&getComputedStyle(document.querySelector('.sidebar')).backgroundColor==='rgb(31, 41, 55)');
+ await page.locator('[data-action=colors-close]').click();
  // Islamic geometry remains visible in every palette without changing the chosen background.
  const cssRGB=hex=>'rgb('+hex.slice(1).match(/../g).map(n=>parseInt(n,16)).join(', ')+')';
  for(const variant of [
