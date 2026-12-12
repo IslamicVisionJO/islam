@@ -69,13 +69,13 @@ try{
  await page.locator('.topbar [data-action=colors-toggle]').click();
  await page.locator('[data-action=colors-target][data-target=backgroundColor]').click();
  await page.locator('[data-action=color-preset][data-target=backgroundColor][data-color="#0000ff"]').click();
- await page.waitForFunction(()=>S.settings.backgroundColor==='#0000ff');
+ await page.waitForFunction(()=>S.settings.backgroundColor==='#0000ff'&&getComputedStyle(document.body).backgroundColor==='rgb(0, 0, 255)');
  assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(0, 0, 255)');
  await page.locator('[data-action=colors-reset][data-target=backgroundColor]').click();
  await page.waitForFunction(()=>S.settings.backgroundColor===''&&getComputedStyle(document.body).backgroundColor==='rgb(51, 65, 85)');
  await page.locator('[data-action=colors-target][data-target=sidebarColor]').click();
  await page.locator('[data-action=color-preset][data-target=sidebarColor][data-color="#ffffff"]').click();
- await page.waitForFunction(()=>S.settings.sidebarColor==='#ffffff');
+ await page.waitForFunction(()=>S.settings.sidebarColor==='#ffffff'&&getComputedStyle(document.querySelector('.sidebar')).backgroundColor==='rgb(255, 255, 255)');
  await page.locator('[data-action=colors-reset][data-target=sidebarColor]').click();
  await page.waitForFunction(()=>S.settings.sidebarColor===''&&getComputedStyle(document.querySelector('.sidebar')).backgroundColor==='rgb(31, 41, 55)');
  await page.locator('[data-action=colors-close]').click();
