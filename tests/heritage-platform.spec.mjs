@@ -100,22 +100,30 @@ try{
  await nav.click();
  assert.equal(await nav.getAttribute('aria-current'),'page');
  assert.equal(await page.locator('#main-content h1').innerText(),'الصفحات');
- const channel=page.locator('.platform-page-link');
- const url='https://www.youtube.com/@Moh.Tomaizi/videos';
- assert.equal(await channel.getAttribute('href'),url);
- assert.equal(await channel.getAttribute('target'),'_blank');
- assert.match(await channel.getAttribute('rel'),/noopener/);
- // Stub only the external response; verify the browser opens the exact requested URL.
- await ctx.route(url,route=>route.fulfill({contentType:'text/html',body:'<title>External link test</title>'}));
- const opened=ctx.waitForEvent('page');
- await channel.click();
- const external=await opened;await external.waitForURL(url);await external.close();
+ const channels=page.locator('.platform-page-link');
+ assert.equal(await channels.count(),2);
+ const links=[
+  ['platform-youtube-title','https://www.youtube.com/@Moh.Tomaizi/videos'],
+  ['platform-facebook-title','https://web.facebook.com/profile.php?id=100092460671841']
+ ];
+ for(const [id,url] of links){
+  const channel=channels.filter({has:page.locator('#'+id)});
+  assert.equal(await channel.getAttribute('href'),url);
+  assert.equal(await channel.getAttribute('target'),'_blank');
+  assert.match(await channel.getAttribute('rel'),/noopener/);
+  assert.match(await channel.getAttribute('rel'),/noreferrer/);
+  // Stub only the external response; verify actual browser navigation.
+  await ctx.route(u=>u.href===url,route=>route.fulfill({contentType:'text/html',body:'<title>External link test</title>'}));
+  const opened=ctx.waitForEvent('page');
+  await channel.click();
+  const external=await opened;await external.waitForURL(url);await external.close();
+ }
  await page.evaluate(()=>go('home'));
  await page.setViewportSize({width:390,height:844});
  await page.locator('.mobile-menu').click();
  await nav.click();
  assert.equal(await page.locator('#main-content h1').innerText(),'الصفحات');
- assert.ok(await channel.isVisible());
+ for(const channel of await channels.all())assert.ok(await channel.isVisible());
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.equal(await page.evaluate(()=>S.menuOpen),false);
  // All offered colors: check real computed text against its actual surface.
